@@ -988,7 +988,6 @@ describe("templates", () => {
         isComment: false,
         removal: "hidden",
         group: "Vitser",
-        category: "Hadtale",
         note: "Antisemitisme",
         excerpt: "En grim vits",
         decisionPath: "/afgoerelser/1",

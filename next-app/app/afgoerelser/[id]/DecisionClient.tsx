@@ -7,8 +7,6 @@ import { TimeAgo } from "@/components/TimeAgo";
 import { BackLink, BackLinkPlaceholder } from "@/components/BackLink";
 import { useT } from "@/lib/i18n/client";
 import m from "@/lib/i18n/messages/decisions";
-import illegalMessages from "@/lib/i18n/messages/illegalReport";
-import { ILLEGAL_CONTENT_CATEGORIES, type IllegalContentCategory } from "@/lib/api/contentReports";
 import { Card } from "@/components/ui/Card";
 import { Loader, useLoadGate } from "@/components/ui/Loading";
 
@@ -49,7 +47,6 @@ export default function DecisionClient({ id }: { id: string }) {
   const { data: notification, isLoading, isError } = useNotification(notificationId);
   const gate = useLoadGate(!isLoading, { once: true });
   const t = useT(m);
-  const ti = useT(illegalMessages);
 
   const templateParams: Params = notification?.template.params ?? {};
   const isComment = templateParams["isComment"] === true;
@@ -59,8 +56,6 @@ export default function DecisionClient({ id }: { id: string }) {
   const reviewNote = str(templateParams, "reviewNote");
   /** OSO-1595: removed by Theta's team after a report of illegal content, not by the group. */
   const byTheta = templateParams["byTheta"] === true;
-  const rawCategory = str(templateParams, "category") as IllegalContentCategory | null;
-  const category = ti.category(rawCategory && ILLEGAL_CONTENT_CATEGORIES.includes(rawCategory) ? rawCategory : "other");
 
   /**
    * The same three-way split as the bell's sentence, and deliberately the
@@ -144,7 +139,7 @@ export default function DecisionClient({ id }: { id: string }) {
           {byTheta ? (
             <div>
               <p className="text-xs font-medium text-subtle-foreground mb-1">{t.reason}</p>
-              <p className="text-sm font-medium text-foreground">{t.thetaReason(category)}</p>
+              <p className="text-sm font-medium text-foreground">{t.thetaReason}</p>
               {reviewNote && <p className="text-sm text-muted-foreground mt-1">{t.thetaNote(reviewNote)}</p>}
             </div>
           ) : (

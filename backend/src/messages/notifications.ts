@@ -64,32 +64,28 @@ export default defineMessages({
       `Thetas team har set på din anmeldelse af ${group ?? "gruppen"}`,
     /**
      * OSO-1595: Theta's staff removed a post or comment reported as illegal.
-     * To its author: which removal, the category and the staff's note, never
-     * who reported. `removal` is "hidden" or "deleted".
+     * To its author: which removal and the staff's note, never who reported
+     * nor the category the reporter chose. `removal` is "hidden" or "deleted".
      */
     contentRemovedByTheta: (
       isComment: boolean,
       removal: string,
       group: string | null,
-      category: string,
       note: string | null,
     ) =>
       `Theta har ${removal === "deleted" ? "slettet" : "skjult"} ${isComment ? "din kommentar" : "dit opslag"}` +
       (group ? ` i ${group}` : "") +
-      `. Årsag: ${category}` +
       (note ? `. Note fra Theta: ${note}` : ""),
-    /** OSO-1595: to the group's admins and moderators. Never the content, never who reported. */
+    /** OSO-1595: to the group's admins and moderators. Never the content, who reported or the reported category. */
     groupContentRemovedByTheta: (
       author: string,
       isComment: boolean,
       removal: string,
       group: string | null,
-      category: string,
       note: string | null,
     ) =>
       `Theta har ${removal === "deleted" ? "slettet" : "skjult"} ${isComment ? "en kommentar" : "et opslag"} af ${author}` +
       (group ? ` i ${group}` : "") +
-      `. Årsag: ${category}` +
       (note ? `. Note fra Theta: ${note}` : ""),
     /** OSO-1595: to each reporter. Never the staff's note. */
     contentReportRemoved: (isComment: boolean, group: string | null) =>
@@ -297,15 +293,13 @@ export default defineMessages({
     membershipSuspensionEnded: (group) => `You can post in ${group ?? "the group"} again`,
     membershipSuspensionEndedRejoin: (group) => `You can join ${group ?? "the group"} again`,
     groupReportResolved: (group) => `Theta's team has looked at your report of ${group ?? "the group"}`,
-    contentRemovedByTheta: (isComment, removal, group, category, note) =>
+    contentRemovedByTheta: (isComment, removal, group, note) =>
       `Theta has ${removal === "deleted" ? "deleted" : "hidden"} ${isComment ? "your comment" : "your post"}` +
       (group ? ` in ${group}` : "") +
-      `. Reason: ${category}` +
       (note ? `. Note from Theta: ${note}` : ""),
-    groupContentRemovedByTheta: (author, isComment, removal, group, category, note) =>
+    groupContentRemovedByTheta: (author, isComment, removal, group, note) =>
       `Theta has ${removal === "deleted" ? "deleted" : "hidden"} ${isComment ? "a comment" : "a post"} by ${author}` +
       (group ? ` in ${group}` : "") +
-      `. Reason: ${category}` +
       (note ? `. Note from Theta: ${note}` : ""),
     contentReportRemoved: (isComment, group) =>
       `Theta has removed the ${isComment ? "comment" : "post"} you reported` + (group ? ` in ${group}` : ""),
@@ -462,15 +456,15 @@ export default defineMessages({
     groupReportResolved: (group) =>
       `Thetami sulisuisa ${group ? klCase(group, "-mik", "-imik") : "eqimattamik"} nalunaaruteqarsimaneq misissorpaat`,
     // Reviewed by Naja, round 4 (2026-12).
-    contentRemovedByTheta: (isComment, removal, group, category, note) =>
+    contentRemovedByTheta: (isComment, removal, group, note) =>
       "Theta-p " +
       (group ? `${klIn(group)} ` : "") +
-      `${isComment ? "oqaaseqaatit" : "allagarsiussat"} ${removal === "deleted" ? "peerpaa" : "isertorpaa"}. Peqqutaa: ${category}` +
+      `${isComment ? "oqaaseqaatit" : "allagarsiussat"} ${removal === "deleted" ? "peerpaa" : "isertorpaa"}` +
       (note ? `. Theta-p oqaaseqaataa: ${note}` : ""),
-    groupContentRemovedByTheta: (author, isComment, removal, group, category, note) =>
+    groupContentRemovedByTheta: (author, isComment, removal, group, note) =>
       `Theta-p ${klOf(author)} ` +
       (group ? `${klIn(group)} ` : "") +
-      `${isComment ? "oqaaseqaataa" : "allagarsiussaa"} ${removal === "deleted" ? "peerpaa" : "isertorpaa"}. Peqqutaa: ${category}` +
+      `${isComment ? "oqaaseqaataa" : "allagarsiussaa"} ${removal === "deleted" ? "peerpaa" : "isertorpaa"}` +
       (note ? `. Theta-p oqaaseqaataa: ${note}` : ""),
     contentReportRemoved: (isComment, group) =>
       `Theta-p ${isComment ? "oqaaseqaat" : "allagarsiussaq"} ` + (group ? `${klIn(group)} ` : "") + "nalunaarutigisat peerpaa",

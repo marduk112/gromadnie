@@ -147,14 +147,14 @@ const all: Notification[] = [
   // OSO-1595: Theta's team removed reported content. The author's opens the decision.
   row({
     type: "content_removed_by_theta",
-    text: "Theta har skjult dit opslag i Cykelværkstedet. Årsag: Hadtale",
+    text: "Theta har skjult dit opslag i Cykelværkstedet. Note fra Theta: Racistisk indhold.",
     href: "/afgoerelser/{id}",
     min: 60 * 78,
     group: CYKEL,
     excerpt: "En vits, der ikke var sjov",
-    params: { isComment: false, removal: "hidden", category: "hate_speech", byTheta: true, reviewNote: "Racistisk indhold." },
+    params: { isComment: false, removal: "hidden", byTheta: true, reviewNote: "Racistisk indhold." },
   }),
-  row({ type: "group_content_removed_by_theta", text: "Theta har skjult et opslag af Peter Vang i Cykelværkstedet. Årsag: Hadtale", href: "/grupper/cykelvaerkstedet", min: 60 * 79, group: CYKEL }),
+  row({ type: "group_content_removed_by_theta", text: "Theta har skjult et opslag af Peter Vang i Cykelværkstedet.", href: "/grupper/cykelvaerkstedet", min: 60 * 79, group: CYKEL }),
   row({ type: "content_report_resolved", text: "Theta har fjernet det opslag, du anmeldte i Cykelværkstedet", href: "/grupper/cykelvaerkstedet", min: 60 * 79, group: CYKEL }),
   row({ type: "media_failed", text: "Videoen i dit opslag kunne ikke behandles", href: "/grupper/cykelvaerkstedet", min: 60 * 80, group: CYKEL }),
   row({ type: "app_notification", text: "Kalenderen: Din kalender er synkroniseret", href: "/notifikationer", min: 60 * 85 }),
