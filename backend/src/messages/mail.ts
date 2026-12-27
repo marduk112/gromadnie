@@ -184,7 +184,6 @@ export default defineMessages({
       `${isComment ? "En kommentar" : "Et opslag"}, du har skrevet${group ? ` i ${group}` : ""}, er blevet ` +
       `anmeldt til Theta som ulovligt indhold. Thetas team har set på det og har ` +
       `${removal === "deleted" ? "slettet" : "skjult"} det, så andre ikke kan se det.`,
-    contentRemovedCategory: (category: string) => `Årsag: ${category}`,
     contentRemovedNote: (note: string) => `Note fra Theta: ${note}`,
     contentRemovedExcerpt: "Det fjernede indhold:",
     contentRemovedCta: "Se afgørelsen",
@@ -458,7 +457,6 @@ export default defineMessages({
       `${isComment ? "A comment" : "A post"} you wrote${group ? ` in ${group}` : ""} was reported to Theta ` +
       `as illegal content. Theta's team has looked at it and has ${removal === "deleted" ? "deleted" : "hidden"} ` +
       `it, so others can't see it.`,
-    contentRemovedCategory: (category) => `Reason: ${category}`,
     contentRemovedNote: (note) => `Note from Theta: ${note}`,
     contentRemovedExcerpt: "What was removed:",
     contentRemovedCta: "See the decision",
@@ -759,7 +757,6 @@ export default defineMessages({
       `${isComment ? "Oqaaseqaat" : "Allagarsiussaq"} ${group ? `${klCase(group, "-mi", "-imi")} ` : ""}allassimasat imarisami inatsisinik ` +
       `unioqqutitsinertut Theta-mut nalunaarutigineqarpoq. Theta-p sulisuisa misissoreerpaat ` +
       `${removal === "deleted" ? "peerlugulu" : "isertorlugulu"}, allanit takuneqarsinnaajunnaarlugu.`,
-    contentRemovedCategory: (category) => `Peqqutaa: ${category}`,
     contentRemovedNote: (note) => `Theta-p oqaaseqaataa: ${note}`,
     contentRemovedExcerpt: "Peerneqartoq:",
     contentRemovedCta: "Aalajangiineq takuuk",

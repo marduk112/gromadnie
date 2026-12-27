@@ -8,7 +8,6 @@ import { useApi } from "../dm/hooks";
 import { useTheme } from "../ui/theme";
 import { useLocale, useT } from "../i18n";
 import m from "../i18n/messages/decisions";
-import illegal, { ILLEGAL_CONTENT_CATEGORIES, type IllegalContentCategory } from "../i18n/messages/illegalReport";
 import { useShell } from "../shell/Shell";
 import { ListScreen, NavRow, Section } from "../ui/List";
 import { Arrive, LoadingScreen, useLoadGate } from "../ui/Loading";
@@ -33,7 +32,6 @@ export function DecisionScreen({ id }: { id: number | null }) {
   const navigation = useNavigation();
   const { openPath, dockSpace } = useShell();
   const tm = useT(m);
-  const ti = useT(illegal);
   const locale = useLocale();
   const query = useQuery({
     queryKey: ["notification", id],
@@ -52,8 +50,6 @@ export function DecisionScreen({ id }: { id: number | null }) {
   // The notification's own sentence: a row that says "er skjult" must not open a page saying "blev fjernet".
   // OSO-1595: removed by Theta's team after a report of illegal content, not by the group.
   const byTheta = p.byTheta === true;
-  const rawCategory = str(p, "category") as IllegalContentCategory | null;
-  const category = ti.category(rawCategory && ILLEGAL_CONTENT_CATEGORIES.includes(rawCategory) ? rawCategory : "other");
   const heading = byTheta
     ? tm.thetaHeading(isComment, removal === "deleted")
     : tm.heading(isComment, removal === "hidden" || removal === "deleted" ? removal : null);
@@ -109,7 +105,7 @@ export function DecisionScreen({ id }: { id: number | null }) {
         {byTheta ? (
           <Section title={tm.reason} footer={tm.thetaWayForward}>
             <View style={[styles.box, { gap: 4 }]}>
-              <Text style={{ color: t.text, fontSize: 15, fontWeight: "500" }}>{tm.thetaReason(category)}</Text>
+              <Text style={{ color: t.text, fontSize: 15, fontWeight: "500" }}>{tm.thetaReason}</Text>
               {reviewNote ? <Text style={{ color: t.muted, fontSize: 14, fontWeight: "400" }}>{tm.thetaNote(reviewNote)}</Text> : null}
             </View>
           </Section>

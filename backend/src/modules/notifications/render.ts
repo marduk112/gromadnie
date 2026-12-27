@@ -358,21 +358,19 @@ export function renderNotification(input: RenderInput): RenderedNotification {
     case "contentRemovedByTheta":
     case "groupContentRemovedByTheta": {
       const removal = str(d["removal"]) ?? "hidden";
-      const category = m.illegalCategory(str(d["category"]) ?? "other");
       const named = groupName ?? str(d["group"]);
       const storedIsComment = d["is_comment"] === true;
       set("groupName", named);
       set("removal", removal);
-      set("category", str(d["category"]));
       set("isComment", storedIsComment);
       set("reviewNote", reviewNote);
       set("byTheta", true);
       if (type === "contentRemovedByTheta") {
-        text = m.contentRemovedByTheta(storedIsComment, removal, named, category, reviewNote);
+        text = m.contentRemovedByTheta(storedIsComment, removal, named, reviewNote);
       } else {
         const author = localStoredName(str(d["author_name"]) ?? m.somebody);
         set("authorName", author);
-        text = m.groupContentRemovedByTheta(author, storedIsComment, removal, named, category, reviewNote);
+        text = m.groupContentRemovedByTheta(author, storedIsComment, removal, named, reviewNote);
       }
       break;
     }

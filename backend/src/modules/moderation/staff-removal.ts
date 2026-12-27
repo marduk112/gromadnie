@@ -92,7 +92,6 @@ export async function removeReportedContent(
           isComment,
           removal: input.action,
           group: report.groupName || null,
-          category: m().illegalCategory(report.category),
           note: input.note,
           excerpt: state.bodyRaw ? excerpt(state.bodyRaw, NOTIFICATION_EXCERPT_LENGTH) : null,
           decisionPath: row ? `/afgoerelser/${row.id}` : null,

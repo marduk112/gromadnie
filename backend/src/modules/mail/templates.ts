@@ -1420,8 +1420,9 @@ const ILLEGAL_CATEGORY_DA: Record<IllegalContentCategory, string> = {
  * "Theta har fjernet dit opslag": to the author, when Theta's staff hid or
  * deleted their post or comment after a report of illegal content (OSO-1595).
  * A SERVICE MAIL, sent at once and whatever their settings say: it is the
- * statement of reasons about their own content. Which removal, the category
- * and the staff's note, and what was removed; NEVER who reported. Its
+ * statement of reasons about their own content. Which removal, the staff's
+ * note and what was removed; NEVER who reported, nor the category the
+ * reporter chose (it reads as Theta's verdict, and it is not). Its
  * Reply-To is the shared inbox (the transport's default), so "svar på denne
  * mail" reaches the team.
  */
@@ -1430,7 +1431,6 @@ export function buildContentRemovedEmail(args: {
   isComment: boolean;
   removal: "hidden" | "deleted";
   group: string | null;
-  category: string;
   note: string | null;
   excerpt: string | null;
   /** The decision page (`/afgoerelser/{id}`), when the bell row exists. */
@@ -1440,7 +1440,6 @@ export function buildContentRemovedEmail(args: {
   const url = args.decisionPath ? appUrl(args.decisionPath) : null;
   const heading_ = m.contentRemovedHeading(args.isComment, args.removal);
   const body = m.contentRemovedBody(args.isComment, args.removal, args.group);
-  const category = m.contentRemovedCategory(args.category);
   const note = args.note ? m.contentRemovedNote(args.note) : null;
   return {
     kind: "content_removed",
@@ -1449,7 +1448,6 @@ export function buildContentRemovedEmail(args: {
     text: [
       heading_,
       body,
-      category,
       note ?? "",
       args.excerpt ? `${m.contentRemovedExcerpt}\n${args.excerpt}` : "",
       url ? `${m.contentRemovedCta}: ${url}` : "",
@@ -1460,7 +1458,6 @@ export function buildContentRemovedEmail(args: {
     html: layout(
       heading(heading_) +
         paragraph(body) +
-        paragraph(category) +
         (note ? paragraph(note) : "") +
         (args.excerpt ? paragraph(m.contentRemovedExcerpt) + quoteHtml(args.excerpt) : "") +
         (url ? cta(url, m.contentRemovedCta) : "") +

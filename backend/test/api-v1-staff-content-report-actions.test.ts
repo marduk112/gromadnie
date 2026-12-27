@@ -142,7 +142,8 @@ describe("Skjul", () => {
     const mail = outbox.ofKind("content_removed").filter((m) => m.to === author.email);
     expect(mail).toHaveLength(1);
     expect(mail[0]!.text).toContain("Antisemitisme");
-    expect(mail[0]!.text).toContain("Hadtale");
+    // The category is the reporter's choice, not Theta's verdict: never shown to the author.
+    expect(mail[0]!.text).not.toContain("Hadtale");
 
     for (const moderator of [groupAdmin, groupModerator]) {
       const [row] = await notificationsOf(moderator, "group_content_removed_by_theta");

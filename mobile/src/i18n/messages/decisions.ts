@@ -36,7 +36,7 @@ export default defineMessages({
     // OSO-1595: removed by Theta's team after a report of illegal content.
     thetaHeading: (isComment: boolean, deleted: boolean) =>
       `Theta har ${deleted ? "slettet" : "skjult"} ${isComment ? "din kommentar" : "dit opslag"}`,
-    thetaReason: (category: string) => `Anmeldt til Theta som ulovligt indhold: ${category}`,
+    thetaReason: "Fjernet af Thetas team.",
     thetaNote: (note: string) => `Note fra Theta: ${note}`,
     thetaWayForward: "Er det en fejl, så svar på mailen, du fik fra Theta. Vi fortæller aldrig, hvem der har anmeldt.",
   },
@@ -69,7 +69,7 @@ export default defineMessages({
     gone: (isComment, deleted) =>
       `The ${isComment ? "comment" : "post"} ${deleted ? "has been deleted and can no longer be seen." : "can no longer be opened."}`,
     thetaHeading: (isComment, deleted) => `Theta has ${deleted ? "deleted" : "hidden"} ${isComment ? "your comment" : "your post"}`,
-    thetaReason: (category) => `Reported to Theta as illegal content: ${category}`,
+    thetaReason: "Removed by Theta's team.",
     thetaNote: (note) => `Note from Theta: ${note}`,
     thetaWayForward: "If this is a mistake, reply to the email Theta sent you. We never say who reported it.",
   },
@@ -103,7 +103,7 @@ export default defineMessages({
     gone: (isComment, deleted) =>
       `${isComment ? "Oqaaseqaat" : "Allagarsiussaq"} ${deleted ? "peerneqarpoq takuneqarsinnaajunnaarlunilu." : "ammarneqarsinnaajunnaarpoq."}`,
     thetaHeading: (isComment, deleted) => `Theta has ${deleted ? "deleted" : "hidden"} ${isComment ? "your comment" : "your post"}`,
-    thetaReason: (category) => `Reported to Theta as illegal content: ${category}`,
+    thetaReason: "Removed by Theta's team.",
     thetaNote: (note) => `Note from Theta: ${note}`,
     thetaWayForward: "If this is a mistake, reply to the email Theta sent you. We never say who reported it.",
   },

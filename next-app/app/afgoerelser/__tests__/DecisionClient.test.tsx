@@ -116,14 +116,15 @@ describe("DecisionClient", () => {
   });
 
   /** OSO-1595: Theta's team removed it after a report of illegal content. */
-  it("says Theta removed it, why and Theta's note, never a group rule, and how to object", () => {
+  it("says Theta removed it and Theta's note, never the reported category or a group rule, and how to object", () => {
     useNotification.mockReturnValue(
       row({ removal: "hidden", byTheta: true, category: "hate_speech", reviewNote: "Antisemitisme" }),
     );
     render(<DecisionClient id="7" />);
 
     expect(screen.getByText("Theta har skjult dit opslag")).toBeInTheDocument();
-    expect(screen.getByText("Anmeldt til Theta som ulovligt indhold: Hadtale")).toBeInTheDocument();
+    expect(screen.getByText("Fjernet af Thetas team.")).toBeInTheDocument();
+    expect(screen.queryByText(/Hadtale/)).toBeNull();
     expect(screen.getByText("Note fra Theta: Antisemitisme")).toBeInTheDocument();
     expect(screen.queryByText("Se gruppens regler")).toBeNull();
     expect(screen.queryByText(/velkommen til at slå det op igen/)).toBeNull();
