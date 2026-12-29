@@ -1,3 +1,4 @@
+import pl from "./pl/suspension";
 import { defineMessages } from "../core";
 
 /**
@@ -6,6 +7,7 @@ import { defineMessages } from "../core";
  * refusal word for word (`memberSuspended` in backend/src/messages/groups.ts).
  */
 export default defineMessages({
+  pl,
   da: {
     /** `until` is "22. oktober kl. 11.26". */
     suspendedUntil: (until: string) => `Du er suspenderet fra at skrive i gruppen indtil ${until}.`,
@@ -21,10 +23,5 @@ export default defineMessages({
     suspendedUntil: (until) => `${until} tikillugu eqimattami allanissamut tunuartitaavutit.`,
     canStillRead: "Suli atuarsinnaavutit pisussanullu nalunaarsinnaallutit.",
     suspendedUntilShort: (until) => `${until} tikillugu tunuartitaavoq`,
-  },
-  pl: {
-    suspendedUntil: (until) => `Masz zawieszoną możliwość publikowania w grupie do ${until}.`,
-    canStillRead: "Nadal możesz czytać i zapisywać się na wydarzenia.",
-    suspendedUntilShort: (until) => `Zawieszenie do ${until}`,
   },
 });

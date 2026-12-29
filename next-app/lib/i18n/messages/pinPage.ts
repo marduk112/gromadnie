@@ -1,7 +1,9 @@
+import pl from "./pl/pinPage";
 import { defineMessages } from "../core";
 
 /** `/kort/naal`, the app's pin picker. */
 export default defineMessages({
+  pl,
   da: {
     /** The page's heading, for a screen reader only (OSO-1339). */
     heading: "Vælg placering",
@@ -23,9 +25,4 @@ export default defineMessages({
   klPending: [
     "heading", "onlyInApp", "use",
   ],
-  pl: {
-    heading: "Wybierz lokalizację",
-    use: "Użyj",
-    onlyInApp: "Stąd pinezkę można wybrać tylko w aplikacji Theta.",
-  },
 });

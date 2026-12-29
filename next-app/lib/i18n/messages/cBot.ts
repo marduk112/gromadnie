@@ -1,7 +1,9 @@
+import pl from "./pl/cBot";
 import { defineMessages } from "../core";
 
 /** `BotBadge`, `BotTranscript` and `BotTranscriptButton`. */
 export default defineMessages({
+  pl,
   da: {
     badge: "AI",
     badgeTitle: "Skrevet af en AI-bot, ikke en person",
@@ -59,24 +61,5 @@ export default defineMessages({
     loadFailed: "Allaqqiineq aaneqarsinnaanngilaq. Misileeqqigit.",
     noTranscript: "Akissummut uunga allaqqiineq toqqorneqarsimanngilaq.",
     fellBack: "Botti akisinnaanngilaq, taamaattumik akissutini nalinginnaasoq allappaa. Allaqqiineq ataani sumut killinnersoq takutippaa.",
-  },
-  pl: {
-    badge: "AI",
-    badgeTitle: "Treść napisana przez bota AI, nie przez człowieka",
-    roleSystem: "Instrukcje",
-    roleUser: "Dotychczasowa rozmowa",
-    roleAssistant: "Bot",
-    roleTool: "Wynik narzędzia",
-    calledTool: "Wywołano narzędzie",
-    emptyReply: "Pusta odpowiedź",
-    seeHow: "Zobacz, jak powstała odpowiedź bota",
-    dialogTitle: "Jak powstała odpowiedź bota",
-    ok: "OK",
-    failed: "BŁĄD",
-    loadingDots: "Wczytywanie...",
-    signInToSeeWhat: "przebieg powstawania odpowiedzi bota",
-    loadFailed: "Nie udało się wczytać zapisu. Spróbuj ponownie.",
-    noTranscript: "Dla tej odpowiedzi nie ma zapisu.",
-    fellBack: "Bot nie mógł odpowiedzieć i opublikował zamiast tego domyślną odpowiedź. Poniższy zapis pokazuje, jak daleko udało mu się dojść.",
   },
 });

@@ -1,3 +1,4 @@
+import pl from "./pl/groupReport";
 import { defineMessages } from "../core";
 import type { GroupReportReason } from "@/lib/api/groupReports";
 
@@ -21,18 +22,12 @@ const REASON_KL: Record<GroupReportReason, string> = {
   other: "Allat",
 };
 
-const REASON_PL: Record<GroupReportReason, string> = {
-  spam: "Spam lub oszustwo",
-  hateful: "Treści nienawistne lub niezgodne z prawem",
-  impersonation: "Podszywanie się pod kogoś innego",
-  other: "Coś innego",
-};
-
 /**
  * ANMELD GRUPPE (OSO-1527): the "⋯" menu beside Bliv medlem, the form, its
  * receipt, and the reported groups on the site admin's `/admin/reports`.
  */
 export default defineMessages({
+  pl,
   da: {
     reportGroup: "Anmeld gruppe",
     shareGroup: "Del gruppe",
@@ -97,26 +92,5 @@ export default defineMessages({
     noGroupReports: "Suli eqimattanik nalunaarutiginnittoqanngilaq",
     reported: (reporter, group) => `${reporter}: ${group} nalunaarutigaa`,
     deletedGroup: "eqimattaq peerneqarsimasoq",
-  },
-  pl: {
-    reportGroup: "Zgłoś grupę",
-    shareGroup: "Udostępnij grupę",
-    moreFor: (group) => `Więcej opcji dla grupy ${group}`,
-    intro: "Zgłoszenie trafi do zespołu Thety. Administratorzy grupy nie dowiedzą się o nim.",
-    why: "Dlaczego zgłaszasz tę grupę?",
-    reason: (reason) => REASON_PL[reason],
-    more: "Napisz więcej (opcjonalnie)",
-    send: "Wyślij zgłoszenie",
-    sending: "Wysyłanie…",
-    failed: "Zgłoszenie nie zostało wysłane. Spróbuj ponownie.",
-    already: "Masz już zgłoszenie tej grupy. Zespół Thety się nim zajmuje.",
-    thanks: "Dziękujemy za zgłoszenie",
-    receipt: "Zespół Thety je sprawdzi. Gdy zostanie rozpatrzone, dostaniesz powiadomienie.",
-    messagesHeading: "Wiadomości",
-    groupsHeading: "Grupy",
-    groupsIntro: "Grupy zgłoszone do zespołu Thety. Administratorzy grup nie są o tym informowani.",
-    noGroupReports: "Nie ma jeszcze zgłoszonych grup",
-    reported: (reporter, group) => `Zgłaszający: ${reporter}, grupa: ${group}`,
-    deletedGroup: "usunięta grupa",
   },
 });

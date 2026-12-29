@@ -1,3 +1,4 @@
+import pl from "./pl/eventFaq";
 import { defineMessages, type Messages } from "../core";
 
 /**
@@ -6,6 +7,7 @@ import { defineMessages, type Messages } from "../core";
  * in the event form.
  */
 const messages = defineMessages({
+  pl,
   da: {
     heading: "Spørgsmål og svar",
     /** The web form's name for it (OSO-1488), so nobody takes it for an open question form. */
@@ -51,19 +53,6 @@ const messages = defineMessages({
   klPending: [
     "answerOf", "answerPlaceholder", "editorHeading", "heading", "intro", "moveDown", "moveUp",
   ],
-  pl: {
-    heading: "Pytania i odpowiedzi",
-    editorHeading: "Pytania i odpowiedzi (FAQ)",
-    intro: "Odpowiedz na to, o co ludzie zwykle pytają. Widoczne pod opisem.",
-    questionOf: (n) => `Pytanie ${n}`,
-    answerOf: (n) => `Odpowiedź na pytanie ${n}`,
-    questionPlaceholder: "Pytanie",
-    answerPlaceholder: "Odpowiedź",
-    add: "+ Dodaj pytanie",
-    moveUp: (n) => `Przesuń pytanie ${n} w górę`,
-    moveDown: (n) => `Przesuń pytanie ${n} w dół`,
-    remove: (n) => `Usuń pytanie ${n}`,
-  },
 });
 
 /**

@@ -1,7 +1,9 @@
+import pl from "./pl/mitidHandoff";
 import { defineMessages } from "../core";
 
 /** The page that hands a MitID result from the browser back to the app (lib/mitidHandoff.ts). */
 export default defineMessages({
+  pl,
   da: {
     title: "Tilbage til Theta",
     body: "Tryk på knappen for at vende tilbage til Theta-appen og gøre MitID-verificeringen færdig.",
@@ -19,11 +21,5 @@ export default defineMessages({
     body: "Theta-app-imut uterniarlutit MitID-millu uppernarsaaneq naammassiniarlugu attataasaq tooruk.",
     open: "Theta ammaruk",
     stuck: "Toorakku susoqanngila? Taava app.theta.dk-mi browseri alla atorlugu uppernarsaasinnaavutit, ass. Chrome iml. Firefox.",
-  },
-  pl: {
-    title: "Wróć do Thety",
-    body: "Kliknij przycisk, aby wrócić do aplikacji Theta i dokończyć weryfikację przez MitID.",
-    open: "Otwórz Thetę",
-    stuck: "Po kliknięciu nic się nie dzieje? Zweryfikuj się na app.theta.dk w innej przeglądarce, np. Chrome lub Firefox.",
   },
 });

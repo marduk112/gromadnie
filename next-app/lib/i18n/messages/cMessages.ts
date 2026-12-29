@@ -1,7 +1,9 @@
+import pl from "./pl/cMessages";
 import { defineMessages } from "../core";
 
 /** `MessagesDropdown`: the header's DM dropdown. */
 export default defineMessages({
+  pl,
   da: {
     messages: "Beskeder",
     newMessage: "Ny besked",
@@ -38,17 +40,5 @@ export default defineMessages({
     seeAll: "Tamaasa takukkit",
     searchMessages: "Oqariartuutini ujarlerit",
     closeSearch: "Ujaasineq matujuk",
-  },
-  pl: {
-    messages: "Wiadomości",
-    newMessage: "Nowa wiadomość",
-    fetching: "Wczytywanie…",
-    noMessagesYet: "Nie ma jeszcze wiadomości",
-    requestPreview: "Nowa wiadomość · otwórz, aby zaakceptować",
-    noMessages: "Brak wiadomości",
-    openFullView: "Otwórz w pełnym widoku",
-    seeAll: "Zobacz wszystkie",
-    searchMessages: "Szukaj wiadomości",
-    closeSearch: "Zamknij wyszukiwanie",
   },
 });

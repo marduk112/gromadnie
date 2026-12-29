@@ -1,7 +1,9 @@
+import pl from "./pl/cFlag";
 import { defineMessages } from "../core";
 
 /** `FlagRuleSelect`: the rule picker in a report form. */
 export default defineMessages({
+  pl,
   da: {
     placeholder: "Bryder en regel? (valgfrit)",
     ariaLabel: "Hvilken regel bryder indholdet?",
@@ -13,9 +15,5 @@ export default defineMessages({
   kl: {
     placeholder: "Malittarisassaq unioqqutippaa? (piumagaanni)",
     ariaLabel: "Malittarisassaq sorleq unioqqutinneqarpa?",
-  },
-  pl: {
-    placeholder: "Łamie zasadę? (opcjonalnie)",
-    ariaLabel: "Którą zasadę to łamie?",
   },
 });

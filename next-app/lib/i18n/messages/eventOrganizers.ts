@@ -1,3 +1,4 @@
+import pl from "./pl/eventOrganizers";
 import { defineMessages } from "../core";
 
 /**
@@ -5,6 +6,7 @@ import { defineMessages } from "../core";
  * Arrangør and Redaktører fields of its form, and the mute in its "…" menu.
  */
 export default defineMessages({
+  pl,
   da: {
     organizedBy: "Arrangeret af",
     me: "Mig",
@@ -101,32 +103,4 @@ export default defineMessages({
     "organizedBy", "organizerLocked", "organizerRequired", "removeEditor", "searchIn",
     "searchMembers", "shownAs", "shownAsHelp", "unmuted",
   ],
-  pl: {
-    organizedBy: "Organizator:",
-    me: "Ja",
-    noGroup: "Brak grupy",
-    organizerLocked: "Tylko administratorzy grupy mogą zmienić organizatora.",
-    organizerRequired: "Organizator *",
-    groupsHelp: "Pierwsza grupa jest organizatorem. Kolejne grupy to mogą być tylko takie, w których masz rolę administratora.",
-    newGroup: "+ Nowa grupa",
-    newGroupTitle: "Nowa grupa",
-    newGroupUnlisted: "Grupa została utworzona, ale nie można jej jeszcze wybrać. Zostanie wybrana, gdy tylko lista się wczyta.",
-    shownAs: "Wyświetlane jako",
-    shownAsHelp: "Tylko administratorzy mogą wskazać grupę jako organizatora.",
-    editors: "Redaktorzy",
-    editorsHelp: "Redaktorzy mogą zmieniać wszystko w wydarzeniu i widzą, kto przyjdzie. Nie mogą go odwołać.",
-    noEditors: "Nie ma jeszcze redaktorów.",
-    searchIn: "Szukaj wśród członków grupy",
-    searchMembers: "Znajdź członka",
-    addEditor: (name) => `Nadaj rolę redaktora: ${name}`,
-    removeEditor: (name) => `Odbierz rolę redaktora: ${name}`,
-    remove: "Usuń",
-    editorFailed: "Nie udało się. Spróbuj ponownie.",
-    eventActions: "Działania dla wydarzenia",
-    mute: "Wyłącz powiadomienia",
-    unmute: "Włącz powiadomienia",
-    muted: "Powiadomienia o wydarzeniu są wyłączone.",
-    unmuted: "Powiadomienia o wydarzeniu są włączone.",
-    muteFailed: "Nie udało się zmienić powiadomień. Spróbuj ponownie.",
-  },
 });

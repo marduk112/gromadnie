@@ -1,7 +1,9 @@
+import pl from "./pl/cPush";
 import { defineMessages } from "../core";
 
 /** `PushPrompt`: the offer to switch on push notifications. */
 export default defineMessages({
+  pl,
   da: {
     title: "Notifikationer",
     body: "Få besked om svar og aktivitet i dine grupper",
@@ -25,13 +27,5 @@ export default defineMessages({
     yesPlease: "Aap, qujanaq",
     enabledBody: "Push-nalunaarutit maanna ikisimapput. E-mailinut inissiiffitit aamma takorusuppigit?",
     emailSettings: "E-mailinut inissiiffiit takukkit",
-  },
-  pl: {
-    title: "Powiadomienia",
-    body: "Otrzymuj powiadomienia o odpowiedziach i aktywności w Twoich grupach",
-    notNow: "Nie teraz",
-    yesPlease: "Tak, chętnie",
-    enabledBody: "Od teraz będziesz otrzymywać powiadomienia push. Chcesz sprawdzić też, jakie e-maile dostajesz?",
-    emailSettings: "Zobacz ustawienia e-maili",
   },
 });

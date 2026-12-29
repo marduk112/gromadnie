@@ -1,3 +1,4 @@
+import pl from "./pl/cQr";
 import { defineMessages } from "../core";
 
 /**
@@ -5,6 +6,7 @@ import { defineMessages } from "../core";
  * the same (mobile/src/i18n/messages/qr.ts); the web downloads where the app shares.
  */
 export default defineMessages({
+  pl,
   da: {
     open: "QR-kode",
     title: "QR-kode til linket",
@@ -39,14 +41,4 @@ export default defineMessages({
   klPending: [
     "alt", "couldNotSave", "downloadPng", "downloadSvg", "formats", "help", "open", "title",
   ],
-  pl: {
-    open: "Kod QR",
-    title: "Kod QR do linku",
-    help: "Umieść kod na plakacie lub w poście. Każdy, kto zeskanuje go telefonem, trafi pod Twój link.",
-    alt: (name) => (name ? `Kod QR: ${name}` : "Kod QR do linku z zaproszeniem"),
-    downloadPng: "Pobierz PNG",
-    downloadSvg: "Pobierz SVG",
-    formats: "PNG na ekrany i do postów. SVG do druku, można je dowolnie skalować.",
-    couldNotSave: "Nie udało się zapisać obrazka.",
-  },
 });

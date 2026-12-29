@@ -1,0 +1,87 @@
+import { plural } from "../../pl";
+
+const pl = {
+  nav: "Weryfikacja",
+  pageTitle: "Weryfikacja – Administracja",
+  intro: "Prośby o spotkanie od osób bez MitID oraz osoby zweryfikowane przez samą Thetę.",
+
+  statusTitle: "Zasada",
+  noDate: "Nie ustawiono daty. Weryfikacja jest opcjonalna.",
+  announced: (date: string) => `Weryfikacja będzie obowiązkowa od ${date}.`,
+  enforced: (date: string) => `Weryfikacja jest obowiązkowa od ${date}.`,
+  unverified: (n: number) => `Niezweryfikowane aktywne konta: ${n}.`,
+  cprNotConfigured:
+    "Na serwerze nie ustawiono klucza CPR (THETA_VERIFICATION_CPR_HMAC_SECRET). Można weryfikować tylko z notatką, bez numeru CPR.",
+
+  announceTitle: "Ogłoszenie",
+  announceIntro: "Jeden e-mail na każde niezweryfikowane aktywne konto: data, sposób weryfikacji oraz spotkanie dla osób bez MitID.",
+  announceNeedsDate: "Przed wysłaniem ogłoszenia ustaw datę na serwerze.",
+  announce: "Wyślij ogłoszenie",
+  announcing: "Wysyłanie…",
+  announceConfirmTitle: "Wysłać ogłoszenie teraz?",
+  announceConfirmBody: (n: number, date: string) =>
+    `${plural(n, "osoba otrzyma", "osoby otrzymają", "osób otrzyma")} e-mail z informacją, że od ${date} weryfikacja będzie obowiązkowa. Tej operacji nie można cofnąć, a ogłoszenie dla danej daty można wysłać tylko raz.`,
+  announceSent: (when: string, n: number) => `Ogłoszenie wysłane ${when}. Liczba odbiorców: ${n}.`,
+  announceFailed: "Nie udało się wysłać ogłoszenia.",
+
+  requestsTitle: "Prośby o spotkanie",
+  requestsEmpty: "Brak otwartych próśb.",
+  requestedOn: (when: string) => `Prośba z ${when}`,
+  consentOn: (when: string) => `Zgoda na CPR udzielona ${when}`,
+  verify: "Zweryfikuj",
+  dismiss: "Odrzuć",
+  dismissConfirmTitle: "Odrzucić prośbę?",
+  dismissConfirmBody: (name: string) => `${name} nie dostanie o tym informacji. Można wysłać nową prośbę.`,
+  requestsFailed: "Nie udało się wczytać próśb.",
+  actionFailed: "Nie udało się. Spróbuj ponownie.",
+
+  lookupTitle: "Zweryfikuj konto bez prośby",
+  lookupIntro: "Dla kont testowych, kont do weryfikacji w App Store i innych osób, które nie wysłały prośby. Wyszukaj osobę po e-mailu lub identyfikatorze.",
+  statusMitid: (when: string) => `Zweryfikowane przez MitID ${when}.`,
+  statusTheta: (when: string, by: string | null) => (by ? `Zweryfikowane przez Theta ${when} (${by}).` : `Zweryfikowane przez Theta ${when}.`),
+  statusThetaCpr: "Z numerem CPR.",
+  statusThetaNote: (note: string) => `Notatka: ${note}`,
+  statusNone: "Niezweryfikowane.",
+  openRequest: "Ma otwartą prośbę o spotkanie.",
+  revoke: "Cofnij weryfikację",
+  revoking: "Cofanie…",
+  revokeConfirmTitle: "Cofnąć weryfikację?",
+  revokeConfirmBody: (name: string) =>
+    `Konto (${name}) przestanie być zweryfikowane przez Theta i po wprowadzeniu obowiązkowej weryfikacji będzie można z niego tylko czytać. Członkostwa zostają.`,
+
+  grantHeading: (name: string) => `Zweryfikuj: ${name}`,
+  cprLabel: "Numer CPR",
+  cprHelp: "Odczytany na spotkaniu z paszportu lub prawa jazdy. Przechowywany jest tylko jednokierunkowy kod, nigdy sam numer.",
+  noteLabel: "Notatka",
+  noteHelp: "Wymagana bez numeru CPR: dlaczego konto jest weryfikowane (np. konto testowe lub weryfikacja w App Store).",
+  grantNeedsOne: "Wpisz numer CPR lub notatkę.",
+  adultLabel: "Mam potwierdzenie, że ta osoba ma co najmniej 18 lat",
+  adultHelp: "Wymagane bez numeru CPR. Z numerem CPR wiek jest z niego odczytywany, a osoby poniżej 18 lat są odrzucane.",
+  supportTitle: "Zmiany imienia i nazwiska oraz MitID",
+  nameChangesLeft: (n: number) => `Pozostałe zmiany imienia i nazwiska: ${n}`,
+  grantNameChange: "Przyznaj dodatkową zmianę imienia i nazwiska",
+  grantingNameChange: "Przyznawanie …",
+  supportNoteLabel: "Powód (opcjonalnie)",
+  releaseMitid: "Zwolnij MitID",
+  releasingMitid: "Zwalnianie …",
+  releaseMitidTitle: "Zwolnić MitID?",
+  releaseMitidBody: "Konto straci weryfikację i potwierdzone imię i nazwisko. MitID będzie można wtedy użyć na innym koncie.",
+  releaseMitidBanned: "Nie można zwolnić MitID: Theta zawiesiła lub usunęła tę osobę.",
+  supportLogEntry: (kind: "name_change" | "mitid_release", who: string | null, at: string, note: string | null) =>
+    `${kind === "name_change" ? "Dodatkowa zmiana imienia i nazwiska" : "Zwolnienie MitID"} ${at}${who ? ` (${who})` : ""}${note ? `: ${note}` : ""}`,
+  grant: "Zweryfikuj",
+  granting: "Weryfikowanie…",
+  granted: (name: string) => `${name}: konto zweryfikowane przez Theta.`,
+  cancel: "Anuluj",
+  nameHeading: (name: string) => `Potwierdź imię i nazwisko: ${name}`,
+  nameLabel: "Pełne imię i nazwisko (jak w dokumencie)",
+  nameHelp: "Wszystkie imiona i nazwiska, dokładnie jak w dokumencie. Ta osoba zobaczy pierwsze imię i nazwisko, a później może wybrać inne części.",
+  nameConfirm: "Potwierdź imię i nazwisko",
+  nameConfirming: "Potwierdzanie…",
+  nameConfirmed: (name: string) => `${name}: imię i nazwisko zostały potwierdzone.`,
+  nameNeedsTwo: "Wpisz co najmniej dwa człony.",
+  verifiedName: (legalName: string, source: "mitid" | "theta") =>
+    `Imię i nazwisko potwierdzone ${source === "mitid" ? "przez MitID" : "przez Theta na podstawie dokumentu"}: ${legalName}`,
+};
+
+export default pl;

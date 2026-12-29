@@ -1,3 +1,4 @@
+import pl from "./pl/notificationMenu";
 import { defineMessages } from "../core";
 
 /**
@@ -6,6 +7,7 @@ import { defineMessages } from "../core";
  * is the settings page's (`settingsNotifications`).
  */
 export default defineMessages({
+  pl,
   da: {
     /** The ⋯, named by its row's sentence. */
     actions: (row: string) => `Handlinger for notifikationen: ${row}`,
@@ -71,25 +73,5 @@ export default defineMessages({
     saveFailed: "Inissiiffiit toqqorneqarsinnaanngillat. Misileeqqigit.",
     loadFailed: "Inissiiffiit aaneqarsinnaanngillat.",
     nothingOffered: "Nalunaarut una pillugu qamitassaaruppoq.",
-  },
-  pl: {
-    actions: (row) => `Działania dla powiadomienia: ${row}`,
-    showLess: "Pokazuj mniej takich",
-    deleted: "Powiadomienie zostało usunięte.",
-    deleteFailed: "Nie udało się usunąć powiadomienia. Spróbuj ponownie.",
-    futureOnly: "Dotyczy to powiadomień otrzymywanych od teraz.",
-    categoryEverywhere: (type) => `${type} (wszędzie)`,
-    turnOffFor: "Wyłącz dla",
-    push: "Push",
-    inApp: "W aplikacji",
-    email: "E-mail",
-    thisPost: (excerpt) => (excerpt ? `Ten post: „${excerpt}”` : "Ten post"),
-    theEvent: (title) => `Wydarzenie: ${title}`,
-    theGroup: (name) => `Grupa: ${name}`,
-    saved: "Zapisano.",
-    seeAllSettings: "Zobacz wszystkie ustawienia powiadomień",
-    saveFailed: "Nie udało się zapisać ustawień. Spróbuj ponownie.",
-    loadFailed: "Nie udało się wczytać ustawień.",
-    nothingOffered: "Dla tego powiadomienia nie ma już nic do wyłączenia.",
   },
 });

@@ -1,7 +1,9 @@
+import pl from "./pl/cLinkPreview";
 import { defineMessages, klCase } from "../core";
 
 /** `LinkPreviewCard` (Theta's own share cards) and `ComposerLinkPreview`. */
 export default defineMessages({
+  pl,
   da: {
     publicGroup: "Offentlig gruppe",
     privateGroup: "Privat gruppe",
@@ -43,19 +45,5 @@ export default defineMessages({
     post: "Allagarsiussaq",
     anonymous: "Ateqanngitsoq",
     removePreview: "Siumoortumik takutitaq peeruk",
-  },
-  pl: {
-    publicGroup: "Grupa publiczna",
-    privateGroup: "Grupa prywatna",
-    secretGroup: "Grupa ukryta",
-    group: "Grupa",
-    invitation: "Zaproszenie",
-    invitedTo: (group) => `Zaproszenie do grupy ${group}`,
-    document: "Dokument",
-    profile: "Profil",
-    event: "Wydarzenie",
-    post: "Post",
-    anonymous: "Anonim",
-    removePreview: "Usuń podgląd",
   },
 });

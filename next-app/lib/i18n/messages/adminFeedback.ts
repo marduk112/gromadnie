@@ -1,10 +1,11 @@
+import pl from "./pl/adminFeedback";
 import { daGenitive, defineMessages } from "../core";
-import { plural as pluralPl } from "../pl";
 
 const plural = (n: number, one: string, many: string) => (n === 1 ? one : many);
 
 /** `/admin/feedback`: the site admin's feedback inbox. */
 export default defineMessages({
+  pl,
   da: {
     title: "Feedback – Admin",
     noAccess: "Ingen adgang",
@@ -302,97 +303,4 @@ export default defineMessages({
   },
   // Greenlandic not yet reviewed: shown in Danish (OSO-1646).
   klPending: ["device"],
-  pl: {
-    title: "Opinie – Administracja",
-    noAccess: "Brak dostępu",
-    heading: "Dziennik opinii",
-    searchPlaceholder: "Szukaj po nazwie lub treści…",
-    searchLabel: "Szukaj po nazwie lub treści",
-    syncHint:
-      "Sprawdza otwarte pozycje połączone z Linear i oznacza je jako rozwiązane lub zignorowane zgodnie z ich statusem w Linear",
-    syncing: "Synchronizowanie…",
-    sync: "Synchronizuj z Linear",
-    syncResult: (checked, moved, skipped) =>
-      `Sprawdzono w Linear: ${pluralPl(checked, "pozycja", "pozycje", "pozycji")}` +
-      (moved > 0 ? ` — zaktualizowano: ${moved}.` : " — bez zmian.") +
-      (skipped > 0 ? ` Pominięto (nie udało się odczytać): ${skipped}.` : ""),
-    syncFailed: "Nie udało się zsynchronizować z Linear. Sprawdź, czy klucz API jest skonfigurowany.",
-    filterAll: "Wszystkie",
-    filterOpen: "Otwarte",
-    filterSolved: "Rozwiązane",
-    filterIgnored: "Zignorowane",
-    notInLinear: "Brak w Linear",
-    emptyAll: "Nie ma jeszcze opinii",
-    emptyFilter: "Brak opinii w tej kategorii",
-    loadingMore: "Wczytywanie kolejnych…",
-
-    statusOpen: "Otwarta",
-    statusSolved: "Rozwiązana",
-    statusIgnored: "Zignorowana",
-    unknownUser: "Nieznany użytkownik",
-    summaryVoice: (who) => `${who}: wiadomość głosowa`,
-    summaryImages: (who, n) => `${who}: ${pluralPl(n, "zdjęcie", "zdjęcia", "zdjęć")}`,
-    collapse: "Zwiń",
-    voiceMessage: "Wiadomość głosowa",
-    device: (info) => `Urządzenie: ${info}`,
-    transcribing: "Transkrybowanie…",
-    transcribeAgain: "Transkrybuj ponownie",
-    transcribe: "Transkrybuj",
-    noSpeech: "Nie wykryto mowy",
-    images: (n) => (n === 1 ? "Zdjęcie" : "Zdjęcia"),
-    imageAlt: (i) => `Zdjęcie ${i}`,
-    markSolved: "Oznacz jako rozwiązaną",
-    ignore: "Zignoruj",
-    reopen: "Otwórz ponownie",
-    markSolvedFor: (name) => `Oznacz opinię jako rozwiązaną, autor: ${name}`,
-    ignoreFor: (name) => `Zignoruj opinię, autor: ${name}`,
-    reopenFor: (name) => `Otwórz ponownie opinię, autor: ${name}`,
-    emailTo: (address) => `Wyślij e-mail na adres ${address}`,
-    noEmail: "Ten użytkownik nie ma adresu e-mail",
-    replyAgain: "Odpowiedz ponownie",
-    replyByEmail: "Odpowiedz e-mailem",
-    openIssue: "otwórz zadanie",
-    creating: "Tworzenie…",
-    createIssue: "Utwórz zadanie w Linear",
-    replySent: (date, by, subject) =>
-      `Odpowiedź wysłana ${date}${by ? ` · od: ${by}` : ""}${subject ? ` · ${subject}` : ""}`,
-
-    defaultSubject: "Odpowiedź na Twoją opinię o Theta",
-    replyTo: (name, address) => `Do: ${name} · ${address ?? "brak adresu e-mail"}`,
-    subject: "Temat",
-    messagePlaceholder: "Napisz wiadomość…",
-    messageLabel: "Napisz wiadomość",
-    sending: "Wysyłanie…",
-    sendEmail: "Wyślij e-mail",
-    cancel: "Anuluj",
-
-    nothingToTranscribe: "Nie ma wiadomości głosowej do transkrypcji.",
-    transcriptionNotConfigured: "Transkrypcja nie jest skonfigurowana w tym środowisku.",
-    mediaUnreadable: "Nie udało się odczytać pliku audio z pamięci.",
-    transcodeFailed: "Nie udało się przekonwertować pliku audio. Spróbuj ponownie.",
-    transcriptionUnavailable: "Usługa transkrypcji teraz nie odpowiada. Spróbuj ponownie.",
-    transcribeFailed: "Nie udało się przepisać wiadomości głosowej.",
-    linearInFlight: "Dla tej opinii właśnie powstaje zadanie w Linear. Spróbuj za chwilę.",
-    linearNotConfigured: "Linear nie jest skonfigurowany w tym środowisku.",
-    linearUnavailable: "Linear teraz nie odpowiada. Nic nie zostało utworzone. Spróbuj ponownie.",
-    linearFailed: "Nie udało się utworzyć zadania w Linear.",
-    noRecipientAddress: "Nadawca nie ma adresu e-mail, więc nie można wysłać odpowiedzi.",
-    emailDisabled: "Wysyłanie e-maili jest wyłączone w tym środowisku.",
-    replyFailed: "Nie udało się wysłać e-maila. Spróbuj ponownie.",
-    filterFixed: "Naprawione – bez odpowiedzi",
-    emptyFixed: "Żadne naprawione pozycje nie czekają na odpowiedź",
-    fixedBanner: (date) => `Naprawione w Linear ${date} — nadawca nie dostał jeszcze odpowiedzi.`,
-    writeFixReply: "Napisz odpowiedź",
-    dismissFixReply: "Odpowiedź niepotrzebna",
-    repliesHeading: (n) => pluralPl(n, "odpowiedź", "odpowiedzi", "odpowiedzi"),
-    postedToLinear: "w Linear",
-    notPostedToLinear: "jeszcze nie w Linear",
-    linkIssue: "Połącz z zadaniem",
-    linkPlaceholder: "OSO-123 lub link do zadania",
-    linking: "Łączenie…",
-    link: "Połącz",
-    linkNotFound: "W Linear nie ma zadania o tym numerze.",
-    linkAlreadyLinked: "Ta opinia jest już połączona z innym zadaniem.",
-    linkFailed: "Nie udało się połączyć opinii z zadaniem.",
-  },
 });

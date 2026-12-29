@@ -1,7 +1,9 @@
+import pl from "./pl/cUnread";
 import { defineMessages } from "../core";
 
 /** `UnreadMarker`, `UnreadSwitch`, and the read/unread rows of a list row's ⋯ (OSO-1640). */
 export default defineMessages({
+  pl,
   da: {
     unread: "Ulæst",
     /** Alle / Ulæste (`UnreadSwitch`): every row, or the unread ones. */
@@ -25,12 +27,5 @@ export default defineMessages({
     // "Atuarneqanngitsut" the old "Kun ulæste"'s without "kisimik".
     showAll: "Tamarmik",
     showUnread: "Atuarneqanngitsut",
-  },
-  pl: {
-    unread: "Nieprzeczytane",
-    showAll: "Wszystkie",
-    showUnread: "Nieprzeczytane",
-    markRead: "Oznacz jako przeczytane",
-    markUnread: "Oznacz jako nieprzeczytane",
   },
 });

@@ -1,7 +1,9 @@
+import pl from "./pl/cChat";
 import { defineMessages } from "../core";
 
 /** `ChatDock`: the docked conversation windows. */
 export default defineMessages({
+  pl,
   da: {
     unread: (n: number) => `${n} ulæste`,
     openFullView: "Åbn i fuld visning",
@@ -22,12 +24,5 @@ export default defineMessages({
     expand: "Oqaloqatigiinneq sivitsoruk",
     minimise: "Oqaloqatigiinneq sivikilliuk",
     close: "Oqaloqatigiinneq matujuk",
-  },
-  pl: {
-    unread: (n) => `Nieprzeczytane: ${n}`,
-    openFullView: "Otwórz w pełnym widoku",
-    expand: "Rozwiń rozmowę",
-    minimise: "Zminimalizuj rozmowę",
-    close: "Zamknij rozmowę",
   },
 });

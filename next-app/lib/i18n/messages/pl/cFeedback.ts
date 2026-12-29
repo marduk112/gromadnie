@@ -1,0 +1,37 @@
+import type { ReactNode } from "react";
+
+const pl = {
+  imageUploadFailed: "Nie udało się przesłać zdjęcia. Spróbuj ponownie.",
+  microphoneDenied: "Brak dostępu do mikrofonu. Sprawdź ustawienia przeglądarki.",
+  voiceUploadFailed: "Nie udało się przesłać wiadomości głosowej",
+  bodyEmpty: "Przed wysłaniem napisz wiadomość lub dodaj załącznik.",
+  attachmentNotOwned: "Nie można użyć jednego z załączników. Spróbuj przesłać go ponownie.",
+  rateLimited: "Zbyt wiele zgłoszeń. Odczekaj chwilę i spróbuj ponownie.",
+  sendFailed: "Nie udało się wysłać Twojej opinii. Spróbuj ponownie.",
+  giveFeedback: "Podziel się opinią",
+  underDevelopment: "Theta wciąż powstaje: Twoje zdanie się liczy",
+  thanks: "Dzięki za opinię!",
+  thanksBody: "Wykorzystamy ją, aby ulepszyć Thetę.",
+  modeText: "Tekst",
+  modeVoice: "Głos",
+  placeholder: "Co na razie myślisz o Thecie?",
+  removePhoto: (n: number) => `Usuń zdjęcie ${n}`,
+  addImage: "Dodaj zdjęcie",
+  orPaste: "· lub wklej za pomocą Ctrl+V",
+  tapToRecord: "Dotknij, aby nagrać",
+  recording: "Nagrywanie… dotknij, aby zatrzymać",
+  recordAgain: "Nagraj ponownie",
+  sending: "Wysyłanie…",
+  uploading: "Przesyłanie…",
+  sendFeedback: "Wyślij opinię",
+  discardTitle: "Odrzucić opinię?",
+  discardBody: "Twoja opinia nie została jeszcze wysłana. Jeśli teraz zamkniesz okno, przepadnie.",
+  discard: "Odrzuć",
+  keepWriting: "Pisz dalej",
+  sendClientInfo: (info: string) => `Dołącz informacje techniczne: ${info}`,
+  help: (faq: ReactNode, guide: ReactNode, mail: ReactNode) => ["Masz pytanie? Zobacz: ", faq, " i ", guide, ", albo napisz na ", mail, "."],
+  faqLink: "FAQ",
+  guideLink: "przewodnik użytkownika",
+};
+
+export default pl;

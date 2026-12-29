@@ -1,7 +1,9 @@
+import pl from "./pl/cGroupTree";
 import { defineMessages } from "../core";
 
 /** The side menu's sub-groups under their parent (OSO-1309): the chevron that folds them in and out. */
 export default defineMessages({
+  pl,
   da: {
     foldIn: (name: string) => `Fold undergrupperne i ${name} ind`,
     foldOut: (name: string) => `Fold undergrupperne i ${name} ud`,
@@ -21,8 +23,4 @@ export default defineMessages({
   klPending: [
     "foldIn", "foldOut",
   ],
-  pl: {
-    foldIn: (name) => `Zwiń podgrupy grupy ${name}`,
-    foldOut: (name) => `Rozwiń podgrupy grupy ${name}`,
-  },
 });

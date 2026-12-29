@@ -1,5 +1,5 @@
+import pl from "./pl/bookmarks";
 import { defineMessages } from "../core";
-import { plural } from "../pl";
 
 /**
  * GEMTE: the ⋮ row on a post ("Gem opslag" / "Fjern fra gemte") and on a
@@ -8,6 +8,7 @@ import { plural } from "../pl";
  * Private: nobody else sees a save.
  */
 export default defineMessages({
+  pl,
   da: {
     title: "Gemte",
     save: "Gem opslag",
@@ -88,26 +89,4 @@ export default defineMessages({
     "found",
     "commentOnAPost",
   ],
-  pl: {
-    title: "Zapisane",
-    save: "Zapisz post",
-    saveComment: "Zapisz komentarz",
-    unsave: "Usuń z zapisanych",
-    saved: "Zapisano",
-    removed: "Usunięto z zapisanych",
-    failed: "Nie udało się zapisać posta. Spróbuj ponownie.",
-    removeFailed: "Nie udało się usunąć posta z zapisanych. Spróbuj ponownie.",
-    commentFailed: "Nie udało się zapisać komentarza. Spróbuj ponownie.",
-    commentRemoveFailed: "Nie udało się usunąć komentarza z zapisanych. Spróbuj ponownie.",
-    empty: "Nie masz jeszcze zapisanych treści. Wybierz ⋮ przy poście lub komentarzu, a potem „Zapisz post” lub „Zapisz komentarz”.",
-    loadFailed: "Nie udało się wczytać zapisanych treści",
-    signInToSeeWhat: "zapisane treści",
-    search: "Szukaj w zapisanych",
-    noMatches: (q) => `Brak zapisanych postów i komentarzy pasujących do „${q}”`,
-    found: (n, more) =>
-      more
-        ? `Znaleziono ponad ${plural(n, "wynik", "wyniki", "wyników")}`
-        : `Znaleziono ${plural(n, "wynik", "wyniki", "wyników")}`,
-    commentOnAPost: "Komentarz do posta",
-  },
 });

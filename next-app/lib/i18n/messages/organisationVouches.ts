@@ -1,3 +1,4 @@
+import pl from "./pl/organisationVouches";
 import { defineMessages } from "../core";
 
 /**
@@ -91,6 +92,7 @@ const en = {
 };
 
 export default defineMessages({
+  pl,
   da: {
     vouchedBy: (organisation: string) => `Verificeret af ${organisation}`,
     sectionTitle: "Verificér for en organisation",
@@ -171,87 +173,4 @@ export default defineMessages({
   en,
   kl: en,
   klPending: Object.keys(en) as (keyof typeof en)[],
-  pl: {
-    // The badge
-    vouchedBy: (organisation) => `Weryfikacja: ${organisation}`,
-    // Indstillinger → Organisationer
-    sectionTitle: "Weryfikuj w imieniu organizacji",
-    sectionIntro: "Tutaj zapraszasz osoby, które Twoja organizacja zna, i potwierdzasz ich tożsamość w prowadzonych przez nią grupach.",
-    open: "Otwórz",
-    offerToYou: (organisation) => `Organizacja ${organisation} prosi Cię o weryfikowanie osób w jej imieniu.`,
-    acceptOffer: "Przyjmij",
-    declineOffer: "Nie, dziękuję",
-    manageVouchers: "Kto może weryfikować",
-    // The organisation's page
-    pageTitle: (organisation) => `Weryfikacja dla organizacji ${organisation}`,
-    loadFailed: "Nie udało się wczytać strony.",
-    failed: "Nie udało się. Spróbuj ponownie.",
-    vouchersTitle: "Kto może weryfikować",
-    vouchersIntro:
-      "Osoby z tej listy mogą zapraszać w imieniu organizacji. Najpierw muszą przejść weryfikację przez MitID lub przez Theta i przyjąć tę rolę.",
-    voucherOffered: "Zaproponowano, jeszcze nie przyjęto",
-    voucherGrantedBy: (name, date) => `Dodane przez: ${name}, ${date}`,
-    voucherRemove: "Usuń",
-    voucherStepDown: "Zrezygnuj",
-    voucherAdd: "Dodaj osobę z zespołu",
-    voucherAddLabel: "Numer profilu lub link",
-    voucherAddHint: "Znajdź profil tej osoby w Theta i skopiuj jego numer lub link.",
-    voucherAddInvalid: "Wpisz numer profilu lub wklej link do profilu.",
-    voucherAddSubmit: "Zaproponuj rolę",
-    voucherAdded: "Rola została zaproponowana. Zacznie działać, gdy ta osoba ją przyjmie.",
-    noVouchers: "W tej chwili nikt nie może weryfikować w imieniu organizacji.",
-    inviteTitle: "Zaproś osobę",
-    inviteIntro:
-      "Osoba dostanie e-mail z linkiem. Po przyjęciu zaproszenia dołączy do wybranych grup i będzie w nich traktowana jako zweryfikowana.",
-    nameLabel: "Imię i nazwisko",
-    emailLabel: "E-mail",
-    groupsLegend: "Grupy",
-    noGroups: "Organizacja nie prowadzi jeszcze żadnych grup. Najpierw administrator grupy musi ją do niej zaprosić.",
-    adultLabel: "Ta osoba ma ukończone 18 lat",
-    adultHelp: "Potwierdzasz to w imieniu organizacji.",
-    adultRequired: "Potwierdź, że ta osoba ma ukończone 18 lat.",
-    groupsRequired: "Wybierz co najmniej jedną grupę.",
-    inviteSubmit: "Wyślij zaproszenie",
-    inviteSending: "Wysyłanie",
-    inviteSent: (email) => `Zaproszenie wysłane na adres ${email}.`,
-    listTitle: "Zaproszenia",
-    listEmpty: "Nie ma jeszcze zaproszeń.",
-    statusInvited: "Zaproszenie wysłane",
-    statusAccepted: "Przyjęte",
-    statusExpired: "Wygasło",
-    statusRemoved: "Usunięte",
-    vouchedByLine: (name) => `Zaproszenie od: ${name}`,
-    resend: "Wyślij ponownie",
-    resent: "Zaproszenie wysłane ponownie.",
-    remove: "Usuń",
-    removeTitle: (name) => `Usunąć: ${name}?`,
-    removeBody:
-      "Zaproszenie przestanie działać. Jeśli zostało przyjęte, ta osoba opuści grupy organizacji i będzie mogła już tylko czytać, bez możliwości pisania. Jeśli ma też weryfikację przez MitID lub przez Theta, zachowa swoje grupy.",
-    removeConfirm: "Usuń",
-    cancel: "Anuluj",
-    // The landing page
-    landingTitle: (organisation) => `Masz zaproszenie do Theta od organizacji ${organisation}`,
-    landingBy: (name) => `Od: ${name}.`,
-    landingGroups: "Dołączysz do",
-    landingScope:
-      "Organizacja potwierdza Twoją tożsamość. Obowiązuje to w grupach, które prowadzi. Aby pisać w innych miejscach Theta, możesz później zweryfikować się przez MitID.",
-    landingGone: "To zaproszenie zostało już wykorzystane, usunięte lub wygasło. Poproś organizację o nowe.",
-    landingSignIn: "Zaloguj się, aby przyjąć",
-    landingOtherAccount: (email) => `To zaproszenie jest dla adresu ${email}. Wyloguj się i zaloguj na ten adres.`,
-    landingAccept: "Przyjmij zaproszenie",
-    landingSignUpTitle: "Załóż konto",
-    firstNameLabel: "Imię",
-    lastNameLabel: "Nazwisko",
-    passwordLabel: "Wybierz hasło (co najmniej 10 znaków)",
-    signUpSubmit: "Załóż konto",
-    signingUp: "Zakładanie konta",
-    // The refusal
-    scopeTitle: "Tutaj potrzebujesz MitID",
-    scopeBody: (organisations) =>
-      `Twoją tożsamość w swoich grupach potwierdza: ${organisations}. Tutaj potrzebna jest weryfikacja przez MitID.`,
-    scopeBodyNoName: "Twoja organizacja potwierdza Twoją tożsamość w grupach, które prowadzi. Tutaj potrzebna jest weryfikacja przez MitID.",
-    // Indstillinger → Verificering
-    settingsLine: (organisations) =>
-      `Twoją tożsamość potwierdza: ${organisations}. Obowiązuje to w prowadzonych grupach. Zweryfikuj się przez MitID, aby pisać wszędzie w Theta.`,
-  },
 });

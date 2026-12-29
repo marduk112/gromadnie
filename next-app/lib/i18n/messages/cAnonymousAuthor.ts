@@ -1,3 +1,4 @@
+import pl from "./pl/cAnonymousAuthor";
 import { defineMessages } from "../core";
 
 /**
@@ -8,6 +9,7 @@ import { defineMessages } from "../core";
  * mobile/src/post/Author.tsx, mobile/src/post/hooks.ts).
  */
 export default defineMessages({
+  pl,
   da: {
     postAuthor: "Forfatter til opslaget",
     writingAnonymously: "Du skriver anonymt, fordi opslaget er anonymt.",
@@ -40,16 +42,5 @@ export default defineMessages({
     reactBody: "Qisuariaatit kinaassutsimik nalunaarsimassapput. Allat takusinnaassavaat qanoq qisuariarsimanerit.",
     reactConfirm: "Qisuariarit",
     anonymousRefused: "Eqimattami akuerisaajunnaarput oqaaseqaatit kinaassutsimik nalunaanngitsut. Oqaaseqaatinni kinaassutsit takutinneqassaaq.",
-  },
-  pl: {
-    postAuthor: "Autor posta",
-    writingAnonymously: "Piszesz anonimowo, ponieważ post jest anonimowy.",
-    nameTitle: "Skomentować pod własnym imieniem?",
-    nameBody: "Wtedy inni zobaczą, że to Twój post.",
-    nameConfirm: "Użyj mojego imienia",
-    reactTitle: "Zareagować pod własnym imieniem?",
-    reactBody: "Reakcje nie są anonimowe. Inni zobaczą Twoją reakcję.",
-    reactConfirm: "Zareaguj",
-    anonymousRefused: "Grupa nie pozwala już na anonimowe komentarze. Przy Twoim komentarzu pojawi się Twoje imię.",
   },
 });

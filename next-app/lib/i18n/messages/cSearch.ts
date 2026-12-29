@@ -1,11 +1,12 @@
+import pl from "./pl/cSearch";
 import { defineMessages, klCase } from "../core";
-import { plural } from "../pl";
 
 /**
  * `SearchResultRow`: one hit in the header's search and on `/soeg`. The
  * people's words (OSO-1427) are the app's search screen's too.
  */
 export default defineMessages({
+  pl,
   da: {
     private: "Privat",
     inGroup: (group: string) => `i ${group}`,
@@ -53,20 +54,5 @@ export default defineMessages({
     sharedGroups: (n) => (n === 1 ? "Eqimattaq ataatsimoorfik 1" : `Eqimattat ataatsimoorfiit ${n}`),
     peopleMinLength: "Inunnik nassaarniarlutit naqinnerit minnerpaamik marluk allakkit",
     peopleTypeMore: "Inernerit amerlavallaartut nassaaraagut. Atermi allannerulaarit, inernerit eqikkaamisinniassavagut.",
-  },
-  pl: {
-    private: "Prywatna",
-    inGroup: (group) => `w grupie ${group}`,
-    postInGroup: (group) => `Post w grupie ${group}`,
-    commentInGroup: (group) => `Komentarz w grupie ${group}`,
-    commentOn: (post) => `Komentarz do „${post}”`,
-    group: "Grupa",
-    event: "Wydarzenie",
-    anonymous: "Anonim",
-    people: "Osoby",
-    person: "Osoba",
-    sharedGroups: (n) => plural(n, "wspólna grupa", "wspólne grupy", "wspólnych grup"),
-    peopleMinLength: "Wpisz co najmniej 2 litery, aby wyszukać osoby",
-    peopleTypeMore: "Pokazujemy najwyżej 20 osób. Wpisz więcej liter, aby znaleźć właściwą.",
   },
 });

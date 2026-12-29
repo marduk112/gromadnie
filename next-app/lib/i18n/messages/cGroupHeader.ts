@@ -1,5 +1,5 @@
+import pl from "./pl/cGroupHeader";
 import { defineMessages } from "../core";
-import { plural } from "../pl";
 
 const PRIVACY_DA: Record<string, string> = {
   public: "Offentlig",
@@ -29,18 +29,9 @@ const PRIVACY_KL: Record<string, string> = {
   secret_group: "Toqqortaq",
 };
 
-const PRIVACY_PL: Record<string, string> = {
-  public: "Publiczna",
-  public_group: "Publiczna",
-  private: "Prywatna",
-  private_group: "Prywatna",
-  restricted: "Ograniczona",
-  restricted_group: "Ograniczona",
-  secret_group: "Ukryta",
-};
-
 /** `GroupHeader`: the cover, the name, the membership buttons and the tabs. */
 export default defineMessages({
+  pl,
   da: {
     /** `undefined` for a level this map does not know; the caller falls back to the raw value. */
     privacy: (level: string): string | undefined => PRIVACY_DA[level],
@@ -198,54 +189,4 @@ export default defineMessages({
   },
   // Greenlandic not yet reviewed: shown in Danish (OSO-1646).
   klPending: ["backToInvitation", "youAreInvited"],
-  pl: {
-    privacy: (level) => PRIVACY_PL[level],
-    tabDiscussion: "Posty",
-    tabGroupChat: "Czat",
-    groupChatUnread: (n) => plural(n, "nieprzeczytana wiadomość", "nieprzeczytane wiadomości", "nieprzeczytanych wiadomości"),
-    groupChatNew: "nowe wiadomości",
-    tabAbout: "O grupie",
-    tabEvents: "Wydarzenia",
-    tabMembers: "Członkowie",
-    seeAllMembers: (more) => `${more} — zobacz wszystkich`,
-    tabGallery: "Galeria",
-    tabDocuments: "Dokumenty",
-    tabSubgroups: "Podgrupy",
-    tabEmojis: "Emoji",
-    tabAdmin: "Zarządzanie",
-    roleAdmin: "Administrator",
-    roleModerator: "Moderator",
-    roleMember: "Członek",
-    withdrawFailed: "Nie udało się wycofać prośby. Spróbuj ponownie.",
-    leaveFailed: "Nie udało się opuścić grupy. Spróbuj ponownie.",
-    uploadingDots: "Przesyłanie...",
-    changeCover: "Zmień zdjęcie w tle",
-    leaveGroup: "Opuść grupę",
-    membership: "Członkostwo",
-    memberButton: "Należysz",
-    manageNotifications: "Ustaw powiadomienia",
-    administration: "Zarządzanie",
-    groupPages: "Strony grupy",
-    waiting: (n) => `Oczekuje: ${n}`,
-    undo: "Cofnij",
-    requestSent: "Prośba wysłana",
-    sendingRequest: "Wysyłanie prośby...",
-    joining: "Dołączanie...",
-    invited: "Masz zaproszenie",
-    requestToJoin: "Poproś o dołączenie",
-    join: "Dołącz",
-    signInToJoin: "Zaloguj się, aby dołączyć",
-    newToTheta: "Nie masz konta? Poproś o link z zaproszeniem osobę, która udostępniła ten adres.",
-    backToInvitation: "Wróć do zaproszenia",
-    youAreInvited: "Masz zaproszenie do tej grupy. Dołącz z poziomu zaproszenia.",
-    withdrawTitle: "Wycofać prośbę?",
-    leaveTitle: "Opuścić grupę?",
-    withdrawBody: (group) =>
-      `Twoja prośba o dołączenie do grupy ${group} zostanie usunięta i administratorzy przestaną ją widzieć. Możesz poprosić ponownie.`,
-    leaveBody: (group) =>
-      `Przestaniesz należeć do grupy ${group} i nie będziesz móc w niej publikować. Później możesz ponownie poprosić o dołączenie.`,
-    withdraw: "Wycofaj",
-    withdrawing: "Wycofywanie…",
-    leaving: "Opuszczanie…",
-  },
 });

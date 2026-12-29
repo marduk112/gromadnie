@@ -1,3 +1,4 @@
+import pl from "./pl/groupFollow";
 import { defineMessages } from "../core";
 
 /**
@@ -5,6 +6,7 @@ import { defineMessages } from "../core";
  * side menu's Følger section and the feed card's small "Følger".
  */
 export default defineMessages({
+  pl,
   da: {
     follow: "Følg gruppen",
     unfollow: "Stop med at følge",
@@ -31,13 +33,5 @@ export default defineMessages({
     following: "Malinnaaffigisatit",
     followingGroup: (group) => `${group}, malinnaaffigisat`,
     followFailed: "Iluatsinngilaq. Misileeqqigit.",
-  },
-  pl: {
-    follow: "Obserwuj grupę",
-    unfollow: "Przestań obserwować",
-    youFollow: "Obserwujesz",
-    following: "Obserwujesz",
-    followingGroup: (group) => `${group}, obserwujesz`,
-    followFailed: "Nie udało się. Spróbuj ponownie.",
   },
 });

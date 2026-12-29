@@ -1,3 +1,4 @@
+import pl from "./pl/cCalendar";
 import { defineMessages } from "../core";
 
 /** Calendar column headers, Monday first: long (sm and up) and short. */
@@ -8,26 +9,9 @@ const DAYS_SHORT_EN = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
 const DAYS_KL = ["Ata", "Mar", "Pin", "Sis", "Tal", "Arf", "Sap"];
 const DAYS_SHORT_KL = ["At", "Ma", "Pi", "Si", "Ta", "Ar", "Sa"];
 
-const DAYS_PL = ["Pon", "Wt", "Śr", "Czw", "Pt", "Sob", "Niedz"];
-const DAYS_SHORT_PL = ["Pn", "Wt", "Śr", "Cz", "Pt", "So", "Nd"];
-/** The month after a day number is in the genitive: "5 maja". */
-const MONTH_GENITIVE_PL: Record<string, string> = {
-  styczeń: "stycznia",
-  luty: "lutego",
-  marzec: "marca",
-  kwiecień: "kwietnia",
-  maj: "maja",
-  czerwiec: "czerwca",
-  lipiec: "lipca",
-  sierpień: "sierpnia",
-  wrzesień: "września",
-  październik: "października",
-  listopad: "listopada",
-  grudzień: "grudnia",
-};
-
 /** `AddToCalendarButton` and `CalendarView`. */
 export default defineMessages({
+  pl,
   da: {
     addToCalendar: "Tilføj til kalender",
     previousMonth: "Forrige måned",
@@ -68,18 +52,5 @@ export default defineMessages({
     dayAndMonth: (day, month) => `${day}. ${month}`,
     noEventsThisDay: "Ullumi tassani pisussaqanngilaq.",
     public: "Tamanut ammasoq",
-  },
-  pl: {
-    addToCalendar: "Dodaj do kalendarza",
-    previousMonth: "Poprzedni miesiąc",
-    nextMonth: "Następny miesiąc",
-    today: "Dzisiaj",
-    dayNames: () => DAYS_PL,
-    dayNamesShort: () => DAYS_SHORT_PL,
-    more: (n) => `+${n} więcej`,
-    loadingEvents: "Wczytywanie wydarzeń...",
-    dayAndMonth: (day, month) => `${day} ${MONTH_GENITIVE_PL[month.toLowerCase()] ?? month}`,
-    noEventsThisDay: "Brak wydarzeń tego dnia.",
-    public: "Publiczne",
   },
 });

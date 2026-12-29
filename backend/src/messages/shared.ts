@@ -1,7 +1,9 @@
+import pl from "./pl/shared.ts";
 import { defineMessages } from "../lib/i18n.ts";
 
 /** Sentences more than one area of the API answers with. */
 export default defineMessages({
+  pl,
   da: {
     fileNotFoundOrNotOwned: "Filen findes ikke eller tilhører en anden bruger.",
     fileNotOwned: "Filen tilhører en anden bruger.",
@@ -36,16 +38,5 @@ export default defineMessages({
     commentEmpty: "Oqaaseqaat imaqanngilaq.",
     anonymous: "Ateqanngitsoq",
     unnamedUser: (id) => `Atuisoq ${id}`,
-  },
-  pl: {
-    fileNotFoundOrNotOwned: "Plik nie istnieje lub należy do innej osoby.",
-    fileNotOwned: "Plik należy do innej osoby.",
-    fieldReadOnly: "Tego pola nie można zmienić.",
-    noAccessToGroup: "Nie masz dostępu do tej grupy.",
-    chooseEmoji: "Wybierz emoji",
-    emojiNoColons: "Wpisz nazwę emoji bez dwukropków, np. smile zamiast :smile:",
-    commentEmpty: "Komentarz jest pusty.",
-    anonymous: "Anonim",
-    unnamedUser: (id) => `Użytkownik ${id}`,
   },
 });

@@ -1,7 +1,9 @@
+import pl from "./pl/notifications";
 import { defineMessages } from "../core";
 
 /** `/notifikationer`. The sentence on each row comes from the server. */
 export default defineMessages({
+  pl,
   da: {
     title: "Notifikationer",
     markAllRead: "Marker alle som læst",
@@ -42,16 +44,5 @@ export default defineMessages({
     loadFailed: "Nalunaarutit aaneqarsinnaanngillat.",
     loadingMore: "Suli aaneqarput…",
     quoted: (text) => `“${text}”`,
-  },
-  pl: {
-    title: "Powiadomienia",
-    markAllRead: "Oznacz wszystkie jako przeczytane",
-    empty: "Nie masz jeszcze powiadomień",
-    showLabel: "Pokaż powiadomienia",
-    noUnread: "Brak nieprzeczytanych powiadomień",
-    loadFailed: "Nie udało się wczytać powiadomień.",
-    loadingNotifications: "Wczytywanie powiadomień",
-    loadingMore: "Wczytywanie kolejnych…",
-    quoted: (text) => `„${text}”`,
   },
 });

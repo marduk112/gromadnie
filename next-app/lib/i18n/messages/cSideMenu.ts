@@ -1,7 +1,9 @@
+import pl from "./pl/cSideMenu";
 import { defineMessages, klCase } from "../core";
 
 /** `SideMenu` — the desktop left menu. Its other words are the ones the pages it links to already use. */
 export default defineMessages({
+  pl,
   da: {
     invitationTo: (name: string) => `Invitation til ${name}`,
     acceptInvite: "Accepter",
@@ -67,27 +69,5 @@ export default defineMessages({
     moveDown: "Ammut nuuguk",
     moveBottom: "Allermut nuuguk",
     moved: (name, place, of) => `${name} nuunneqarpoq: ${place}/${of}`,
-  },
-  pl: {
-    invitationTo: (name) => `Zaproszenie: ${name}`,
-    acceptInvite: "Przyjmij",
-    declineInvite: "Odrzuć",
-    inviteFailed: "Nie udało się. Spróbuj ponownie.",
-    mainMenu: "Menu główne",
-    allGroups: "Przeglądaj grupy",
-    allEvents: "Przeglądaj wydarzenia",
-    admin: "Administracja",
-    manageGroup: (name) => `Zarządzaj: ${name}`,
-    manageGroupWaiting: (name, n) => `Zarządzaj: ${name}, oczekuje: ${n}`,
-    unread: (n) => `Nieprzeczytane: ${n}`,
-    reorder: "Zmień kolejność",
-    reorderDone: "Gotowe",
-    moveGroup: (name) => `Przenieś: ${name}`,
-    moveHint: "Przeciągnij, aby przenieść, lub kliknij, aby zobaczyć więcej opcji",
-    moveTop: "Na początek",
-    moveUp: "W górę",
-    moveDown: "W dół",
-    moveBottom: "Na koniec",
-    moved: (name, place, of) => `${name}: nowe miejsce ${place} z ${of}`,
   },
 });

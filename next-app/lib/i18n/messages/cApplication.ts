@@ -1,7 +1,9 @@
+import pl from "./pl/cApplication";
 import { defineMessages } from "../core";
 
 /** `ApplicationModal`: answering a group's questions to join. */
 export default defineMessages({
+  pl,
   da: {
     title: "Ansøg om medlemskab",
     intro: "Besvar venligst følgende spørgsmål",
@@ -19,11 +21,5 @@ export default defineMessages({
     intro: "Apeqqutit makku akikkit",
     sendingDots: "Nassiunneqarpoq...",
     submit: "Qinnuteqaat nassiuguk",
-  },
-  pl: {
-    title: "Wniosek o członkostwo",
-    intro: "Odpowiedz na poniższe pytania",
-    sendingDots: "Wysyłanie...",
-    submit: "Wyślij wniosek",
   },
 });

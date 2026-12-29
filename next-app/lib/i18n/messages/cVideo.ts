@@ -1,7 +1,9 @@
+import pl from "./pl/cVideo";
 import { defineMessages } from "../core";
 
 /** `VideoPlayer`. */
 export default defineMessages({
+  pl,
   da: {
     removeVideo: "Fjern video",
     processing: "Videoen behandles…",
@@ -38,16 +40,5 @@ export default defineMessages({
     showDescription: "Videomi nassuiaat takutiguk",
     hideDescription: "Videomi nassuiaat isertuuguk",
     descriptionHeading: "Videomi nassuiaat",
-  },
-  pl: {
-    removeVideo: "Usuń film",
-    processing: "Przetwarzanie filmu…",
-    video: "Film",
-    processingFailed: "Nie udało się przetworzyć filmu",
-    removing: "Usuwanie…",
-    cantPlay: "Nie można teraz odtworzyć filmu",
-    showDescription: "Pokaż opis filmu",
-    hideDescription: "Ukryj opis filmu",
-    descriptionHeading: "Opis filmu",
   },
 });

@@ -1,3 +1,4 @@
+import pl from "./pl/groupSidebarCards";
 import { defineMessages } from "../core";
 
 /**
@@ -6,6 +7,7 @@ import { defineMessages } from "../core";
  * editor reads.
  */
 export default defineMessages({
+  pl,
   da: {
     heading: "Infokort under Om",
     intro: "Fx nyttige links eller svar på det, folk plejer at spørge om. Hvert infokort vises for sig under Om.",
@@ -110,35 +112,4 @@ export default defineMessages({
     "moveDown", "moveUp", "newCard", "questionOf", "questionPlaceholder", "remove", "saveFailed",
     "subgroupsHelp", "text", "title",
   ],
-  pl: {
-    heading: "Karty w sekcji „O grupie”",
-    intro: "Na przykład przydatne linki albo odpowiedzi na częste pytania. Każda karta jest wyświetlana osobno w sekcji „O grupie”.",
-    questionOf: (n) => `Tytuł karty ${n}`,
-    answerOf: (n) => `Treść karty ${n}`,
-    questionPlaceholder: "Tytuł, np. Przydatne linki",
-    answerPlaceholder: "Treść",
-    add: "+ Dodaj kartę",
-    moveUp: (n) => `Przesuń kartę ${n} w górę`,
-    moveDown: (n) => `Przesuń kartę ${n} w dół`,
-    remove: (n) => `Usuń kartę ${n}`,
-    cardGone: "Ta karta już nie istnieje.",
-    editCard: (title) => `Edytuj: ${title}`,
-    newCard: "Nowa karta",
-    editTitle: "Edytuj kartę",
-    title: "Tytuł",
-    text: "Treść",
-    save: "Zapisz",
-    saving: "Zapisywanie…",
-    deleteCard: "Usuń",
-    confirmDelete: (title) => `Usunąć kartę „${title}”?`,
-    saveFailed: "Nie udało się zapisać karty. Spróbuj ponownie.",
-    kind: "Co ma pokazywać karta?",
-    kindText: "Tekst",
-    kindSubgroups: "Podgrupy",
-    kindGroups: "Polecane grupy",
-    subgroupsHelp: "Karta pokazuje podgrupy tej grupy i sama się aktualizuje, gdy pojawiają się nowe.",
-    findGroup: "Znajdź grupę",
-    groupsHelp: "Każdy czytelnik widzi tylko te grupy, które sam może znaleźć.",
-    emptyList: "Nie ma jeszcze grup do pokazania.",
-  },
 });

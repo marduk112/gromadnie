@@ -1,7 +1,9 @@
+import pl from "./pl/cLocation";
 import { defineMessages } from "../core";
 
 /** `LocationPicker`. */
 export default defineMessages({
+  pl,
   da: {
     clear: "Ryd",
     searchPlaceholder: "Søg region, kommune eller postnummer…",
@@ -13,9 +15,5 @@ export default defineMessages({
   kl: {
     clear: "Peeruk",
     searchPlaceholder: "Nunap immikkoortuanik, kommunimik imaluunniit allakkeriviup normuanik ujarlerit...",
-  },
-  pl: {
-    clear: "Wyczyść",
-    searchPlaceholder: "Szukaj regionu, gminy lub kodu pocztowego…",
   },
 });

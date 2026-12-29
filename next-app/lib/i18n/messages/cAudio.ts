@@ -1,7 +1,9 @@
+import pl from "./pl/cAudio";
 import { defineMessages } from "../core";
 
 /** `AudioPlayer`. */
 export default defineMessages({
+  pl,
   da: {
     play: "Afspil",
     pause: "Pause",
@@ -30,13 +32,5 @@ export default defineMessages({
     speed: (x: string) => `Sukkassuseq ${x}`,
     // Unreviewed Greenlandic (OSO-1339). New wording.
     unplayable: "Tusarnaarneqarsinnaanngilaq",
-  },
-  pl: {
-    play: "Odtwórz",
-    pause: "Pauza",
-    position: "Odtworzono",
-    positionOf: (at: string, of: string) => `${at} z ${of}`,
-    speed: (x: string) => `Prędkość ${x}`,
-    unplayable: "Nie można odtworzyć",
   },
 });

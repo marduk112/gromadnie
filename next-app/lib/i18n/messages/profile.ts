@@ -1,7 +1,9 @@
+import pl from "./pl/profile";
 import { defineMessages } from "../core";
 
 /** `/profil/[id]`. */
 export default defineMessages({
+  pl,
   da: {
     mitidVerified: "Din identitet er bekræftet med MitID.",
     cprTaken: "Dette CPR-nummer er allerede knyttet til en anden konto.",
@@ -135,45 +137,4 @@ export default defineMessages({
   },
   // Greenlandic not yet reviewed: shown in Danish (OSO-1646).
   klPending: ["verifiedWithMitid"],
-  pl: {
-    mitidVerified: "Twoja tożsamość została potwierdzona przez MitID.",
-    cprTaken: "Ten numer CPR jest już powiązany z innym kontem.",
-    noCpr: "MitID nie zwrócił numeru CPR. Sprawdź ustawienia Idura.",
-    mitidFailed: "Weryfikacja przez MitID nie powiodła się. Spróbuj ponownie.",
-    saved: "Twój profil został zapisany.",
-    saveFailed: "Nie udało się zapisać profilu. Spróbuj ponownie.",
-    coverUpdated: "Zaktualizowano zdjęcie w tle.",
-    coverFailed: "Nie udało się przesłać zdjęcia w tle. Spróbuj ponownie.",
-    avatarUpdated: "Zaktualizowano zdjęcie profilowe.",
-    avatarFailed: "Nie udało się przesłać zdjęcia profilowego. Spróbuj ponownie.",
-    notFound: "Ten profil nie istnieje",
-    notFoundHint: "Link może być nieaktualny. W adresach profili nazwy użytkowników zastąpiono numerami.",
-    signInToSeeWhat: "profil",
-    rateLimited: "Spróbuj ponownie za chwilę",
-    rateLimitedHint: "Twoje konto wczytało zbyt wiele w krótkim czasie. Poczekaj chwilę, a strona znów będzie działać.",
-    loadFailed: "Nie udało się wczytać profilu",
-    loadFailedHint: "Sprawdź połączenie z internetem i spróbuj ponownie.",
-    tryAgain: "Spróbuj ponownie",
-    welcome: "Witaj w Theta!",
-    welcomeIntro: "Dodaj zdjęcie profilowe i krótki opis, aby inni mogli Cię poznać.",
-    editProfile: "Edytuj profil",
-    signOutConfirm: "Wylogować się?",
-    changeCover: "Zmień zdjęcie w tle",
-    changeAvatar: "Zmień zdjęcie profilowe",
-    firstNames: "Imię (imiona)",
-    lastNames: "Nazwisko (nazwiska)",
-    realNameHint: "Zalecamy używanie prawdziwego imienia i nazwiska",
-    bio: "O Tobie",
-    bioPlaceholder: "Napisz coś o sobie…",
-    location: "Lokalizacja",
-    saving: "Zapisywanie…",
-    save: "Zapisz",
-    cancel: "Anuluj",
-    verifiedWithMitid: "Potwierdzona osoba",
-    settings: "Ustawienia",
-    replyToRequest: "Odpowiedz na prośbę",
-    sendMessage: "Wyślij wiadomość",
-    sharedGroups: "Wspólne grupy",
-    moreGroups: (n) => `+${n} więcej`,
-  },
 });

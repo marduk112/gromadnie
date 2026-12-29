@@ -1,7 +1,9 @@
+import pl from "./pl/groupEmojis";
 import { defineMessages } from "../core";
 
 /** `/grupper/{slug}/emojis`. */
 export default defineMessages({
+  pl,
   da: {
     title: (group: string) => `Emojis — ${group}`,
     customEmojis: "Brugerdefinerede emojis",
@@ -103,36 +105,4 @@ export default defineMessages({
   klPending: [
     "intro", "reuseEmoji", "searchLabel", "shortcode", "shortcodeHelp", "yourEmojis",
   ],
-  pl: {
-    title: (group) => `Emoji — ${group}`,
-    customEmojis: "Własne emoji",
-    intro: "Własne emoji grupy. Używaj ich w postach i na czacie grupy.",
-    disabled: "Własne emoji są w tej grupie wyłączone",
-    searchPlaceholder: "Szukaj emoji...",
-    searchLabel: "Szukaj emoji",
-    noneYet: "Nie ma jeszcze własnych emoji",
-    noneYetUploadFirst: "Nie ma jeszcze własnych emoji. Prześlij pierwsze powyżej",
-    noMatch: "Żadne emoji nie pasuje do wyszukiwania",
-    whoCanAdd: "Kto może dodawać emoji?",
-    adminsOnly: "Tylko administratorzy",
-    allMembers: "Wszyscy członkowie",
-    conflictStandard: "Takie emoji istnieje już jako standardowe.",
-    conflictGroup: "Ten skrót jest już używany w grupie.",
-    conflictInvalid: "Tego skrótu nie można użyć.",
-    unavailable: "Ten skrót nie jest dostępny.",
-    shortcode: "Nazwa emoji",
-    shortcodeHelp: "Służy do wstawiania emoji w tekście jako :nazwa:",
-    shortcodePlaceholder: "nazwa_emoji",
-    creating: "Tworzenie...",
-    add: "Dodaj",
-    createFailed: "Nie udało się utworzyć emoji. Sprawdź, czy nazwa jest unikalna i poprawna",
-    addedBy: (name) => `Dodane przez: ${name}`,
-    unknown: "Nieznane",
-    deleting: "Usuwanie...",
-    delete: "Usuń",
-    cancel: "Anuluj",
-    yourEmojis: "Twoje emoji",
-    reuseEmoji: (shortcode) => `Użyj :${shortcode}:`,
-    deleteEmoji: "Usuń emoji",
-  },
 });

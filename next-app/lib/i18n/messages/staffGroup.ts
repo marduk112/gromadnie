@@ -1,3 +1,4 @@
+import pl from "./pl/staffGroup";
 import { defineMessages } from "../core";
 
 /**
@@ -6,6 +7,7 @@ import { defineMessages } from "../core";
  * it.
  */
 export default defineMessages({
+  pl,
   da: {
     region: "Thetas team",
     mode: "Moderatortilstand",
@@ -99,33 +101,4 @@ export default defineMessages({
     "reason", "reasonHelp", "openConfirm", "openFailed", "delete", "deleteTitle", "deleteBody",
     "deleteReason", "deleteReasonHelp", "deleteConfirm", "deleteFailed", "cancel",
   ],
-  pl: {
-    region: "Zespół Thety",
-    mode: "Tryb moderatora",
-    peekingShort: (time) => `Tylko odczyt do ${time}`,
-    notifySwitch: "Powiadamiaj mnie o nowych zgłoszeniach",
-    notifyHint: "Dostajesz powiadomienie w aplikacji i powiadomienie push za każdym razem, gdy ktoś zgłosi coś do Thety.",
-    notifyFailed: "Twój wybór nie został zapisany. Spróbuj ponownie.",
-    notifyLoadFailed: "Nie udało się wczytać Twojego wyboru.",
-    retry: "Spróbuj ponownie",
-    modeSwitch: "Tryb moderatora",
-    modeHint: "Pokazuje narzędzia Thety na stronach grup: otwieranie zamkniętej grupy tylko do odczytu, podgląd jej administratorów, usuwanie grupy. Tylko w tej przeglądarce.",
-    admins: "Administratorzy:",
-    noAdmins: "Ta grupa nie ma administratorów.",
-    open: "Otwórz grupę jako moderator Thety",
-    openTitle: "Otwórz grupę jako moderator Thety",
-    openBody: "Możesz czytać grupę przez 2 godziny, ale nie pisać, reagować ani dołączać. Członkowie grupy nie są o tym informowani.",
-    reason: "Dlaczego otwierasz tę grupę?",
-    reasonHelp: "Na przykład którego zgłoszenia to dotyczy. Zostanie to zapisane wraz z Twoim imieniem i nazwiskiem.",
-    openConfirm: "Otwórz grupę",
-    openFailed: "Nie udało się otworzyć grupy. Spróbuj ponownie.",
-    delete: "Usuń grupę",
-    deleteTitle: (group) => `Usunąć grupę ${group}?`,
-    deleteBody: "Grupa zostanie trwale usunięta razem ze wszystkimi postami, komentarzami, członkami i dokumentami. Tego nie da się cofnąć. Administratorzy i moderatorzy grupy dostaną informację wraz z powodem.",
-    deleteReason: "Powód",
-    deleteReasonHelp: "Zobaczą go administratorzy i moderatorzy grupy.",
-    deleteConfirm: "Usuń grupę na zawsze",
-    deleteFailed: "Nie udało się usunąć grupy. Spróbuj ponownie.",
-    cancel: "Anuluj",
-  },
 });

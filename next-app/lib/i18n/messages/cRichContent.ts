@@ -1,7 +1,9 @@
+import pl from "./pl/cRichContent";
 import { defineMessages } from "../core";
 
 /** `RichContent`: a post or comment body with its media. */
 export default defineMessages({
+  pl,
   da: {
     showLess: "Vis mindre",
     showMore: "Vis mere",
@@ -19,11 +21,5 @@ export default defineMessages({
     showMore: "Takusassat ilakkit",
     showImage: (n) => `Asseq ${n} takutiguk`,
     playVideo: (n) => `Video ${n} isiginnaaruk`,
-  },
-  pl: {
-    showLess: "Pokaż mniej",
-    showMore: "Pokaż więcej",
-    showImage: (n) => `Pokaż zdjęcie ${n}`,
-    playVideo: (n) => `Odtwórz film ${n}`,
   },
 });

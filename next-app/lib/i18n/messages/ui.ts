@@ -1,7 +1,9 @@
+import pl from "./pl/ui";
 import { defineMessages } from "../core";
 
 /** The `components/ui/` primitives' own words: defaults a caller can override. */
 export default defineMessages({
+  pl,
   da: {
     /** The spinner's screen-reader label. */
     loading: "Indlæser",
@@ -17,10 +19,5 @@ export default defineMessages({
     loading: "Utaqqilaarit",
     confirm: "Uppernarsaruk",
     pleaseWait: "Utaqqilaarit…",
-  },
-  pl: {
-    loading: "Wczytywanie",
-    confirm: "Potwierdź",
-    pleaseWait: "Proszę czekać…",
   },
 });

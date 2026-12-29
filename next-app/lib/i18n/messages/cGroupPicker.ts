@@ -1,7 +1,9 @@
+import pl from "./pl/cGroupPicker";
 import { defineMessages } from "../core";
 
 /** `GroupPicker`: choosing groups from a list (OSO-1488). */
 export default defineMessages({
+  pl,
   da: {
     remove: (name: string) => `Fjern ${name}`,
     suggestions: "Forslag",
@@ -20,11 +22,5 @@ export default defineMessages({
     suggestions: "Siunnersuutit",
     noneFound: "Eqimattat nassaarineqanngillat",
     maxReached: (max) => `Eqimattat annerpaamik ${max} toqqarsinnaavatit.`,
-  },
-  pl: {
-    remove: (name) => `Usuń: ${name}`,
-    suggestions: "Propozycje",
-    noneFound: "Nie znaleziono grup",
-    maxReached: (max) => `Liczba grup do wyboru: maksymalnie ${max}.`,
   },
 });

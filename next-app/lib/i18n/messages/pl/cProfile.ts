@@ -1,0 +1,26 @@
+const pl = {
+  roleAdmin: "Administrator",
+  roleModerator: "Moderator",
+  userGone: "Ten użytkownik już nie istnieje",
+  userGoneBody: "Imię i nazwisko nadal widnieje w tekście, bo powstał on, gdy konto istniało.",
+  theProfile: "profil",
+  profileCardFor: (name: string) => `Wizytówka profilu: ${name}`,
+  profileCard: "Wizytówka profilu",
+  verifiedWithMitId: "Potwierdzona osoba",
+  memberSince: (date: string) => `Członkostwo od ${date}`,
+  groupMemberSince: (date: string) => `W grupie od ${date}`,
+  replyToRequest: "Odpowiedz na prośbę",
+  sendMessage: "Wyślij wiadomość",
+  nudgeTitle: "Uzupełnij swój profil",
+  hideNudge: "Ukryj przypomnienie o profilu",
+  nudgeIntro: "Dzięki temu innym w społeczności łatwiej Cię rozpoznać.",
+  gapName: "Twoje imię i nazwisko",
+  gapNameHint: "Żeby inni wiedzieli, z kim rozmawiają.",
+  gapAvatar: "Zdjęcie profilowe",
+  gapAvatarHint: "Ze zdjęciem łatwiej Cię rozpoznać.",
+  gapBio: "Krótki opis (opcjonalnie)",
+  gapBioHint: "Kilka słów o sobie.",
+  completeProfile: "Uzupełnij profil",
+};
+
+export default pl;

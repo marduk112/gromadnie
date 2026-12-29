@@ -1,5 +1,5 @@
+import pl from "./pl/contacts";
 import { defineMessages } from "../core";
-import { plural } from "../pl";
 
 /**
  * KONTAKTER (OSO-2340): the section on your own profile, Del din profil
@@ -7,6 +7,7 @@ import { plural } from "../pl";
  * mark. Kopiér and the link's states are `groupShare`'s words.
  */
 export default defineMessages({
+  pl,
   da: {
     title: "Kontakter",
     intro: "Dine kontakter kan kun ses af dig. De er de første forslag, når du skriver en ny besked eller inviterer nogen.",
@@ -221,57 +222,4 @@ export default defineMessages({
     "nowContacts",
     "contactMark",
   ],
-  pl: {
-    title: "Kontakty",
-    intro: "Twoje kontakty widzisz tylko Ty. To one pojawiają się jako pierwsze propozycje, gdy piszesz nową wiadomość lub kogoś zapraszasz.",
-    loadFailed: "Nie udało się wczytać Twoich kontaktów.",
-    signInToSeeWhat: "swoje kontakty",
-    actionFailed: "Nie udało się. Spróbuj ponownie.",
-    summary: (contacts, requests) =>
-      [contacts && plural(contacts, "kontakt", "kontakty", "kontaktów"), requests && plural(requests, "prośba", "prośby", "próśb")]
-        .filter(Boolean)
-        .join(", ") || "Nie masz jeszcze kontaktów",
-    shareProfile: "Udostępnij swój profil",
-    shareTitle: (name: string) => `${name} w Theta`,
-    shareProfileIntro: "Wyślij link do swojego profilu znajomym. Po jego otwarciu mogą kliknąć „Dodaj do kontaktów”.",
-    shareProfileIntroPlain: "Wyślij link do swojego profilu znajomym.",
-    profileLinkLabel: "Link do Twojego profilu",
-    share: "Udostępnij",
-    qrName: "Twój profil",
-    qrHelp: "Kto zeskanuje kod, trafi na Twój profil.",
-    requests: "Prośby",
-    wantsToBeContact: (name) => `${name}: prośba o dodanie do kontaktów`,
-    accept: "Przyjmij",
-    decline: "Odrzuć",
-    acceptFrom: (name) => `Przyjmij: ${name}`,
-    declineFrom: (name) => `Odrzuć: ${name}`,
-    accepted: (name) => `Masz nowy kontakt: ${name}.`,
-    declined: "Prośba została odrzucona.",
-    requestGone: "Ta prośba już nie istnieje.",
-    yourContacts: "Twoje kontakty",
-    search: "Szukaj w kontaktach",
-    noMatch: "Żaden kontakt nie pasuje do wyszukiwania.",
-    showAll: (n) => `Pokaż wszystkie (${n})`,
-    contactActions: (name) => `Więcej opcji: ${name}`,
-    sendMessage: "Wyślij wiadomość",
-    removeContact: "Usuń z kontaktów",
-    removeTitle: (name) => `Usunąć z kontaktów: ${name}?`,
-    removeBody: (name) => `Znikniecie ze swoich list kontaktów. ${name} nie dostanie o tym informacji.`,
-    remove: "Usuń",
-    removing: "Usuwanie…",
-    removed: (name) => `Usunięto z kontaktów: ${name}.`,
-    sent: "Wysłane",
-    withdraw: "Wycofaj",
-    withdrawTo: (name) => `Wycofaj prośbę do: ${name}`,
-    withdrawn: "Prośba została wycofana.",
-    emptyTitle: "Nie masz jeszcze kontaktów.",
-    emptyBody: "Twoje kontakty widzisz tylko Ty. Dodaj kogoś przyciskiem „Dodaj do kontaktów” na jego profilu albo wyślij mu swój profil przyciskiem udostępniania na górze strony.",
-    addContact: "Dodaj do kontaktów",
-    requestSent: "Prośba wysłana",
-    acceptRequest: "Przyjmij prośbę",
-    isContact: "Kontakt",
-    isContactLabel: "Kontakt, macie się w kontaktach",
-    nowContacts: "Macie się teraz w kontaktach",
-    contactMark: "Kontakt",
-  },
 });

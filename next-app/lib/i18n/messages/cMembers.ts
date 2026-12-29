@@ -1,7 +1,9 @@
+import pl from "./pl/cMembers";
 import { defineMessages } from "../core";
 
 /** `MemberGrid`: a group's member list. */
 export default defineMessages({
+  pl,
   da: {
     roleAdmin: "Admin",
     roleModerator: "Moderator",
@@ -45,16 +47,4 @@ export default defineMessages({
   },
   // Greenlandic not yet reviewed: shown in Danish.
   klPending: ["onlyMembersSeeAll", "memberListsToday"],
-  pl: {
-    roleAdmin: "Administrator",
-    roleModerator: "Moderator",
-    roleMember: "Członek",
-    theGroupsMembers: "członków grupy",
-    inTotal: (count) => `Łącznie: ${count}`,
-    searchMembers: "Szukaj członków...",
-    theGroupsBot: "Bot AI grupy",
-    loadingDots: "Wczytywanie...",
-    onlyMembersSeeAll: "Tylko członkowie grupy widzą całą listę. Wyszukaj imię, aby znaleźć konkretną osobę.",
-    memberListsToday: "Przeglądasz dziś bardzo dużo list członków. Spróbuj ponownie jutro.",
-  },
 });

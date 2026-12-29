@@ -1,3 +1,4 @@
+import pl from "./pl/adultCheckbox";
 import { defineMessages } from "../core";
 
 /**
@@ -6,6 +7,7 @@ import { defineMessages } from "../core";
  * this is the person's own word at the door. The app says the same.
  */
 export default defineMessages({
+  pl,
   da: {
     label: "Jeg er fyldt 18 år",
     help: "Theta er for nuværende kun for voksne. Vi arbejder på en god måde at lade børn og unge under 18 deltage på en måde der passer til dem.",
@@ -23,9 +25,4 @@ export default defineMessages({
   },
   // Greenlandic not yet reviewed: shown in Danish (OSO-1646).
   klPending: ["label", "help", "missing"],
-  pl: {
-    label: "Mam ukończone 18 lat",
-    help: "Na razie Theta jest tylko dla dorosłych. Pracujemy nad dobrym sposobem, aby dzieci i młodzież poniżej 18 lat mogły brać udział w sposób dla nich odpowiedni.",
-    missing: "Zaznacz to pole, jeśli masz ukończone 18 lat.",
-  },
 });

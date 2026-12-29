@@ -1,7 +1,9 @@
+import pl from "./pl/cShare";
 import { defineMessages } from "../core";
 
 /** `ShareButton`. The label and title are the caller's. */
 export default defineMessages({
+  pl,
   da: {
     linkCopied: "Link kopieret!",
     copyFailed: "Kunne ikke kopiere linket",
@@ -13,9 +15,5 @@ export default defineMessages({
   kl: {
     linkCopied: "Linki assilineqarpoq!",
     copyFailed: "Linki assilineqarsinnaanngilaq.",
-  },
-  pl: {
-    linkCopied: "Link skopiowany!",
-    copyFailed: "Nie udało się skopiować linku",
   },
 });

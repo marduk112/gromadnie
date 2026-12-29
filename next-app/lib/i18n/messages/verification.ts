@@ -1,3 +1,4 @@
+import pl from "./pl/verification";
 import { defineMessages, klCase } from "../core";
 
 /**
@@ -10,6 +11,7 @@ import { defineMessages, klCase } from "../core";
  * same words serve whichever provider the instance is configured with.
  */
 export default defineMessages({
+  pl,
   da: {
     /** `shortName`: the provider's short name, e.g. "DN". */
     requiresTitle: (shortName: string) => `Denne gruppe kræver ${shortName}-medlemskab`,
@@ -84,30 +86,5 @@ export default defineMessages({
     removeConfirmBody: "Uppernarsaaneq profilinnit peerneqassaaq, eqimattanillu ilaasortaaneq aqqutigalugu ilanngunneqarfigisannit anisinneqassaatit. Eqimattat nammineq ilaasortanngorfigisatit pigiinnassavatit.",
     removeFailed: "Ilaasortaaneq peerneqarsinnaanngilaq. Misileeqqigit.",
     loadFailed: "Ilaasortaaffiit aaneqarsinnaanngillat.",
-  },
-  pl: {
-    requiresTitle: (shortName) => `Ta grupa wymaga członkostwa w organizacji ${shortName}`,
-    requiresBody: (provider) =>
-      `Potwierdź członkostwo przez ${provider}, a od razu dołączysz do grupy. Nie masz jeszcze członkostwa? Możesz je uzyskać po drodze.`,
-    verifiedAs: (shortName) => `Masz teraz potwierdzone członkostwo w organizacji ${shortName}`,
-    andJoined: (groups) => ` oraz dostęp do: ${groups}`,
-    and: "i",
-    failedCancelled: "Potwierdzenie zostało anulowane. Możesz spróbować ponownie, kiedy chcesz.",
-    failedTaken: "To członkostwo jest już połączone z innym kontem Theta.",
-    failedOther: "Potwierdzenie się nie udało. Spróbuj ponownie za chwilę.",
-    dismiss: "Zamknij komunikat",
-    badgeTitle: (shortName) => `Potwierdzone przez ${shortName}`,
-    sectionHeading: "Członkostwa",
-    sectionIntro:
-      "Potwierdź swoje członkostwo w stowarzyszeniu. Potem można Cię dodać do jego grup, a inni zobaczą Twoje członkostwo obok imienia i nazwiska.",
-    verifiedOn: (date) => `Potwierdzono ${date}`,
-    memberOf: (groups) => `Dzięki temu członkostwu należysz do: ${groups}`,
-    remove: "Usuń",
-    removing: "Usuwanie …",
-    removeConfirmTitle: (provider) => `Usunąć członkostwo (${provider})?`,
-    removeConfirmBody:
-      "Potwierdzenie zniknie z Twojego profilu i opuścisz grupy dodane dzięki temu członkostwu. Grupy, do których dołączasz samodzielnie, zostają.",
-    removeFailed: "Nie udało się usunąć członkostwa. Spróbuj ponownie.",
-    loadFailed: "Nie udało się wczytać członkostw.",
   },
 });

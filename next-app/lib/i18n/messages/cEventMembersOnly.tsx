@@ -1,8 +1,10 @@
+import pl from "./pl/cEventMembersOnly";
 import type { ReactNode } from "react";
 import { defineMessages } from "../core";
 
 /** `EventMembersOnly` — the modal over a private event a non-member opened from a link. */
 export default defineMessages({
+  pl,
   da: {
     /** One hosting group. */
     titleOne: (group: string) => `Kun for medlemmer af ${group}`,
@@ -31,13 +33,5 @@ export default defineMessages({
     bodyMany: "Pisussaq takuniarlugu eqimattani makkunani minnerpaamik ataatsimi ilaasortaasariaqarputit:",
     joinBodyOne: "Nalunaarniaruit eqimattamut pisussamik aaqqissuisumut ilaasortanngorit",
     joinBodyMany: "Nalunaarniaruit eqimattat makkua akornanni ataatsimi ilaasortanngorit. Ilaasortaaffigerusutat toqqaruk:",
-  },
-  pl: {
-    titleOne: (group) => `Tylko dla członków grupy ${group}`,
-    bodyOne: (group) => <>Aby zobaczyć wydarzenie, dołącz do grupy {group}.</>,
-    titleMany: "Tylko dla członków",
-    bodyMany: "Aby zobaczyć wydarzenie, musisz być członkiem co najmniej jednej z tych grup:",
-    joinBodyOne: "Zapisać się możesz jako członek grupy, która organizuje to wydarzenie.",
-    joinBodyMany: "Zapisać się możesz jako członek jednej z grup tego wydarzenia. Wybierz grupę, do której chcesz dołączyć:",
   },
 });

@@ -1,7 +1,9 @@
+import pl from "./pl/cYouTube";
 import { defineMessages } from "../core";
 
 /** `YouTubeEmbed` and `YouTubeList`. */
 export default defineMessages({
+  pl,
   da: {
     iframeTitle: "YouTube-video",
     play: "Afspil video fra YouTube",
@@ -23,12 +25,5 @@ export default defineMessages({
     brand: "YouTube",
     more: (n) => `Allat ${n} takutikkit`,
     row: (title, i, n) => `YouTube-mit video isiginnaaruk${title ? `: ${title}` : ""}, video ${i}/${n}`,
-  },
-  pl: {
-    iframeTitle: "Film z YouTube",
-    play: "Odtwórz film z YouTube",
-    brand: "YouTube",
-    more: (n) => `Pokaż więcej (${n})`,
-    row: (title, i, n) => `Odtwórz film z YouTube${title ? `: ${title}` : ""}, film ${i} z ${n}`,
   },
 });

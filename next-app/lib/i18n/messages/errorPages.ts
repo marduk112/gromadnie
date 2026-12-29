@@ -1,7 +1,9 @@
+import pl from "./pl/errorPages";
 import { defineMessages } from "../core";
 
 /** `app/not-found.tsx` and `app/error.tsx` (OSO-1205); the title and "Prøv igen" are `common`'s. */
 export default defineMessages({
+  pl,
   da: {
     notFoundTitle: "Siden findes ikke",
     notFoundBody: "Adressen er forkert, eller siden er flyttet eller slettet.",
@@ -19,11 +21,5 @@ export default defineMessages({
     notFoundBody: "Sumunngartuunera kukkusumik allassimavoq imaluunniit qupperneq nuunneqarsimanngikkuni peerneqarsimavoq.",
     errorBody: "Qupperneq takutinneqarsinnaanngilaq. Misileeqqigit, imaluunniit saqqaanukarit.",
     home: "Saqqaanukarit",
-  },
-  pl: {
-    notFoundTitle: "Nie znaleziono strony",
-    notFoundBody: "Adres jest błędny albo strona została przeniesiona lub usunięta.",
-    errorBody: "Nie udało się wyświetlić strony. Spróbuj ponownie lub przejdź na stronę główną.",
-    home: "Przejdź na stronę główną",
   },
 });

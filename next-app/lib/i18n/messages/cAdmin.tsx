@@ -1,9 +1,10 @@
+import pl from "./pl/cAdmin";
 import type { ReactNode } from "react";
 import { defineMessages } from "../core";
-import { plural } from "../pl";
 
 /** `AdminQueue`: a group's pending membership requests. */
 export default defineMessages({
+  pl,
   da: {
     loadingDots: "Indlæser...",
     noPendingRequests: "Ingen ventende anmodninger",
@@ -113,34 +114,4 @@ export default defineMessages({
     "approveAllYes", "approvedAll", "approvedName", "banName", "bannedName", "rejectedName",
     "requestsHeading", "seeAllRequests", "viaEventSignup",
   ],
-  pl: {
-    loadingDots: "Wczytywanie...",
-    noPendingRequests: "Brak oczekujących próśb",
-    requested: (when) => <>Prośba wysłana {when}</>,
-    viaEventSignup: (event) => <>przez zapis na wydarzenie: {event}</>,
-    approve: "Zatwierdź",
-    reject: "Odrzuć",
-    ban: "Zablokuj",
-    banReason: "Blokada z listy oczekujących",
-    requestsHeading: (count) => `Prośby o dołączenie (${count})`,
-    seeAllRequests: "Zobacz wszystkie prośby",
-    approveName: (name) => `Zatwierdź: ${name}`,
-    rejectName: (name) => `Odrzuć: ${name}`,
-    banName: (name) => `Zablokuj: ${name}`,
-    approvedName: (name) => `Zatwierdzono: ${name}`,
-    rejectedName: (name) => `Odrzucono: ${name}`,
-    bannedName: (name) => `Zablokowano: ${name}`,
-    approveFailed: "Nie udało się zatwierdzić prośby. Spróbuj ponownie.",
-    rejectFailed: "Nie udało się odrzucić prośby. Spróbuj ponownie.",
-    banFailed: "Nie udało się zablokować tej osoby. Spróbuj ponownie.",
-    alreadyAnswered: "Ta prośba została już rozpatrzona lub wycofana.",
-    approveAll: "Zatwierdź wszystkie",
-    approveAllAsk: (count) => `Zatwierdzić ${plural(count, "prośbę", "prośby", "próśb")}?`,
-    approveAllYes: (count) => `Zatwierdź ${count}`,
-    approveAllNo: "Anuluj",
-    approvedAll: (count) =>
-      `Zatwierdzono ${plural(count, "prośbę", "prośby", "próśb")}`,
-    approveAllFailed: (count) =>
-      `Nie udało się zatwierdzić ${plural(count, "prośby", "próśb", "próśb")}. Spróbuj ponownie.`,
-  },
 });

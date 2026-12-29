@@ -1,7 +1,9 @@
+import pl from "./pl/cAffiliation";
 import { defineMessages, klCase } from "../core";
 
 /** `AffiliationChip`: the admin-of-group chip beside an author's name. */
 export default defineMessages({
+  pl,
   da: {
     adminOfParent: (group: string) => `Administrator i overgruppen ${group}`,
     adminOf: (group: string) => `Administrator i ${group}`,
@@ -13,9 +15,5 @@ export default defineMessages({
   kl: {
     adminOfParent: (group) => `Eqimattat pingaarnerit ${klCase(group, "-mi", "-imi")} aqutsisuat`,
     adminOf: (group) => `${klCase(group, "-mi", "-imi")} aqutsisoq`,
-  },
-  pl: {
-    adminOfParent: (group) => `Administrator grupy nadrzędnej: ${group}`,
-    adminOf: (group) => `Administrator grupy: ${group}`,
   },
 });

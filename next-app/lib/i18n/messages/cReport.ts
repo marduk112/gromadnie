@@ -1,7 +1,9 @@
+import pl from "./pl/cReport";
 import { defineMessages } from "../core";
 
 /** `ContentReport` and the Anmeld page: the report forms, as a dialog and as a page. */
 export default defineMessages({
+  pl,
   da: {
     reportPost: "Anmeld opslag",
     reportComment: "Anmeld kommentar",
@@ -21,11 +23,5 @@ export default defineMessages({
     reportComment: "Oqaaseqaat nalunaarutigiuk",
     cannotReport: "Una nalunaarutigisinnaanngilat.",
     badLink: "Linki nalunaarutigineqarsinnaasumik tikkuussinngilaq.",
-  },
-  pl: {
-    reportPost: "Zgłoś post",
-    reportComment: "Zgłoś komentarz",
-    cannotReport: "Nie można tego zgłosić.",
-    badLink: "Ten link nie prowadzi do niczego, co można zgłosić.",
   },
 });

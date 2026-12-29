@@ -1,3 +1,4 @@
+import pl from "./pl/staff-groups.ts";
 import { defineMessages } from "../lib/i18n.ts";
 
 /**
@@ -6,6 +7,7 @@ import { defineMessages } from "../lib/i18n.ts";
  * and by email, with the reason the staff gave.
  */
 export default defineMessages({
+  pl,
   da: {
     bell: (group: string, reason: string) => `Theta har slettet gruppen ${group}. Årsag: ${reason}`,
     /** To whoever reported the group: their report went with it. Not the reason. */
@@ -42,15 +44,4 @@ export default defineMessages({
     mailReply: "If this is a mistake, reply to this email.",
   },
   klPending: ["bell", "reporterBell", "mailSubject", "mailHeading", "mailBody", "mailReason", "mailReply"],
-  pl: {
-    bell: (group, reason) => `Theta: grupa ${group} została usunięta. Powód: ${reason}`,
-    reporterBell: (group) => `Zespół Theta rozpatrzył Twoje zgłoszenie grupy ${group}. Grupa została usunięta.`,
-    mailSubject: (group) => `Theta: grupa ${group} została usunięta`,
-    mailHeading: "Grupa została usunięta",
-    mailBody: (group) =>
-      `Zespół Theta usunął grupę ${group}, w której masz rolę administratora lub moderatora. ` +
-      "Razem z nią usunięte zostały jej posty, komentarze, lista członków i dokumenty.",
-    mailReason: (reason) => `Powód: ${reason}`,
-    mailReply: "Jeśli to pomyłka, odpowiedz na ten e-mail.",
-  },
 });

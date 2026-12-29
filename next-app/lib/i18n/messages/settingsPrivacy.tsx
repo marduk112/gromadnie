@@ -1,8 +1,10 @@
+import pl from "./pl/settingsPrivacy";
 import type { ReactNode } from "react";
 import { defineMessages } from "../core";
 
 /** `/indstillinger/privatliv`. */
 export default defineMessages({
+  pl,
   da: {
     title: "Privatliv – Indstillinger",
     heading: "Privatliv",
@@ -25,11 +27,5 @@ export default defineMessages({
       <>Paasissutissat ilinnut tunngasut qanoq suliarisarnerivut {link("Theta-p namminermut paasissutissat pillugit politikkiani")} atuakkit.</>
     ),
     dataHeading: "Paasissutissaatitit",
-  },
-  pl: {
-    title: "Prywatność – Ustawienia",
-    heading: "Prywatność",
-    intro: (link) => <>Przeczytaj, jak przetwarzamy Twoje dane, w {link("polityce prywatności Theta")}.</>,
-    dataHeading: "Twoje dane",
   },
 });

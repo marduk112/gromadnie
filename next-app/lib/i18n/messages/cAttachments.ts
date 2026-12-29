@@ -1,7 +1,9 @@
+import pl from "./pl/cAttachments";
 import { defineMessages } from "../core";
 
 /** `AttachmentTray` and `AddAttachmentButton`: files on their way into a post. */
 export default defineMessages({
+  pl,
   da: {
     uploading: "Uploader…",
     uploadingPercent: (pct: number) => `Uploader… ${pct} %`,
@@ -88,28 +90,5 @@ export default defineMessages({
     describeWhoVideos: "Isigiarsuttunut imaluunniit tutsarluttunut, tusilartunut internettimullu attaviluttunut tamanut nassuiaammik ilanngussigit.",
     imageNumber: (n) => `Asseq ${n}`,
     videoNumber: (n) => `Video ${n}`,
-  },
-  pl: {
-    uploading: "Przesyłanie…",
-    uploadingPercent: (pct) => `Przesyłanie… ${pct}%`,
-    failed: "Błąd",
-    processing: "Przetwarzanie",
-    removeMedia: (kind, n) => `Usuń ${kind === "video" ? "film" : "zdjęcie"} ${n}`,
-    removeFile: (name) => `Usuń plik: ${name}`,
-    moveLeft: (n) => `Przesuń element ${n} w lewo`,
-    moveLeftTitle: "Przesuń w lewo",
-    moveRight: (n) => `Przesuń element ${n} w prawo`,
-    moveRightTitle: "Przesuń w prawo",
-    addImage: "Dodaj zdjęcie",
-    describeMedia: (images, videos) =>
-      `Opisz ${[images > 1 ? "zdjęcia" : images ? "zdjęcie" : "", videos > 1 ? "filmy" : videos ? "film" : ""]
-        .filter(Boolean)
-        .join(" i ")}`,
-    describeMissing: (n) => `brakuje: ${n}`,
-    describeDone: "wszystko opisane",
-    describeWhoImages: "Dodaj opis dla osób niedowidzących i dla wszystkich ze słabym internetem.",
-    describeWhoVideos: "Dodaj opis dla osób niedowidzących, niesłyszących i słabosłyszących oraz dla wszystkich ze słabym internetem.",
-    imageNumber: (n) => `Zdjęcie ${n}`,
-    videoNumber: (n) => `Film ${n}`,
   },
 });

@@ -1,9 +1,10 @@
+import pl from "./pl/cDms";
 import type { ReactNode } from "react";
 import { daGenitive, defineMessages, klCase } from "../core";
-import { plural } from "../pl";
 
 /** `DmReportQueue` (a group's spam reports) and `DmSignal` (the unread marks). */
 export default defineMessages({
+  pl,
   da: {
     statusPending: "Afventer",
     statusHandled: "Behandlet",
@@ -119,38 +120,4 @@ export default defineMessages({
   klPending: [
     "noteInternal",
     ],
-  pl: {
-    statusPending: "Oczekujące",
-    statusHandled: "Obsłużone",
-    statusDismissed: "Oddalone",
-    statusAll: "Wszystkie",
-    noteHandled: "Opcjonalna notatka o podjętych działaniach",
-    noteDismissed: "Opcjonalna notatka o powodzie oddalenia zgłoszenia",
-    noteInternal: "Notatka wewnętrzna: widzą ją tylko osoby, które obsługują tutaj zgłoszenia. Nie jest do nikogo wysyłana.",
-    updateFailed: "Nie udało się zaktualizować zgłoszenia. Spróbuj ponownie.",
-    loadingDots: "Wczytywanie...",
-    loadFailed: "Nie udało się wczytać zgłoszeń. Spróbuj ponownie.",
-    noReportsYet: "Nie ma jeszcze zgłoszeń spamu",
-    reported: (reporter, reported) => `Zgłaszający: ${reporter} · zgłoszona osoba: ${reported}`,
-    reportedAt: (when) => <>Zgłoszono {when}</>,
-    onlyTheirMessages: (name) => `Widzisz tylko wiadomości od: ${name}. Reszta rozmowy jest prywatna.`,
-    handledBy: (name, when) => (
-      <>
-        Obsługa: {name}
-        {when && <> {when}</>}
-      </>
-    ),
-    markHandled: "Oznacz jako obsłużone",
-    dismissReport: "Oddal zgłoszenie",
-    markHandledOf: (name) => `Oznacz jako obsłużone zgłoszenie (dotyczy: ${name})`,
-    dismissReportOf: (name) => `Oddal zgłoszenie (dotyczy: ${name})`,
-    markHandledBy: (name) => `Oznacz jako obsłużone zgłoszenie (zgłaszający: ${name})`,
-    dismissReportBy: (name) => `Oddal zgłoszenie (zgłaszający: ${name})`,
-    seeMember: "Zobacz profil",
-    loading: "Wczytywanie…",
-    loadMore: "Wczytaj więcej",
-
-    unreadMessages: "Nieprzeczytane wiadomości",
-    unreadConversations: (n) => plural(n, "nieprzeczytana rozmowa", "nieprzeczytane rozmowy", "nieprzeczytanych rozmów"),
-  },
 });

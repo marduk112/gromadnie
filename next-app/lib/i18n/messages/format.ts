@@ -1,5 +1,5 @@
+import pl from "./pl/format";
 import { defineMessages } from "../core";
-import { pluralWord } from "../pl";
 
 /**
  * The words `lib/` helpers put around a number or a date: counts, month and
@@ -36,28 +36,8 @@ const DAYS_KL = [
   "sisamanngorneq", "tallimanngorneq", "arfininngorneq",
 ];
 
-const MONTHS_PL = [
-  "styczeń", "luty", "marzec", "kwiecień", "maj", "czerwiec",
-  "lipiec", "sierpień", "wrzesień", "październik", "listopad", "grudzień",
-];
-/** The month after a day number is in the genitive: "5 maja". */
-const MONTH_GENITIVE_PL: Record<string, string> = {
-  styczeń: "stycznia",
-  luty: "lutego",
-  marzec: "marca",
-  kwiecień: "kwietnia",
-  maj: "maja",
-  czerwiec: "czerwca",
-  lipiec: "lipca",
-  sierpień: "sierpnia",
-  wrzesień: "września",
-  październik: "października",
-  listopad: "listopada",
-  grudzień: "grudnia",
-};
-const DAYS_PL = ["niedziela", "poniedziałek", "wtorek", "środa", "czwartek", "piątek", "sobota"];
-
 export default defineMessages({
+  pl,
   da: {
     /** 1-based month; lowercase — Danish orthography inside a sentence. */
     month: (month: number) => MONTHS_DA[month - 1],
@@ -166,30 +146,4 @@ export default defineMessages({
   },
   // Unreviewed Greenlandic draft (OSO-1753): shown in Danish.
   klPending: ["faroeIslands"],
-  pl: {
-    month: (month) => MONTHS_PL[month - 1],
-    weekday: (day) => DAYS_PL[day],
-    fullDate: (weekday, day, month, year) => `${weekday}, ${day} ${MONTH_GENITIVE_PL[month] ?? month} ${year}`,
-    dateAtTime: (date, time) => `${date} o ${time}`,
-    monthYear: (month, year) => `${MONTHS_PL[month - 1]} ${year}`,
-    count: (n, word) => `${n} ${word}`,
-    member: (n) => pluralWord(n, "członek", "członków", "członków"),
-    attendee: (n) => pluralWord(n, "uczestnik", "uczestników", "uczestników"),
-    interested: (n: number) => pluralWord(n, "zainteresowana osoba", "zainteresowane osoby", "zainteresowanych osób"),
-    subGroup: (n) => pluralWord(n, "podgrupa", "podgrupy", "podgrup"),
-    comment: (n) => pluralWord(n, "komentarz", "komentarze", "komentarzy"),
-    reaction: (n) => pluralWord(n, "reakcja", "reakcje", "reakcji"),
-    imageTooLarge: "Zdjęcie jest za duże",
-    videoTooLarge: "Film jest za duży",
-    fileTooLarge: "Plik jest za duży",
-    tooLarge: (noun, size, limitMb) => `${noun} (${size}). Limit to ${limitMb} MB.`,
-    wholeCountry: "Cała Dania",
-    greenland: "Grenlandia",
-    faroeIslands: "Wyspy Owcze",
-    municipality: (name) => `Gmina ${name}`,
-    tierCountry: "Cały kraj",
-    tierRegion: "Region",
-    tierMunicipality: "Gmina",
-    tierPostcode: "Kod pocztowy",
-  },
 });

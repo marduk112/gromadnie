@@ -1,7 +1,9 @@
+import pl from "./pl/cInstall";
 import { defineMessages } from "../core";
 
 /** `InstallPrompt`: "add Theta to your home screen". */
 export default defineMessages({
+  pl,
   da: {
     title: "Installer Theta",
     addToHomeScreen: "Føj Theta til din hjemmeskærm for hurtigere adgang",
@@ -16,10 +18,5 @@ export default defineMessages({
     title: "Theta ikkussoruk",
     addToHomeScreen: "Theta PC-ippit saqqaanut ilanngukkiuk, sukkanerusumik iserfiginnaaniarlugu.",
     install: "Ikkussoruk",
-  },
-  pl: {
-    title: "Zainstaluj Thetę",
-    addToHomeScreen: "Dodaj Thetę do ekranu głównego, aby mieć szybszy dostęp",
-    install: "Zainstaluj",
   },
 });

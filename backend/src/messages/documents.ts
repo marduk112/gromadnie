@@ -1,7 +1,9 @@
+import pl from "./pl/documents.ts";
 import { defineMessages } from "../lib/i18n.ts";
 
 /** A group's documents and folders. */
 export default defineMessages({
+  pl,
   da: {
     folderIdFormat: "folderId skal være et id eller tomt.",
     folderNotInGroup: "Mappen findes ikke i denne gruppe.",
@@ -54,20 +56,4 @@ export default defineMessages({
   klPending: [
     "alreadyFiled",
   ],
-  pl: {
-    folderIdFormat: "folderId musi być identyfikatorem lub być puste.",
-    folderNotInGroup: "Tego folderu nie ma w tej grupie.",
-    unknownFolder: "Nieznany folder.",
-    uploadedElsewhere: "Plik został przesłany w inne miejsce i nie można go tutaj użyć.",
-    onlyModeratorsFolders: "Foldery mogą zmieniać tylko moderatorzy i administratorzy grupy.",
-    folderNameTakenNamed: (name) => `W grupie jest już folder o nazwie „${name}”.`,
-    folderNameTaken: "W grupie jest już folder o tej nazwie.",
-    memberToUpload: "Aby przesyłać pliki, musisz należeć do grupy.",
-    onlyModeratorsUpload:
-      "W tej grupie pliki mogą przesyłać tylko moderatorzy i administratorzy.",
-    cannotChangeFile: "Nie możesz zmienić tego pliku.",
-    cannotRemoveFile: "Nie możesz usunąć tego pliku.",
-    nothingToChange: "Podaj co najmniej jedno pole do zmiany.",
-    alreadyFiled: "Ten plik jest już w dokumentach grupy.",
-  },
 });

@@ -1,8 +1,10 @@
+import pl from "./pl/dmsReport";
 import type { ReactNode } from "react";
 import { defineMessages, klCase } from "../core";
 
 /** "Anmeld" on a conversation (`app/beskeder/ReportDialog.tsx`). */
 export default defineMessages({
+  pl,
   da: {
     title: "Anmeld",
     sendFailed: "Anmeldelsen kunne ikke sendes. Prøv igen.",
@@ -83,30 +85,5 @@ export default defineMessages({
       `${name ?? "Inuk"} ilinnut allassimanngilaq, taamaammallu nalunaarutigisassaqanngilaq.`,
     staffSee: (name) =>
       `Thetami oqariartuutit ${name ? `${klCase(name, "-p", "-ip")}` : "inuup"} ilinnut nassiussai kisimik takuneqartarput. Oqaloqatigiinnerup sinnera allanut matoqqasuuvoq.`,
-  },
-  pl: {
-    title: "Zgłoś",
-    sendFailed: "Nie udało się wysłać zgłoszenia. Spróbuj ponownie.",
-    fetching: "Wczytywanie…",
-    gone: "Ta rozmowa lub osoba już nie istnieje, więc nie ma czego zgłaszać.",
-    prepareFailed: "Nie udało się przygotować zgłoszenia. Spróbuj ponownie.",
-    alreadyReported: (name) =>
-      `Zgłoszono ✓. Masz już zgłoszenie w tej rozmowie. Dotyczy: ${name ?? "ta osoba"}.`,
-    aboutToReport: (name) => <>Zamierzasz zgłosić: {name}.</>,
-    thePerson: "ta osoba",
-    sendTo: "Wyślij zgłoszenie do administratorów grupy",
-    chooseGroup: "Wybierz grupę",
-    sendToStaff: "Zgłoszenie trafi do Thety",
-    staffNote: "Nie macie wspólnych grup, więc zgłoszeniem zajmie się zespół Thety zamiast administratorów grupy.",
-    reason: "Powód",
-    reasonPlaceholder: "Powód (opcjonalnie)...",
-    blockAndHide: "Zablokuj nadawcę i ukryj rozmowę",
-    adminsSee: (name) =>
-      `Administratorzy grupy widzą tylko wiadomości, które ${name ?? "ta osoba"} wysyła do Ciebie. Reszta rozmowy pozostaje prywatna.`,
-    sending: "Wysyłanie...",
-    send: "Wyślij zgłoszenie",
-    nothingToReport: (name) => `${name ?? "Ta osoba"}: brak wiadomości do Ciebie, więc nie ma czego zgłaszać.`,
-    staffSee: (name) =>
-      `Theta widzi tylko wiadomości, które ${name ?? "ta osoba"} wysyła do Ciebie. Reszta rozmowy pozostaje prywatna.`,
   },
 });

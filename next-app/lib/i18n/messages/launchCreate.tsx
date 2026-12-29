@@ -1,3 +1,4 @@
+import pl from "./pl/launchCreate";
 import type { ReactNode } from "react";
 import { defineMessages } from "../core";
 
@@ -8,6 +9,7 @@ import { defineMessages } from "../core";
  * draft for the next review round.
  */
 export default defineMessages({
+  pl,
   da: {
     title: "Opret jeres fællesskab",
     lead: "Lav en gruppe til familien, spejderne, vennerne eller forældrene fra skolen. Bagefter får du et link, du kan dele med de andre.",
@@ -181,51 +183,4 @@ export default defineMessages({
     "publicHelp", "rateLimited", "resend", "resent", "sameEmail", "secretHelp", "spamHint",
     "startOver", "title", "visibility", "yourEmail",
   ],
-  pl: {
-    title: "Załóż swoją społeczność",
-    lead: "Utwórz grupę dla rodziny, harcerzy, znajomych albo rodziców ze szkoły. Potem dostaniesz link do udostępnienia innym.",
-    aboutYou: "O Tobie",
-    firstName: "Imię",
-    lastName: "Nazwisko",
-    yourEmail: "Twój e-mail",
-    emailHelp: "Wyślemy Ci kod do wpisania tutaj na stronie. Potem grupa będzie gotowa.",
-    creatingAs: "Tworzysz jako",
-    groupSection: "Grupa",
-    groupName: "Nazwa grupy",
-    aboutGroup: "O grupie",
-    visibility: "Widoczność grupy",
-    secret: "Ukryta",
-    secretHelp: "Nie da się jej znaleźć przez wyszukiwanie. Grupę znajdą tylko osoby z zaproszeniem lub linkiem.",
-    private: "Prywatna",
-    privateHelp: "Można ją znaleźć w wyszukiwarce, ale treści czytają tylko członkowie.",
-    public: "Publiczna",
-    publicHelp: "Każdy może ją znaleźć, czytać i dołączyć bez zatwierdzania.",
-    submit: "Utwórz grupę",
-    submitting: "Tworzenie…",
-    sameEmail: "Masz już konto w Theta? Po prostu użyj tego samego e-maila, a połączymy je za Ciebie.",
-    firstNameMissing: "Wpisz imię.",
-    lastNameMissing: "Wpisz nazwisko.",
-    emailMissing: "Wpisz e-mail.",
-    emailInvalid: "Sprawdź adres e-mail. Coś się w nim nie zgadza.",
-    groupNameMissing: "Nadaj grupie nazwę.",
-    rateLimited: "Przed chwilą wysłano stąd zbyt wiele próśb. Spróbuj później.",
-    codeSentTo: (email) => <>Wysłaliśmy kod na adres {email}.</>,
-    code: "Kod",
-    codeHelp: "Wpisz 6 cyfr z e-maila. Kod jest ważny przez 15 minut.",
-    codeMissing: "Wpisz kod z e-maila.",
-    codeInvalid: "Kod jest błędny lub wygasł. Sprawdź go albo poproś o nowy.",
-    codeSubmit: "Utwórz grupę",
-    otherDevice: "Czytasz e-mail na innym urządzeniu? Kliknij wtedy przycisk w e-mailu.",
-    noMail: "Nie ma e-maila?",
-    spamHint: "Sprawdź folder ze spamem.",
-    resend: "Wyślij kod ponownie",
-    resent: "Wysłaliśmy nowy kod. Użyj najnowszego.",
-    fixDetails: "Zmień e-mail lub dane",
-    confirmIntro: "Kliknij, aby utworzyć grupę.",
-    confirmHeading: "Wszystko się zgadza?",
-    confirm: "Utwórz grupę",
-    confirming: "Tworzenie…",
-    linkGone: "Link już nie działa. Został wykorzystany albo minęło ponad 7 dni.",
-    startOver: "Zacznij od nowa",
-  },
 });

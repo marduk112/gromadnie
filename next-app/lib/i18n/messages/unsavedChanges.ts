@@ -1,7 +1,9 @@
+import pl from "./pl/unsavedChanges";
 import { defineMessages } from "../core";
 
 /** `UnsavedChangesBar` and `useUnsavedChangesGuard`'s dialog (OSO-1493). */
 export default defineMessages({
+  pl,
   da: {
     unsaved: "Du har ændringer, der ikke er gemt",
     undo: "Fortryd",
@@ -31,15 +33,5 @@ export default defineMessages({
     leaveBody: "Allannguutissat suliatit toqqorsimanngillat. Quppernermiikkunnaaruit annaassavatit.",
     leave: "Qupperneq qimaguk",
     stay: "Allatat nangiguk",
-  },
-  pl: {
-    unsaved: "Masz niezapisane zmiany",
-    undo: "Cofnij",
-    save: "Zapisz",
-    saving: "Zapisywanie…",
-    leaveTitle: "Wyjść bez zapisywania?",
-    leaveBody: "Zmiany nie zostały zapisane. Jeśli teraz wyjdziesz, przepadną.",
-    leave: "Opuść stronę",
-    stay: "Edytuj dalej",
   },
 });

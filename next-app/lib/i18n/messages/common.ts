@@ -1,3 +1,4 @@
+import pl from "./pl/common";
 import { defineMessages } from "../core";
 
 /**
@@ -6,6 +7,7 @@ import { defineMessages } from "../core";
  * belongs in that area's module even when a word here is close.
  */
 export default defineMessages({
+  pl,
   da: {
     skipToContent: "Spring til indhold",
 
@@ -137,48 +139,6 @@ export default defineMessages({
 
     languageHeading: "Oqaatsit · Sprog · Language",
     languageIntro: "Theta-mi oqaatsinik toqqaagit. Imarisat atuisunit allagaasut nutserneqarneq ajorput. Kalaallisoortai suli naammassillugit nutserneqanngillat, taamaammat amigaataasut danskisut allassimapput. Oqaatsit atukkatit allanngortikkukkit qupperneq nutarterneqassaaq.",
-    languageDanish: "Dansk",
-    languageEnglish: "English",
-    languageGreenlandic: "Kalaallisut",
-    languagePolish: "Polski",
-  },
-  pl: {
-    skipToContent: "Przejdź do treści",
-    save: "Zapisz",
-    saving: "Zapisywanie…",
-    saved: "Zapisano",
-    cancel: "Anuluj",
-    delete: "Usuń",
-    remove: "Usuń",
-    edit: "Edytuj",
-    close: "Zamknij",
-    send: "Wyślij",
-    create: "Utwórz",
-    add: "Dodaj",
-    hide: "Ukryj",
-    show: "Pokaż",
-    showMore: "Pokaż więcej",
-    back: "Wstecz",
-    backTo: (place: string) => `Wróć: ${place}`,
-    continue: "Dalej",
-    share: "Udostępnij",
-    copyLink: "Kopiuj link",
-    copied: "Skopiowano",
-    tryAgain: "Spróbuj ponownie",
-    loading: "Wczytywanie…",
-    somethingWentWrong: "Coś poszło nie tak",
-    somethingWentWrongTryAgain: "Coś poszło nie tak. Spróbuj ponownie.",
-    yes: "Tak",
-    no: "Nie",
-    or: "lub",
-    search: "Szukaj",
-    signIn: "Zaloguj się",
-    signOut: "Wyloguj się",
-    signOutUnconfirmedTitle: "Możliwe, że nie wylogowano",
-    signOutUnconfirmed: "Nie udało się potwierdzić wylogowania. Na tym urządzeniu możesz nadal być zalogowany. Spróbuj za chwilę.",
-    signOutStillUnconfirmed: "Nadal się nie udało.",
-    languageHeading: "Język · Language",
-    languageIntro: "Wybierz język serwisu. Treści pisane przez użytkowników nie są tłumaczone. Po zmianie języka strona wczyta się ponownie.",
     languageDanish: "Dansk",
     languageEnglish: "English",
     languageGreenlandic: "Kalaallisut",

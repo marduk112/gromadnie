@@ -1,7 +1,9 @@
+import pl from "./pl/cFavourite";
 import { defineMessages } from "../core";
 
 /** `FavouriteStar` — on the web, only channel mode (`experiments/channels`) still draws it. */
 export default defineMessages({
+  pl,
   da: {
     notSaved: "Favoritten blev ikke gemt. Prøv igen.",
     remove: "Fjern fra favoritter",
@@ -16,10 +18,5 @@ export default defineMessages({
     notSaved: "Piukkunnerusaq toqqorneqarsinnaanngilaq. Misileeqqigit.",
     remove: "Piukkunnerusanit peeruk",
     add: "Piukkunnerusanut ilanngukkiuk",
-  },
-  pl: {
-    notSaved: "Nie udało się zapisać ulubionej pozycji. Spróbuj ponownie.",
-    remove: "Usuń z ulubionych",
-    add: "Dodaj do ulubionych",
   },
 });

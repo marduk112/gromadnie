@@ -1,3 +1,4 @@
+import pl from "./pl/cHidden";
 import { defineMessages } from "../core";
 
 /**
@@ -9,6 +10,7 @@ import { defineMessages } from "../core";
  * `approvalModeHelp`, OSO-1419).
  */
 export default defineMessages({
+  pl,
   da: {
     hidden: "Skjult",
     whyTitle: "Hvorfor er det skjult?",
@@ -32,13 +34,5 @@ export default defineMessages({
     why: "Akuerineqarnissamik utaqqivoq, eqimattami ilaasortat allagarsiussat oqaaseqaatillu saqqummertinnagit akuereqqaartarmatigit imaluunniit aqutsisumit nakkutilliisumilluunniit isertuunneqarallarpoq.",
     approvalGroup: "Allagarsiussat saqqummertinnagit akuerineqartarput",
     approvalGroupHelp: "Ilaasortat allagarsiussaat oqaaseqaataallu aqutsisumit nakkutilliisumilluunniit akuerineqarnissaasa tungaanut allanit takuneqarsinnaanngillat.",
-  },
-  pl: {
-    hidden: "Ukryte",
-    whyTitle: "Dlaczego to jest ukryte?",
-    whoSees: "Widzą to tylko autor oraz administratorzy i moderatorzy grupy.",
-    why: "Albo czeka to na zatwierdzenie, ponieważ grupa zatwierdza posty i komentarze członków przed ich publikacją, albo administrator lub moderator to ukrył.",
-    approvalGroup: "Posty są zatwierdzane przed publikacją",
-    approvalGroupHelp: "Posty i komentarze członków są ukryte przed innymi, dopóki administrator lub moderator ich nie zatwierdzi.",
   },
 });

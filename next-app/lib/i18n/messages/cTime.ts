@@ -1,7 +1,9 @@
+import pl from "./pl/cTime";
 import { defineMessages } from "../core";
 
 /** `TimeAgo`: the compact age of a post, comment or notification. */
 export default defineMessages({
+  pl,
   da: {
     now: "nu",
     minutes: (n: number) => `${n}m`,
@@ -25,13 +27,5 @@ export default defineMessages({
     days: (n) => `${n}u`,
     weeks: (n) => `${n}s`,
     edited: "aaqqissorneqarpoq",
-  },
-  pl: {
-    now: "teraz",
-    minutes: (n) => `${n} min`,
-    hours: (n) => `${n} godz.`,
-    days: (n) => `${n} d`,
-    weeks: (n) => `${n} tyg.`,
-    edited: "edytowano",
   },
 });

@@ -1,3 +1,4 @@
+import pl from "./pl/organisations";
 import { defineMessages } from "../core";
 
 /**
@@ -7,6 +8,7 @@ import { defineMessages } from "../core";
  * the Greenlandic translator; `kl` is the English until then.
  */
 export default defineMessages({
+  pl,
   da: {
     // The badge beside a name, and the profile's block.
     badge: "Organisation",
@@ -420,107 +422,4 @@ export default defineMessages({
     "adminReopen",
     "adminCreated",
   ],
-  pl: {
-    badge: "Organizacja",
-    badgeTitle: "Konto organizacji, a nie osoby",
-    verifiedOrganisation: "Zweryfikowana organizacja",
-    unverifiedOrganisation: "Organizacja",
-    viaErhverv: "przez MitID Erhverv",
-    viaTheta: "przez Thetę",
-    cvr: (cvr: string) => `CVR ${cvr}`,
-    runBy: "Prowadzone przez",
-    navLabel: "Organizacje",
-    title: "Organizacje",
-    intro:
-      "Konto organizacji to własne konto Twojego stowarzyszenia lub firmy w Theta. Loguje się własnym adresem e-mail i hasłem i musi korzystać z weryfikacji dwuetapowej. Jako właściciel odpowiadasz za nie.",
-    create: "Utwórz konto organizacji przez MitID Erhverv",
-    createHint: "Logujesz się przez MitID Erhverv w imieniu organizacji. Mogą to zrobić zarówno pracownicy, jak i osoby uprawnione do reprezentacji.",
-    cprNote:
-      "Jeśli masz prawo reprezentacji, MitID może poprosić o Twój numer CPR. Służy on tylko do sprawdzenia w rejestrze CVR, czy możesz reprezentować firmę. Theta o niego nie prosi, nie odczytuje go ani nie przechowuje.",
-    noneYet: "Nie odpowiadasz za żadne konto organizacji.",
-    loadFailed: "Nie udało się pobrać organizacji.",
-    createTitle: (name: string) => `Utwórz konto dla organizacji ${name}`,
-    createIntro: (cvr: string) =>
-      `MitID Erhverv potwierdził numer CVR ${cvr}. Oficjalna nazwa i numer CVR będą widoczne na profilu konta.`,
-    nameLabel: "Nazwa w Theta",
-    nameHint: "Nazwa widoczna przy postach i komentarzach, na przykład skrót.",
-    emailLabel: "Adres e-mail organizacji",
-    emailHint: "Wyślemy tam link, aby organizacja mogła ustawić hasło. Podaj adres należący do organizacji, a nie Twój prywatny.",
-    submit: "Utwórz konto",
-    creating: "Tworzenie …",
-    created: (email: string) => `Konto zostało utworzone. Wysłaliśmy link na adres ${email}.`,
-    cancel: "Anuluj",
-    claimExpired: "Od zalogowania przez MitID Erhverv minęło zbyt dużo czasu. Spróbuj ponownie.",
-    existing: (name: string) => `Organizacja ${name} ma już konto w Theta.`,
-    existingTakeOver: "Masz prawo reprezentacji tej organizacji i możesz przejąć konto. Obecny właściciel je straci.",
-    existingAsk: "Poproś obecnego właściciela o przekazanie konta albo zaloguj się jako osoba z prawem reprezentacji, aby je przejąć.",
-    takeOver: "Przejmij konto",
-    takenOver: "Jesteś teraz właścicielem konta.",
-    statusNotActivated: "Jeszcze nieaktywowane",
-    statusNoTwoStep: "Wymaga weryfikacji dwuetapowej",
-    statusVerified: "Zweryfikowane",
-    statusClosed: "Zamknięte",
-    cvrFlagged: "Według rejestru CVR organizacja zakończyła działalność.",
-    resendActivation: "Wyślij ponownie link aktywacyjny",
-    activationSent: "Link został wysłany.",
-    resetTwoStep: "Zresetuj weryfikację dwuetapową",
-    resetTwoStepTitle: (name: string) => `Zresetować weryfikację dwuetapową organizacji ${name}?`,
-    resetTwoStepBody:
-      "Klucze dostępu, aplikacja uwierzytelniająca i kody odzyskiwania organizacji zostaną usunięte, a konto zostanie wszędzie wylogowane. Nie będzie mogło pisać, dopóki weryfikacja dwuetapowa nie zostanie ponownie ustawiona.",
-    resetTwoStepConfirm: "Zresetuj",
-    resetTwoStepDone: "Weryfikacja dwuetapowa została zresetowana.",
-    handOver: "Przekaż własność",
-    handOverLabel: "Link do profilu lub numer profilu nowego właściciela",
-    handOverHint: "Nowy właściciel musi być zweryfikowany i sam się zgodzić.",
-    handOverSubmit: "Zaproponuj własność",
-    handOverInvalid: "Wpisz link do profilu, np. app.theta.dk/profil/123, albo numer.",
-    offeredTo: (name: string) => `Propozycja dla: ${name}. Czekamy na odpowiedź.`,
-    withdrawOffer: "Wycofaj propozycję",
-    offerToYou: (name: string) => `Masz propozycję przejęcia organizacji ${name}.`,
-    acceptOffer: "Zostań właścicielem",
-    accepted: "Jesteś teraz właścicielem.",
-    ownerLabel: (name: string) => `Właściciel: ${name}`,
-    failed: "Nie udało się. Spróbuj ponownie.",
-    asOrgTitle: (name: string) => `Zalogowano jako ${name}`,
-    asOrgIntro:
-      "Organizacja może pisać posty, tworzyć wydarzenia i reagować w grupach, w których jest administratorem. Nie może wysyłać wiadomości ani być zwykłym członkiem.",
-    needsTwoStep: "Włącz weryfikację dwuetapową, aby pisać jako organizacja.",
-    setUpTwoStep: "Włącz weryfikację dwuetapową",
-    ownerInactive:
-      "Obecnie za organizacją nie stoi żadna zweryfikowana osoba, więc konto może tylko czytać. Skontaktuj się z nami albo poproś osobę z prawem reprezentacji o przejęcie konta.",
-    gateBody:
-      "Konto organizacji nie korzysta z MitID. Może pisać, gdy weryfikacja dwuetapowa jest włączona, a jako właściciel stoi za nim zweryfikowana osoba.",
-    welcomeHello: (name: string) =>
-      `Cześć, ${name} - witaj w Theta. Uzupełnij profil organizacji o logo i krótki opis, aby członkowie mogli Cię rozpoznać.`,
-    welcomeHow:
-      "Organizacja pisze w grupach, w których jest administratorem. Zaprasza ją administrator grupy, a odpowiadasz w Ustawienia → Organizacje. Zanim będzie mogła pisać, musi być włączona weryfikacja dwuetapowa.",
-    twoStepAskBody: "Zajmie to kilka minut.",
-    profileName: "Nazwa",
-    profileNameHint: "Nazwa, pod którą organizacja jest widoczna. Oficjalna nazwa i numer CVR są zawsze widoczne na profilu.",
-    invitesTitle: "Zapytania od grup",
-    invitesNone: "Żadna grupa nie poprosiła organizacji o zostanie administratorem.",
-    inviteFrom: (group: string) => `Grupa ${group} prosi organizację o zostanie administratorem.`,
-    accept: "Zostań administratorem",
-    decline: "Odrzuć",
-    groupSectionTitle: "Organizacje jako administratorzy",
-    groupSectionIntro:
-      "Zweryfikowana organizacja może być administratorem grupy. Grupa pokazuje wtedy „Prowadzone przez” i nazwę organizacji. Organizacja musi sama się zgodzić.",
-    searchLabel: "Szukaj organizacji",
-    searchNone: "Nie ma zweryfikowanej organizacji o takiej nazwie.",
-    invite: "Poproś",
-    invited: "Wysłano prośbę",
-    pendingTitle: "Czekamy na odpowiedź",
-    withdraw: "Wycofaj",
-    adminTitle: "Organizacje",
-    adminIntro: "Konta organizacji. Bez numeru CVR tworzysz je tutaj, po zapoznaniu się ze statutem lub protokołem.",
-    adminNone: "Nie ma jeszcze organizacji.",
-    adminCreate: "Utwórz bez MitID Erhverv",
-    adminOfficialName: "Oficjalna nazwa",
-    adminCvr: "Numer CVR (puste, jeśli brak)",
-    adminOwnerId: "Numer profilu właściciela",
-    adminShared: "Może dzielić numer CVR z inną organizacją",
-    adminClose: "Zamknij",
-    adminReopen: "Otwórz ponownie",
-    adminCreated: "Organizacja została utworzona. Wysłano link aktywacyjny.",
-  },
 });

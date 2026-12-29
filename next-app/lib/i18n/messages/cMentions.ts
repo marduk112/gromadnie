@@ -1,7 +1,9 @@
+import pl from "./pl/cMentions";
 import { defineMessages } from "../core";
 
 /** `MentionDropdown`. The `@alle` token itself is syntax and stays as it is. */
 export default defineMessages({
+  pl,
   da: {
     notifyEveryone: "Giv alle i gruppen besked",
   },
@@ -10,8 +12,5 @@ export default defineMessages({
   },
   kl: {
     notifyEveryone: "Eqimattamiittut tamaasa nalunaarfigikkit.",
-  },
-  pl: {
-    notifyEveryone: "Powiadom wszystkich w grupie",
   },
 });

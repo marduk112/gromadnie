@@ -1,7 +1,9 @@
+import pl from "./pl/welcome";
 import { defineMessages, klCase } from "../core";
 
 /** `/velkommen` — the newcomer's welcome screen (OSO-974). The group rows are `invitations`'. */
 export default defineMessages({
+  pl,
   da: {
     title: "Velkommen til Theta",
     intro: "Theta er fællesskaber tæt på dig. Find en gruppe at være med i — eller se dig omkring først.",
@@ -31,15 +33,5 @@ export default defineMessages({
     search: "Theta-mi ujarlerit",
     explore: "Eqimattat misissukkit",
     continue: "Saqqaamut ingerlaqqigit",
-  },
-  pl: {
-    title: "Witaj w Theta",
-    intro: "Theta to społeczności blisko Ciebie. Znajdź grupę dla siebie — albo najpierw się rozejrzyj.",
-    invitedBy: (name) => `${name} zaprasza Cię`,
-    recommends: (name) => `${name} poleca te grupy`,
-    findMore: "Znajdź więcej społeczności",
-    search: "Szukaj w Theta",
-    explore: "Odkrywaj grupy",
-    continue: "Przejdź na stronę główną",
   },
 });

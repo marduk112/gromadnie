@@ -1,7 +1,9 @@
+import pl from "./pl/cFiles";
 import { defineMessages } from "../core";
 
 /** `FileChip`, `FileLink` and `DocumentBadge`. */
 export default defineMessages({
+  pl,
   da: {
     open: (name: string) => `Åbn ${name}`,
     /** The badge on a file with no extension. Shown in capitals. */
@@ -30,14 +32,5 @@ export default defineMessages({
     openFile: "Fili ammaruk",
     shareOrSave: "Siammaruk imaluunniit toqqoruk",
     download: "Aajuk",
-  },
-  pl: {
-    open: (name) => `Otwórz plik: ${name}`,
-    fileFallback: "PLIK",
-    loadingFile: "Pobieranie pliku",
-    fileFailed: "Nie udało się tutaj pobrać pliku.",
-    openFile: "Otwórz plik",
-    shareOrSave: "Udostępnij lub zapisz",
-    download: "Pobierz",
   },
 });

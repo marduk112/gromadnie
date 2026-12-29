@@ -1,8 +1,9 @@
+import pl from "./pl/cPolls";
 import { defineMessages } from "../core";
-import { plural } from "../pl";
 
 /** `PollBuilder` and `PollDisplay`. */
 export default defineMessages({
+  pl,
   da: {
     resultsAlways: "Alle — med det samme",
     resultsOnVote: "Når man selv har stemt",
@@ -134,47 +135,5 @@ export default defineMessages({
     changeAnswer: "Akissut allanngortiguk",
     removeVote: "Taasineq peeruk",
     yourVote: "illit taasinerit",
-  },
-  pl: {
-    resultsAlways: "Wszyscy — od razu",
-    resultsOnVote: "Po oddaniu głosu",
-    resultsOnClose: "Po zakończeniu ankiety",
-    resultsStaffOnly: "Tylko administratorzy",
-    issueCloseAtRequired: "Wybierz, kiedy ankieta się kończy, bo wynik będzie widoczny dopiero po jej zakończeniu.",
-    issueCloseAtPast: "Ankieta musi kończyć się w przyszłości.",
-    closesAt: (time) => `koniec: ${time}`,
-    createPoll: "Utwórz ankietę",
-    closePoll: "Usuń ankietę",
-    question: "Pytanie...",
-    questionLabel: "Pytanie",
-    option: (n) => `Opcja ${n}`,
-    removeOption: (n) => `Usuń opcję ${n}`,
-    addOption: "Dodaj opcję",
-    multipleChoice: "Wielokrotny wybór",
-    anonymous: "Anonimowa",
-    advanced: "Zaawansowane",
-    whoSeesResults: "Kto widzi wynik?",
-    closeThePoll: "Zakończ ankietę",
-    optionalSuffix: " (opcjonalnie)",
-    closeAtHint: "Po tym terminie nie można już głosować.",
-    duplicateOptions: "Dwie opcje nie mogą być takie same.",
-    addPoll: "Dodaj ankietę",
-
-    resultsShownOnCloseAt: (date) => `Wynik będzie widoczny po zakończeniu ankiety: ${date}`,
-    resultsShownOnClose: "Wynik będzie widoczny po zakończeniu ankiety",
-    resultsStaffOnlyLine: "Wynik widzą tylko administratorzy",
-    resultsShownOnVote: "Wynik będzie widoczny po oddaniu głosu",
-    resultsHidden: "Wynik jest ukryty",
-    vote: "Głosuj",
-    votes: (n) => plural(n, "głos", "głosy", "głosów"),
-    chooseSeveral: "Wybierz dowolną liczbę",
-    chooseOne: "Wybierz jedną",
-    votersVisible: "Wszyscy widzą, kto głosował",
-    updating: "Aktualizowanie...",
-    pollClosed: "Ankieta zakończona",
-    closesOn: (date) => `Koniec: ${date}`,
-    changeAnswer: "Zmień odpowiedź",
-    removeVote: "Wycofaj głos",
-    yourVote: "Twój głos",
   },
 });

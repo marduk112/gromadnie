@@ -1,3 +1,4 @@
+import pl from "./pl/connectedApps";
 import { defineMessages } from "../core";
 
 /**
@@ -8,6 +9,7 @@ import { defineMessages } from "../core";
  * serve whichever apps the instance has connected.
  */
 export default defineMessages({
+  pl,
   da: {
     via: (app: string) => `via ${app}`,
     viaTitle: (app: string) => `Skrevet via ${app}`,
@@ -121,38 +123,4 @@ export default defineMessages({
     "scopeFeed", "scopeGroups", "scopePosts", "scopeProfile", "scopeVerifications", "sending",
     "settingsIntro", "settingsTitle", "via", "viaTitle",
   ],
-  pl: {
-    via: (app) => `przez ${app}`,
-    viaTitle: (app) => `Napisane przez aplikację ${app}`,
-    postedByApp: (app) => `Autor tego posta: aplikacja ${app}`,
-    commentedByApp: (app) => `Autor tego komentarza: aplikacja ${app}`,
-    cardLabel: (app) => `Karta z aplikacji ${app}`,
-    opensInNewTab: "(otwiera się w nowej karcie)",
-    cancel: "Anuluj",
-    sending: "Wysyłanie …",
-    done: "Gotowe",
-    failed: "Nie udało się. Spróbuj ponownie.",
-    dismiss: "Zamknij komunikat",
-    settingsTitle: "Połączone aplikacje",
-    settingsIntro:
-      "Aplikacje, którym pozwalasz logować Cię za pomocą konta Theta. Widzą to, do czego dajesz im dostęp, i – za Twoją zgodą – mogą pisać posty i komentarze w Twoim imieniu w grupach, w których są zainstalowane.",
-    empty: "Nie masz jeszcze połączonych aplikacji.",
-    emptyHint: "Gdy zalogujesz się do aplikacji przez Theta, pojawi się ona tutaj.",
-    grantedOn: (date) => `Połączono ${date}`,
-    disabled: "Wyłączona",
-    accessHeading: "Ma dostęp do",
-    scopeProfile: "Twoje imię i nazwisko oraz zdjęcie profilowe",
-    scopeEmail: "Twój adres e-mail",
-    scopeVerifications: "Twoje weryfikacje",
-    scopeGroups: "Informacja, czy należysz do grup połączonych z aplikacją",
-    scopeFeed: "Pokazywanie Ci postów i komentarzy z grup połączonych z aplikacją",
-    scopePosts: "Pisanie postów i komentarzy w Twoim imieniu",
-    remove: "Usuń dostęp",
-    removing: "Usuwanie …",
-    removeConfirmTitle: (app) => `Usunąć dostęp aplikacji ${app}?`,
-    removeConfirmBody: (app) =>
-      `Aplikacja ${app} nie będzie już mogła logować Cię bez pytania ani pisać postów i komentarzy w Twoim imieniu. To, co już zostało napisane, zostaje.`,
-    removeFailed: "Nie udało się usunąć dostępu. Spróbuj ponownie.",
-    loadFailed: "Nie udało się wczytać połączonych aplikacji.",
-  },
 });

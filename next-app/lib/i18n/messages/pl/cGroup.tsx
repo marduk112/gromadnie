@@ -1,0 +1,70 @@
+import { pluralWord } from "../../pl";
+import type { Group } from "@theta/api-client";
+import type { ReactNode } from "react";
+
+const PRIVACY_PL: Record<Group["privacyLevel"], string> = {
+  public_group: "Publiczna",
+  private_group: "Prywatna",
+  secret_group: "Ukryta",
+};
+
+const pl = {
+  privacy: (level: Group["privacyLevel"]) => PRIVACY_PL[level],
+  member: "Członek",
+  subGroupOf: (name: string) => `Podgrupa grupy ${name}`,
+  groupCardFor: (name: string) => `Wizytówka grupy ${name}`,
+  sortGroups: "Sortuj grupy",
+  sortGroupsBy: (order: string) => `Sortowanie grup: ${order}`,
+  sortGroupsByPublic: (order: string) => `Sortowanie grup: ${order}, tylko publiczne`,
+  sortRecommended: "Polecane",
+  sortLargest: "Największe",
+  sortNewest: "Najnowsze",
+  sortNearest: "Najbliższe",
+  publicOnly: "Tylko grupy publiczne",
+  howRecommendedWorks: "Jak działa sortowanie „Polecane”",
+  filterGroups: "Filtruj grupy",
+  filterGroupsPublic: "Filtr grup: tylko publiczne",
+  nearYou: "W pobliżu",
+  inYourArea: "W Twojej okolicy",
+  nearApproximate: "Na podstawie środka Twojej okolicy",
+  nearFailed: "Nie udało się wczytać grup.",
+  nearAreaPrompt: "Wybierz okolicę w profilu, aby zobaczyć grupy w pobliżu",
+  nearAreaPick: "Wybierz okolicę",
+  searchGroups: "Szukaj grup...",
+  loadingMoreGroups: "Wczytywanie kolejnych grup…",
+  noGroupsFound: "Nie znaleziono grup",
+  loadingMap: "Wczytywanie mapy…",
+  mapFailed: "Nie udało się wczytać mapy.",
+  noPlacesYet: "Żadna grupa nie wybrała jeszcze lokalizacji.",
+  noPublicPlacesYet: "Żadna grupa publiczna nie wybrała jeszcze lokalizacji.",
+  groupWord: (n: number) => pluralWord(n, "grupa", "grupy", "grup"),
+  openGroup: (name: string) => `Przejdź do grupy ${name}`,
+  showNearestResult: "Pokaż najbliższy wynik",
+  withoutLocation: (_n: number, count: string) => `Bez lokalizacji: ${count}`,
+  subGroupWord: (n: number) => pluralWord(n, "podgrupa", "podgrupy", "podgrup"),
+  subGroupsWithoutLocation: (_n: number, count: string) => `Podgrupy bez lokalizacji: ${count}`,
+  welcomeGreetingFrom: (group: string) => `Powitanie od grupy ${group}`,
+  welcomeGreeting: "Powitanie",
+  welcomeTo: (group: string) => `Witaj w grupie ${group}`,
+  defaultGreeting: "Tutaj członkowie grupy mogą dzielić się postami, zdjęciami i dokumentami. Śmiało, przywitaj się w wątku.",
+  noDescriptionYet: (settingsLink: (label: string) => ReactNode) => (
+    <>Grupa nie ma jeszcze opisu. Dodaj go w sekcji {settingsLink("Ustawienia grupy")}.</>
+  ),
+  groups: "Grupy",
+  yourCommunities: "Twoje społeczności",
+  showAllGroups: (n: number) => `Pokaż wszystkie grupy (${n})`,
+  events: "Wydarzenia",
+  upcomingEvents: "Nadchodzące wydarzenia",
+  createGroup: "Utwórz grupę",
+  discoverGroups: "Odkryj nowe grupy",
+  about: "Opis",
+  showMoreText: "Pokaż więcej",
+  rules: "Zasady",
+  info: "Informacje",
+  created: (monthYear: string) => `Data utworzenia: ${monthYear}`,
+  shareLink: "Udostępnij link do grupy",
+  shareGroup: "Udostępnij grupę",
+  hiddenLinkNote: "Grupa nie pojawia się w wyszukiwaniu ani propozycjach — znajdą ją tylko osoby z linkiem.",
+};
+
+export default pl;

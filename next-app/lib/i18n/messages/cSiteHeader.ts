@@ -1,7 +1,9 @@
+import pl from "./pl/cSiteHeader";
 import { defineMessages } from "../core";
 
 /** `components/SiteHeader.tsx`: the top bar, its menus and the phone drawer. */
 export default defineMessages({
+  pl,
   da: {
     menu: "Menu",
     closeMenu: "Luk menu",
@@ -94,33 +96,5 @@ export default defineMessages({
     events: "Pisussat",
     createGroup: "Eqimattanik pilersitsigit",
     giveFeedback: "Utertitsiffiginninneq",
-  },
-  pl: {
-    menu: "Menu",
-    closeMenu: "Zamknij menu",
-    searchPlaceholder: "Szukaj grup, postów, wydarzeń i osób",
-    searchSuggestions: "Podpowiedzi",
-    searchShowAll: "Pokaż wszystkie wyniki",
-    messages: "Wiadomości",
-    notifications: "Powiadomienia",
-    unreadInHeading: (count) => `(nieprzeczytane: ${count})`,
-    notificationsUnread: (n) => `Powiadomienia, nieprzeczytane: ${n}`,
-    messagesUnread: (n) => `Wiadomości, nieprzeczytane rozmowy: ${n}`,
-    markAllRead: "Oznacz wszystkie jako przeczytane",
-    noNotifications: "Nie masz jeszcze powiadomień",
-    seeAll: "Zobacz wszystkie",
-    accountMenu: "Konto i ustawienia",
-    myProfile: "Profil",
-    settings: "Ustawienia",
-    aboutTheta: "O serwisie",
-    admin: "Administracja serwisu",
-    groups: "Grupy",
-    myGroups: "Moje grupy",
-    fetching: "Wczytywanie…",
-    noGroups: "Nie należysz jeszcze do żadnej grupy.",
-    showAllGroups: (n) => `Pokaż wszystkie grupy (${n})`,
-    events: "Wydarzenia",
-    createGroup: "Utwórz grupę",
-    giveFeedback: "Prześlij uwagi",
   },
 });
