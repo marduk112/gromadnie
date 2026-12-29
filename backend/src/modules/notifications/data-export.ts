@@ -1,3 +1,4 @@
+import { SUPPORT_EMAIL } from "../../lib/brand.ts";
 import { randomBytes } from "node:crypto";
 import { Readable, Transform } from "node:stream";
 import type { ReadableStream as WebReadableStream } from "node:stream/web";
@@ -91,7 +92,7 @@ maskinlæsbart format, og kan åbnes i en teksteditor.
 Adgangskoder, loginnøgler og dit MitID-id er ikke med. Det er nøgler til
 kontoen, ikke oplysninger om dig.
 
-Spørgsmål: support@theta.dk
+Spørgsmål: ${SUPPORT_EMAIL}
 `;
 
 /** Safe inside a zip and on every desktop OS: no separators, no control characters, bounded. */
@@ -235,7 +236,7 @@ export async function runDataExportJob(data: { exportId: number }): Promise<{ st
         present.push({ from: source, zipPath });
         index.push({ ...meta, path: zipPath, ...(compressed ? { version: "komprimeret" } : {}) });
       } else {
-        index.push({ ...meta, path: null, missing: "Filen kunne ikke hentes. Skriv til support@theta.dk, hvis du har brug for den." });
+        index.push({ ...meta, path: null, missing: `Filen kunne ikke hentes. Skriv til ${SUPPORT_EMAIL}, hvis du har brug for den.` });
       }
     }
 

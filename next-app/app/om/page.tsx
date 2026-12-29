@@ -1,3 +1,4 @@
+import { SourceLink } from "@/components/SourceLink";
 import { DocumentPending } from "@/components/DocumentPending";
 import { REBRANDED } from "@/lib/brand";
 import { LOCALES } from "@/lib/i18n/core";
@@ -132,7 +133,15 @@ async function loadMeta(): Promise<Pick<
  */
 export default async function OmPage() {
   // Who owns and funds upstream's service is not true of a renamed one.
-  if (REBRANDED) return <DocumentPending missing={LOCALES}>{null}</DocumentPending>;
+  if (REBRANDED)
+    return (
+      <>
+        <DocumentPending missing={LOCALES}>{null}</DocumentPending>
+        <p className="text-center">
+          <SourceLink />
+        </p>
+      </>
+    );
   const [meta, faq] = await Promise.all([loadMeta(), loadFaq()]);
   const locale = await getLocale();
   const t = m[locale];

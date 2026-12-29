@@ -8,6 +8,22 @@
 export const BRAND = process.env.NEXT_PUBLIC_THETA_BRAND_NAME || "Theta";
 export const REBRANDED = BRAND !== "Theta";
 
+/**
+ * What upstream's deployment has and ours does not (yet). One constant each, so each can come back
+ * on its own: their apps in the stores, MitID, and Danish geography (areas, address search, and a
+ * server that only takes points inside Denmark).
+ */
+export const HAS_APPS = !REBRANDED;
+export const HAS_MITID = !REBRANDED;
+export const HAS_DANISH_GEO = !REBRANDED;
+
+/** AGPL §13: whoever uses a changed copy over the network is offered its source. */
+export const SOURCE_URL = process.env.NEXT_PUBLIC_THETA_SOURCE_URL || "https://github.com/marduk112/gromadnie";
+
+/** `.invalid` reaches nobody (RFC 2606): set a real mailbox before anybody outside signs in. */
+export const SUPPORT_EMAIL =
+  process.env.NEXT_PUBLIC_THETA_SUPPORT_EMAIL || (REBRANDED ? "pomoc@gromadnie.invalid" : "support@theta.dk");
+
 /** The name with the endings Danish and Greenlandic put on it, which stay: "Thetas", "Thetami". */
 const NAME = /\bTheta/g;
 /** Polish declines it ("Thety", "w Thecie"); the new name is used in the one form. */

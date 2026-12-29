@@ -1,5 +1,6 @@
 "use client";
 
+import { HAS_DANISH_GEO } from "@/lib/brand";
 import { useId } from "react";
 import { Segmented } from "@/components/ui/Segmented";
 import { Select } from "@/components/ui/Select";
@@ -101,7 +102,7 @@ export function EventFilters({
           </FilterMenu>
         )}
         {/* A row of its own on a phone: Sted gives way to Sortér, its text cut short. */}
-        {!map && (
+        {HAS_DANISH_GEO && !map && (
           <div className="flex min-w-0 basis-full items-center gap-2 sm:basis-auto">
             <PlacePicker
               place={state.place}

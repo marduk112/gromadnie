@@ -1,5 +1,6 @@
 "use client";
 
+import { HAS_APPS } from "@/lib/brand";
 import { useId } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
@@ -21,6 +22,7 @@ export function GetTheApp({ heading: Heading = "h3" }: { heading?: "h2" | "h3" }
   const t = useT(m);
   const tg = useT(getTheApp);
   const id = useId();
+  if (!HAS_APPS) return null;
   return (
     <section aria-labelledby={id} className="native:hidden mt-6 border-t border-border pt-4 text-center">
       <Heading id={id} className="text-sm font-medium text-foreground">{t.getTheApp}</Heading>

@@ -1,5 +1,6 @@
 "use client";
 
+import { HAS_DANISH_GEO } from "@/lib/brand";
 import { useRouter } from "next/navigation";
 import type { DirectorySort } from "@/lib/grupperUrl";
 import { SortMenu } from "./SortMenu";
@@ -128,7 +129,7 @@ export function GroupSortMenu({
   return (
     <SortMenu
       sort={sort}
-      options={SORT_OPTIONS.map((opt) => ({ value: opt.value, label: t[opt.label] }))}
+      options={SORT_OPTIONS.filter((opt) => HAS_DANISH_GEO || opt.value !== "nearest").map((opt) => ({ value: opt.value, label: t[opt.label] }))}
       onChange={onChange}
       label={(current) => (publicOnly ? t.sortGroupsByPublic(current) : t.sortGroupsBy(current))}
       badge={dot}

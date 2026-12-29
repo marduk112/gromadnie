@@ -1,3 +1,4 @@
+import { BRAND, REBRANDED, SOURCE_URL } from "../../lib/brand.ts";
 import { lookup as dnsLookup, type LookupAddress, type LookupAllOptions } from "node:dns";
 import { lookup } from "node:dns/promises";
 import { BlockList, isIP, type LookupFunction } from "node:net";
@@ -54,7 +55,9 @@ const MAX_BYTES = 96 * 1024;
  * one name to match and one address to write to. A crawler that will not say
  * who it is has no answer to give when somebody objects.
  */
-export const CRAWLER_USER_AGENT = "ThetaBot/1.0 (+https://theta.dk; link preview)";
+export const CRAWLER_USER_AGENT = REBRANDED
+  ? `${BRAND.replace(/[^A-Za-z0-9]/g, "")}Bot/1.0 (+${SOURCE_URL}; link preview)`
+  : "ThetaBot/1.0 (+https://theta.dk; link preview)";
 
 /** Literal addresses we refuse before spending a DNS lookup on them. */
 function isBlockedLiteral(hostname: string): boolean {

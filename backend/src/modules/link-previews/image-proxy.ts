@@ -1,3 +1,4 @@
+import { CRAWLER_USER_AGENT } from "./fetch.ts";
 import { signWithKeyId, verifyWithKeyId } from "../../crypto/keys.ts";
 import { signatureExpiry } from "../media/sign-url.ts";
 import { guardedDispatcher, isAllowedUrl } from "./fetch.ts";
@@ -296,7 +297,7 @@ async function fetchRemoteImageUncached(raw: string): Promise<RemoteImage | null
         redirect: "manual",
         dispatcher: guardedDispatcher,
         headers: {
-          "User-Agent": "ThetaBot/1.0 (+https://theta.dk; link preview)",
+          "User-Agent": CRAWLER_USER_AGENT,
           Accept: "image/*",
         },
       });

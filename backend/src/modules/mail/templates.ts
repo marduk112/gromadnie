@@ -1,3 +1,4 @@
+import { SUPPORT_EMAIL } from "../../lib/brand.ts";
 import { BRAND as PRODUCT_NAME } from "../../lib/brand.ts";
 import { config } from "../../config.ts";
 import type { IllegalContentCategory } from "../../data/content-reports.ts";
@@ -1071,7 +1072,7 @@ export function buildLoginCodeEmail(args: { to: string; code: string }): Compose
 }
 
 /** Where a member writes for help: the support desk's queue (next-app/lib/support.ts says the same). */
-export const SUPPORT_EMAIL = "support@theta.dk";
+export { SUPPORT_EMAIL };
 
 /** The hour and minute of `at` in Danish time, both two digits: a subject's "kl. 14.32". */
 function copenhagenClock(at: Date): [string, string] {

@@ -1,10 +1,12 @@
+import { REBRANDED, SUPPORT_EMAIL } from "./brand";
+
 /**
  * Where a member writes about their personal data (OSO-698). The privacy policy
  * promises an answer within a month from this address — for everything the
  * settings pages cannot do themselves — so it is one constant, not several
  * strings that can drift.
  */
-export const PRIVACY_CONTACT_EMAIL = "admin@theta.dk";
+export const PRIVACY_CONTACT_EMAIL = REBRANDED ? SUPPORT_EMAIL : "admin@theta.dk";
 
 export const PRIVACY_POLICY_PATH = "/privatlivspolitik";
 

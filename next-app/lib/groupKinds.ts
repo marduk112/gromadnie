@@ -1,3 +1,4 @@
+import { HAS_DANISH_GEO } from "./brand";
 import type { components, Group } from "@theta/api-client";
 import type createMessages from "./i18n/messages/groupCreate";
 
@@ -192,7 +193,7 @@ export type WizardStepId = Exclude<TopicId, (typeof FEATURE_TOPICS)[number]> | "
 /** Trin for trin, in order, each with the topics it asks about. */
 export const WIZARD_STEPS: readonly { id: WizardStepId; topics: readonly TopicId[] }[] = (
   ["type", "name", "privacy", "location", "features", "rules", "review", "invite"] as const
-).map((id) => ({ id, topics: id === "features" ? FEATURE_TOPICS : [id] }));
+).filter((id) => HAS_DANISH_GEO || id !== "location").map((id) => ({ id, topics: id === "features" ? FEATURE_TOPICS : [id] }));
 
 /** "Bestyrelsen", " bestyrelsen ": one name, as people type it. */
 const sameName = (a: string, b: string) => a.trim().toLocaleLowerCase("da") === b.trim().toLocaleLowerCase("da");

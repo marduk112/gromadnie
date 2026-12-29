@@ -1,5 +1,7 @@
 "use client";
 
+import brandPitch from "@/lib/i18n/messages/brandPitch";
+import { HAS_MITID } from "@/lib/brand";
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { AUTH_HEADING, AUTH_INTRO, buttonClass, ghostButtonClass } from "@/app/login/AuthCard";
@@ -17,6 +19,7 @@ import m from "@/lib/i18n/messages/twoStep";
  */
 export function TwoStepOffer({ welcome = false, next, onSkipped }: { welcome?: boolean; next: string; onSkipped: () => void }) {
   const t = useT(m);
+  const own = useT(brandPitch);
   const dismiss = useDismissTwoStepOffer();
   const once = useOneAtATime();
   const heading = useRef<HTMLHeadingElement>(null);
@@ -28,7 +31,7 @@ export function TwoStepOffer({ welcome = false, next, onSkipped }: { welcome?: b
       </h1>
       <p className={AUTH_INTRO}>{welcome ? t.offerWelcomeIntro : t.offerIntro}</p>
       <ul className="mt-6 space-y-3">
-        {[t.offerMinute, t.offerHow, t.offerLost].map((line) => (
+        {[t.offerMinute, t.offerHow, HAS_MITID ? t.offerLost : own.offerLost].map((line) => (
           <li key={line} className="flex gap-3 text-sm text-foreground">
             <svg
               aria-hidden="true"

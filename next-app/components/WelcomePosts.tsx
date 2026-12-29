@@ -1,5 +1,6 @@
 "use client";
 
+import { HAS_MITID } from "@/lib/brand";
 import { useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { Group, UserProfile } from "@theta/api-client";
@@ -86,7 +87,7 @@ function WelcomePost({ profile, at }: { profile: UserProfile; at: string }) {
         <div className="text-muted-foreground text-content mt-2 leading-relaxed space-y-[1lh]">
           <p>{t.welcomeHello(profile.firstName?.trim() || null)}</p>
           {/* A post's words stay as they were written: only the boxes under them follow the member. */}
-          <p>{t.welcomeMitid}</p>
+          {HAS_MITID && <p>{t.welcomeMitid}</p>}
         </div>
         <div className="mt-4 flex flex-col gap-1">
           <ProfileCard profile={profile} />
@@ -205,6 +206,7 @@ export function MitidAsk() {
   // Joins are only kept while verification is enforced, so nothing to ask before.
   const { data: mine } = useMyVerification(readOnly);
   const kept = readOnly ? (mine?.heldJoins ?? []).map((held) => held.group.name) : [];
+  if (!HAS_MITID) return null;
   return (
     // Opens the choice itself (the verification sheet), rather than going to
     // Indstillinger to meet it there: one step fewer, and the same cards.

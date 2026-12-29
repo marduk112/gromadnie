@@ -1,3 +1,4 @@
+import { SourceLink } from "@/components/SourceLink";
 import { BRAND, REBRANDED } from "@/lib/brand";
 import brandPitch from "@/lib/i18n/messages/brandPitch";
 import type { ReactNode } from "react";
@@ -50,6 +51,7 @@ export function Pitch({ compact = false }: { compact?: boolean }) {
         <Point icon={<Glyph>{GROUP_GLYPH}</Glyph>}>{t.pitchFeatures}</Point>
         <Point icon={<Glyph>{FEEDBACK_GLYPH}</Glyph>}>{t.pitchFeedback}</Point>
       </ul>
+      <SourceLink className={compact ? "self-center" : ""} />
     </div>
   );
 }

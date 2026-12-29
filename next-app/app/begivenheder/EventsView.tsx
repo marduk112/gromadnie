@@ -1,5 +1,6 @@
 "use client";
 
+import { HAS_DANISH_GEO } from "@/lib/brand";
 import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import {
@@ -647,7 +648,7 @@ function EventsHead({
           onChange={onView ?? (() => {})}
           options={[
             { value: "list", label: t.listView, icon: LIST_ICON },
-            { value: "map", label: t.mapView, icon: MAP_ICON },
+            ...(HAS_DANISH_GEO ? [{ value: "map" as const, label: t.mapView, icon: MAP_ICON }] : []),
             { value: "calendar", label: t.calendarView, icon: CALENDAR_ICON },
           ]}
         />

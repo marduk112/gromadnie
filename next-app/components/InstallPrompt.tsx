@@ -1,5 +1,6 @@
 "use client";
 
+import { HAS_APPS } from "@/lib/brand";
 import { useState, useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { useT } from "@/lib/i18n/client";
@@ -95,7 +96,7 @@ export function InstallPrompt() {
     if (isStandalone() || isSeen()) return;
     // User-agent sniffing touches `navigator`, so it can only run after mount.
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setStore(storeUrl());
+    setStore(HAS_APPS ? storeUrl() : null);
   }, []);
 
   // Show after N navigations

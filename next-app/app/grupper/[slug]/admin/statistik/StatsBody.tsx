@@ -1,5 +1,6 @@
 "use client";
 
+import { HAS_DANISH_GEO } from "@/lib/brand";
 import { useEffect } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
@@ -95,7 +96,7 @@ export function StatsBody({ slug }: { slug: string }) {
               <ActivityChart data={stats.activity} />
             </ChartCard>
 
-            {stats.isParent && (
+            {HAS_DANISH_GEO && stats.isParent && (
               <Card className="overflow-hidden">
                 {/* The count as Udforsk grupper's, on the right, at one height
                     (Thea, 2026-10-27); no line under it, and the cards' 12px

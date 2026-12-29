@@ -1,3 +1,4 @@
+import { HAS_DANISH_GEO } from "./brand";
 import { useSyncExternalStore } from "react";
 import { lookupLocation } from "@/lib/locations";
 import { THETA_TIME_ZONE, zonedDate } from "@/lib/dates";
@@ -155,7 +156,7 @@ export function readBegivenhederUrl(params: URLSearchParams): BegivenhederState 
   const time = (Object.keys(TIME_PARAM) as TimeChip[]).find((c) => TIME_PARAM[c] && TIME_PARAM[c] === params.get("tid"));
   const km = Number(params.get("km"));
   return normalise({
-    view: view ?? "list",
+    view: view === "map" && !HAS_DANISH_GEO ? "list" : (view ?? "list"),
     whose: params.get("mine") === "1" ? "mine" : "all",
     place: readPlace(params),
     within: (DISTANCES as readonly number[]).includes(km) ? (km as Distance) : DEFAULT_DISTANCE,

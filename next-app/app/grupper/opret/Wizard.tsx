@@ -1,5 +1,6 @@
 "use client";
 
+import { HAS_DANISH_GEO } from "@/lib/brand";
 import Link from "next/link";
 import { useEffect, useId, useRef, type ReactNode, type RefObject } from "react";
 import type { Group } from "@theta/api-client";
@@ -582,7 +583,7 @@ function Summary(props: WizardProps & { locale: ReturnType<typeof useLocale> }) 
     ["name", t.summaryName, answers.name.trim() || t.nameMissingValue],
     ["name", t.coverImage, props.hasCover ? t.coverChosen : t.coverNone],
     ["privacy", t.privacy, privacyText(t, f)],
-    ["location", t.location, place],
+    ...(HAS_DANISH_GEO ? [["location", t.location, place] as [TopicId, string, string]] : []),
     ["chat", t.groupChat, f.chat ? t.yes : t.no],
     ["subGroup", t.stepSubGroup, namedSubGroups(f).join(", ") || t.subGroupNone],
     ["tabs", t.stepTabs, tabsText(t, f)],

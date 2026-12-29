@@ -1,3 +1,5 @@
+import { redirect } from "next/navigation";
+import { HAS_APPS } from "@/lib/brand";
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { deviceKindFromUserAgent } from "@/lib/device";
@@ -18,6 +20,7 @@ export const metadata: Metadata = {
  * "Hent appen" block and /om link here.
  */
 export default async function GetTheAppPage() {
+  if (!HAS_APPS) redirect("/feed");
   const ua = (await headers()).get("user-agent") ?? "";
   return (
     <div className="min-h-screen bg-ground">

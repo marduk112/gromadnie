@@ -1,5 +1,6 @@
 "use client";
 
+import { HAS_DANISH_GEO, HAS_MITID } from "@/lib/brand";
 import { OrganisationFactsBlock, VouchedByBadges } from "@/components/OrganisationBadge";
 import { VerificationBadge } from "@/components/interop/VerificationBadge";
 import { MessagesIcon } from "@/components/HeaderIcons";
@@ -761,7 +762,7 @@ export default function ProfileClient({
                   className="w-full px-3 py-2 text-sm border border-border rounded-xl bg-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:border-transparent resize-none"
                 />
               </div>
-              <div>
+              <div hidden={!HAS_DANISH_GEO}>
                 <label className="block text-xs font-medium text-muted-foreground mb-1">
                   {t.location}
                 </label>
@@ -900,7 +901,7 @@ export default function ProfileClient({
 
           {/* The MitID ask (own, unverified profile only): the feed card's box (WelcomePosts' MitidAsk), one look for one question. */}
           {/* An organisation's account never uses MitID: two-step is its ask, until it is verified. */}
-          {isOwn && !editing && (profile.organisation ? !profile.organisation.verified : !profile.mitIdVerifiedAt && !profile.thetaVerifiedAt) && (
+          {isOwn && !editing && (profile.organisation ? !profile.organisation.verified : HAS_MITID && !profile.mitIdVerifiedAt && !profile.thetaVerifiedAt) && (
             <div className="mt-5">{profile.organisation ? <TwoStepAsk /> : <MitidAsk />}</div>
           )}
         </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { HAS_DANISH_GEO } from "@/lib/brand";
 import dynamic from "next/dynamic";
 import { useId, useMemo, useRef, useState, type ReactNode } from "react";
 import type { components } from "@theta/api-client";
@@ -371,6 +372,15 @@ export function PlaceField({
       )}
     </div>
   );
+
+  // No Danish geography: no address search and no map. An event keeps its place's name, typed.
+  if (!HAS_DANISH_GEO) {
+    return compact && header ? (
+      <div className="rounded-control border border-border bg-surface has-[:focus-visible]:border-transparent has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring">
+        {header}
+      </div>
+    ) : null;
+  }
 
   return (
     <div className="flex flex-col gap-2">

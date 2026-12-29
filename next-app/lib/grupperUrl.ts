@@ -1,3 +1,4 @@
+import { HAS_DANISH_GEO } from "./brand";
 import type { GroupListSort } from "@/lib/hooks/useGroups";
 import { routeBefore } from "@/lib/routeHistory";
 
@@ -64,7 +65,7 @@ export function readGrupperUrl(params: URLSearchParams): GrupperUrlState {
   const group = Number(params.get("group"));
   const place = params.get("place") ?? params.get("location");
   return {
-    view: params.get("view") === "map" || params.get("kort") === "1" || place ? "map" : "grid",
+    view: HAS_DANISH_GEO && (params.get("view") === "map" || params.get("kort") === "1" || place) ? "map" : "grid",
     q: params.get("q") ?? "",
     sort: sort === "nearest" || (sort && SORTS.includes(sort)) ? sort : DEFAULT_SORT,
     publicOnly: params.get("offentlige") === "1",

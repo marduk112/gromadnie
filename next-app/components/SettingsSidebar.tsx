@@ -1,5 +1,6 @@
 "use client";
 
+import { HAS_MITID } from "@/lib/brand";
 import type { ReactNode } from "react";
 import { useMe } from "@/lib/hooks/useCurrentUser";
 import { useMyOrganisations } from "@/lib/hooks/useMyOrganisations";
@@ -144,7 +145,7 @@ function useNavItems(): NavItem[] {
     (item) =>
       (item.label !== "experimental" || hasExperiments) &&
       (item.label !== "organisations" || hasOrganisations) &&
-      (item.label !== "verification" || !isOrganisation) &&
+      (item.label !== "verification" || (HAS_MITID && !isOrganisation)) &&
       (item.label !== "connectedApps" || hasConnectedApps),
   );
 }

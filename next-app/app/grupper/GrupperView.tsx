@@ -1,5 +1,6 @@
 "use client";
 
+import { HAS_DANISH_GEO } from "@/lib/brand";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { useCurrentUser } from "@/lib/hooks/useCurrentUser";
@@ -324,7 +325,7 @@ function GrupperHead({
         <div className={`order-1 ${view === "map" ? "grow basis-[calc(100%_-_50px)]" : "basis-full"} sm:basis-0 sm:flex-1 min-w-0 flex`} inert={!live || undefined}>
           <SearchField value={search} onChange={live?.onSearch ?? (() => {})} />
         </div>
-        <div className="order-2" inert={!live || undefined}>
+        <div className={HAS_DANISH_GEO ? "order-2" : "hidden"} inert={!live || undefined}>
           <Segmented
             label={t.view}
             options={[

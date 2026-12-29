@@ -8,6 +8,13 @@
 export const BRAND = process.env.THETA_BRAND_NAME || "Theta";
 export const REBRANDED = BRAND !== "Theta";
 
+/** Where a changed copy's source is (AGPL §13). */
+export const SOURCE_URL = process.env.THETA_SOURCE_URL || "https://github.com/marduk112/gromadnie";
+
+/** `.invalid` reaches nobody (RFC 2606): set a real mailbox before anybody outside signs in. */
+export const SUPPORT_EMAIL =
+  process.env.THETA_SUPPORT_EMAIL || (REBRANDED ? "pomoc@gromadnie.invalid" : "support@theta.dk");
+
 /** The name with the endings Danish and Greenlandic put on it, which stay: "Thetas", "Thetami". */
 const NAME = /\bTheta/g;
 /** Polish declines it ("Thety", "w Thecie"); the new name is used in the one form. */
