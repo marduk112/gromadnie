@@ -1,6 +1,6 @@
 import { SourceLink } from "@/components/SourceLink";
 import { DocumentPending } from "@/components/DocumentPending";
-import { REBRANDED } from "@/lib/brand";
+import { BRAND, REBRANDED } from "@/lib/brand";
 import { LOCALES } from "@/lib/i18n/core";
 import type { Metadata } from "next";
 import type { PlatformMeta } from "@theta/api-client";
@@ -92,7 +92,7 @@ export const metadata: Metadata = (() => {
        */
       title: t.heading,
       description: t.description,
-      siteName: "Theta",
+      siteName: BRAND,
       type: "website",
       images: ["/opengraph-image"],
     },

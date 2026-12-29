@@ -4,7 +4,7 @@ import { getLocale } from "@/lib/i18n/server";
 import m from "@/lib/i18n/messages/thetaNews";
 import ma from "@/lib/i18n/messages/about";
 import { CHANGELOG_PATH } from "@/lib/changelogCategories";
-import { REBRANDED } from "@/lib/brand";
+import { BRAND, REBRANDED } from "@/lib/brand";
 import { loadThetaNews } from "@/lib/api/server-reads";
 import { Card } from "@/components/ui/Card";
 import { PAGE_TITLE } from "@/components/ui/PageHeader";
@@ -30,7 +30,7 @@ export const metadata: Metadata = (() => {
     openGraph: {
       title: t.title,
       description: t.description,
-      siteName: "Theta",
+      siteName: BRAND,
       type: "website",
       images: [{ url: "/om/nyheder/opengraph-image", width: 1200, height: 630, alt: t.title }],
     },

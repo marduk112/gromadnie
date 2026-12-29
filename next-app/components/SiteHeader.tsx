@@ -1,6 +1,6 @@
 "use client";
 
-import { BRAND } from "@/lib/brand";
+import { BRAND, HAS_FAQ } from "@/lib/brand";
 import { cn } from "@/components/ui/cn";
 import { useState, useRef, useEffect } from "react";
 import { useDismissable } from "@/lib/hooks/useDismissable";
@@ -158,15 +158,17 @@ function FeedbackMenu({
             floating ? "bottom-full mb-2" : "top-full mt-1",
           )}
         >
-          <Link
-            href={FAQ_PATH}
-            onClick={() => setOpen(false)}
-            aria-current={pathname === FAQ_PATH ? "page" : undefined}
-            className={MENU_ROW}
-          >
-            <MenuRowIcon>{FAQ_GLYPH}</MenuRowIcon>
-            {tff.title}
-          </Link>
+          {HAS_FAQ && (
+            <Link
+              href={FAQ_PATH}
+              onClick={() => setOpen(false)}
+              aria-current={pathname === FAQ_PATH ? "page" : undefined}
+              className={MENU_ROW}
+            >
+              <MenuRowIcon>{FAQ_GLYPH}</MenuRowIcon>
+              {tff.title}
+            </Link>
+          )}
           <button
             type="button"
             onClick={() => {

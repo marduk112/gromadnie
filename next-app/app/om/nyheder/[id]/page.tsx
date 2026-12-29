@@ -1,3 +1,4 @@
+import { BRAND } from "@/lib/brand";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { loadPost } from "@/lib/api/server-reads";
@@ -30,7 +31,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
     openGraph: {
       title,
       description,
-      siteName: "Theta",
+      siteName: BRAND,
       type: "website",
       // The drawn card (`opengraph-image.tsx`): headline, byline, first picture.
       images: [{ url: `/om/nyheder/${id}/opengraph-image`, width: 1200, height: 630, alt: title }],

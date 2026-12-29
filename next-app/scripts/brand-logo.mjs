@@ -1,4 +1,4 @@
-// The deployment's own mark: a G that is a circle left open, with a dot joining it.
+// The deployment's own mark: "gromadka", a flock of seven dots of different sizes around the largest.
 // Writes the icons and mail headers in public/, and prints the outline for lib/qr/mark.ts.
 //
 //   cd next-app && node scripts/brand-logo.mjs
@@ -17,24 +17,11 @@ const arc = (cx, cy, r, from, to, steps) =>
   Array.from({ length: steps + 1 }, (_, i) => at(cx, cy, r, from + ((to - from) * i) / steps));
 const outline = (points) => "M" + points.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join("L") + "Z";
 
-const C = 256;
-const R = 180, HALF = 42; // the ring's middle and half its width, with round ends
-const END = 300; // from three o'clock, clockwise; the gap is from here back to three o'clock
-const [ex, ey] = at(C, C, R, END);
-const BAR_FROM = C + 24; // where the bar of the G ends, towards the middle
-const meets = (Math.asin(HALF / (R - HALF)) * 180) / Math.PI; // the inner edge meets the bar
-// One outline for the ring and its bar: overlapping parts would cut holes under `evenodd`.
-const ring = [
-  ...arc(C, C, R + HALF, 0, END, 90),
-  ...arc(ex, ey, HALF, END, END + 180, 16),
-  ...arc(C, C, R - HALF, END, meets, 90),
-  ...arc(BAR_FROM, C, HALF, 90, 270, 16),
-  ...arc(C + R, C, HALF, -90, 0, 8),
+// Seven dots that do not touch (overlapping parts would cut holes under `evenodd`): x, y, radius.
+const DOTS = [
+  [256, 256, 78], [256, 98, 58], [398, 186, 46], [390, 350, 62], [240, 420, 44], [110, 338, 56], [118, 170, 48],
 ];
-// The one who is joining: a dot in the gap.
-const [dx, dy] = at(C, C, R, 330);
-const dot = arc(dx, dy, 36, 0, 360, 48).slice(0, -1);
-const parts = [ring, dot];
+const parts = DOTS.map(([x, y, r]) => arc(x, y, r, 0, 360, 48).slice(0, -1));
 
 const all = parts.flat();
 const xs = all.map((p) => p[0]), ys = all.map((p) => p[1]);

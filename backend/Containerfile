@@ -62,6 +62,15 @@ WORKDIR /app
 # a trap; the Deployment can still override it.
 ENV NODE_ENV=production PORT=4000 HOST=0.0.0.0
 
+# GROMADNIE: the name and language of this image, and placeholders instead of upstream's site and
+# mailbox (config.ts defaults to them, and a reset link must never point there). `.invalid` reaches
+# nobody (RFC 2606): the deployment sets the real values.
+ENV THETA_BRAND_NAME=Gromadnie THETA_DEFAULT_LOCALE=pl \
+    FRONTEND_URL=https://gromadnie.invalid \
+    THETA_EMAIL_FROM="Gromadnie <pomoc@gromadnie.invalid>" \
+    THETA_EMAIL_REPLY_TO=pomoc@gromadnie.invalid \
+    THETA_VAPID_CONTACT=mailto:pomoc@gromadnie.invalid
+
 # THE ONE THING THAT IS BAKED IN, AND WHY IT IS NOT A CONTRADICTION.
 #
 # `Jenkinsfile.build-image` says nothing is baked in at build time, and that is

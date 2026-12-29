@@ -15,6 +15,11 @@ export const SOURCE_URL = process.env.THETA_SOURCE_URL || "https://github.com/ma
 export const SUPPORT_EMAIL =
   process.env.THETA_SUPPORT_EMAIL || (REBRANDED ? "pomoc@gromadnie.invalid" : "support@theta.dk");
 
+/** Their mailboxes and their site, written out in texts and mails: left alone, people write to them. */
+const MAILBOX = /\b(?:support|admin|hej)@theta\.dk\b/g;
+const SITE = /\b(?:app\.)?theta\.dk\b/g;
+const SITE_HOST = new URL(process.env.FRONTEND_URL || "https://gromadnie.invalid").host;
+
 /** The name with the endings Danish and Greenlandic put on it, which stay: "Thetas", "Thetami". */
 const NAME = /\bTheta/g;
 /** Polish declines it ("Thety", "w Thecie"); the new name is used in the one form. */
@@ -26,13 +31,15 @@ const POLISH_NAME = /\bThe(?:ta|ty|tę|tą|to|cie)(?!\p{L})/gu;
  */
 const JOINER = "\u2060";
 function shield(value: unknown): unknown {
-  if (typeof value === "string") return value.replace(/\bThe/g, `Th${JOINER}e`);
+  if (typeof value === "string") return value.replace(/\b([Tt]h)e/g, `$1${JOINER}e`);
   return Array.isArray(value) ? value.map(shield) : value;
 }
-const unshield = (text: string) => text.replaceAll(`Th${JOINER}e`, "The");
+const unshield = (text: string) => text.replace(/([Tt]h)\u2060e/g, "$1e");
 
 export function rebrandText(text: string, locale: string, brand: string = BRAND): string {
-  return (locale === "pl" ? text.replace(POLISH_NAME, brand) : text).replace(NAME, brand);
+  if (brand === "Theta") return text;
+  const moved = text.replace(MAILBOX, SUPPORT_EMAIL).replace(SITE, SITE_HOST);
+  return (locale === "pl" ? moved.replace(POLISH_NAME, brand) : moved).replace(NAME, brand);
 }
 
 /** Every string of every side, also the strings a message function returns. */

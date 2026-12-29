@@ -142,6 +142,13 @@ test.describe.serial("first day of an association", () => {
     }
     await mette.goto("/hent-appen");
     await expect.soft(mette).toHaveURL(/\/feed/);
+    // Upstream's FAQ and legal documents are about their company and their service.
+    await mette.goto("/om/faq");
+    await expect.soft(mette).toHaveURL(/\/om\/brugervejledning/);
+    for (const path of ["/vilkaar-for-brug", "/privatlivspolitik"]) {
+      await mette.goto(path);
+      await expect.soft(mette.getByRole("heading", { name: "Dokument w przygotowaniu" })).toBeVisible();
+    }
     expect(pageErrors).toEqual([]);
   });
 });

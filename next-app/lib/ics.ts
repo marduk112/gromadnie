@@ -30,6 +30,7 @@
  * something the instant already said.
  */
 
+import { BRAND } from "./brand";
 import type { Locale } from "./i18n/core";
 import m from "./i18n/messages/lib";
 
@@ -135,7 +136,7 @@ export function buildEventIcs(event: IcsEvent, locale: Locale): string {
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Theta//Begivenheder//DA",
+    `PRODID:-//${BRAND}//Begivenheder//DA`,
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
     "BEGIN:VEVENT",

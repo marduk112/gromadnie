@@ -11,8 +11,16 @@ describe("rebrandText", () => {
     expect(rebrandText("Theta, Thety, Thetę, Thetą, w Thecie", "pl", "Nowa")).toBe("Nowa, Nowa, Nowa, Nowa, w Nowa");
   });
 
-  it("leaves addresses and the upstream repository's name alone", () => {
-    expect(rebrandText("support@theta.dk, osogdata/theta", "pl", "Nowa")).toBe("support@theta.dk, osogdata/theta");
+  it("sends nobody to their mailboxes or their site", () => {
+    // Without the variables of a deployment: the placeholders, which reach nobody.
+    const out = rebrandText("support@theta.dk, admin@theta.dk, app.theta.dk/profil/123", "pl", "Nowa");
+    expect(out).not.toContain("theta.dk");
+    expect(out).toContain("/profil/123");
+  });
+
+  it("leaves the upstream repository's name alone, and everything while the name is theirs", () => {
+    expect(rebrandText("osogdata/theta", "pl", "Nowa")).toBe("osogdata/theta");
+    expect(rebrandText("support@theta.dk", "da", "Theta")).toBe("support@theta.dk");
   });
 });
 
@@ -30,6 +38,16 @@ describe("rebrandSides", () => {
     );
     expect(sides.da.join("Theta Klubben")).toBe("Velkommen til Theta Klubben på Nowa");
     expect(sides.da.all(["Theta", "The Band"])).toBe("Theta, The Band");
+  });
+
+  it("renames the words a message puts inside a link", () => {
+    const sides = rebrandSides({ da: { intro: (link: (text: string) => string) => `Læs ${link("Thetas politik")}.` } }, "Nowa");
+    expect(sides.da.intro((text) => `<a>${text}</a>`)).toBe("Læs <a>Nowas politik</a>.");
+  });
+
+  it("leaves an address somebody typed", () => {
+    const sides = rebrandSides({ da: { to: (address: string) => `Sendt til ${address}` } }, "Nowa");
+    expect(sides.da.to("anne@theta.dk support@theta.dk")).toBe("Sendt til anne@theta.dk support@theta.dk");
   });
 
   it("changes nothing while the name is upstream's", () => {

@@ -1,3 +1,4 @@
+import { BRAND } from "../../lib/brand.ts";
 import type { FastifyInstance } from "fastify";
 import { AdminUserVerificationSchema } from "../../schemas/identity-verification.ts";
 import { adminUserVerification } from "./identity-verification.ts";
@@ -1601,7 +1602,7 @@ export async function adminRoutes(app: FastifyInstance): Promise<void> {
           }
 
           const to = row.userEmail;
-          const adminName = admin.name?.trim() || "Theta";
+          const adminName = admin.name?.trim() || BRAND;
           await sendEmailInTx(
             ctx,
             // In the submitter's language, not the admin's.

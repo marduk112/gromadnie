@@ -1,3 +1,4 @@
+import { BRAND } from "../../lib/brand.ts";
 import type { DataContext } from "../../data/context.ts";
 import type { ContentReportRow } from "../../data/content-reports.ts";
 import { contentReportsRepo, producersRepo, usersRepo } from "../../data/index.ts";
@@ -65,7 +66,7 @@ export async function removeReportedContent(
     throw new Problem("conflict", { message: "Indholdet er allerede slettet." });
   }
   if (input.action === "hidden" && state.staffHiddenAt) {
-    throw new Problem("conflict", { message: "Indholdet er allerede skjult af Theta." });
+    throw new Problem("conflict", { message: `Indholdet er allerede skjult af ${BRAND}.` });
   }
 
   const isComment = report.kind === "comment";
@@ -156,7 +157,7 @@ export async function dismissReport(
 export async function unhideReportedContent(ctx: DataContext, input: { reportId: number }): Promise<void> {
   const report = await reportOr404(ctx, input.reportId);
   if (!(await contentReportsRepo.staffUnhidePost(ctx, report.postId))) {
-    throw new Problem("conflict", { message: "Indholdet er ikke skjult af Theta." });
+    throw new Problem("conflict", { message: `Indholdet er ikke skjult af ${BRAND}.` });
   }
 }
 

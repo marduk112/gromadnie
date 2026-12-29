@@ -1,3 +1,4 @@
+import { BRAND } from "@/lib/brand";
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
@@ -46,7 +47,7 @@ export const metadata: Metadata = (() => {
     openGraph: {
       title: t.news,
       description: t.newsDescription,
-      siteName: "Theta",
+      siteName: BRAND,
       type: "website",
       images: [{ url: "/om/nyheder/changelog/opengraph-image", width: 1200, height: 630, alt: t.news }],
     },

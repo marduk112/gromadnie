@@ -1,3 +1,4 @@
+import { BRAND } from "@/lib/brand";
 import type { Metadata } from "next";
 import m from "@/lib/i18n/messages/feedbackFaq";
 import { loadFaq } from "../loadFaq";
@@ -17,7 +18,7 @@ export const metadata: Metadata = (() => {
     openGraph: {
       title: t.pageTitle,
       description: t.description,
-      siteName: "Theta",
+      siteName: BRAND,
       type: "website",
       images: ["/opengraph-image"],
     },

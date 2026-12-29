@@ -1,4 +1,4 @@
-import { SUPPORT_EMAIL } from "../../lib/brand.ts";
+import { BRAND, SUPPORT_EMAIL } from "../../lib/brand.ts";
 import { randomBytes } from "node:crypto";
 import { Readable, Transform } from "node:stream";
 import type { ReadableStream as WebReadableStream } from "node:stream/web";
@@ -56,10 +56,10 @@ const TTL_MS = DATA_EXPORT_TTL_DAYS * 24 * 60 * 60 * 1000;
 /** A pending export this old was lost by a worker, not slow. */
 const STALE_PENDING_MS = 24 * 60 * 60 * 1000;
 
-const README = `Dine data fra Theta
+const README = `Dine data fra ${BRAND}
 ===================
 
-Denne zip-fil indeholder de oplysninger, Theta har om dig (databeskyttelses-
+Denne zip-fil indeholder de oplysninger, ${BRAND} har om dig (databeskyttelses-
 forordningens artikel 15 og 20). Filerne er i JSON, et almindeligt
 maskinlæsbart format, og kan åbnes i en teksteditor.
 
@@ -86,7 +86,7 @@ maskinlæsbart format, og kan åbnes i en teksteditor.
                         "attachments" eller "images" peger på en fil her;
                         "description" er den beskrivelse, du skrev til billedet.
                         Videoer er den komprimerede udgave, der afspilles på
-                        Theta, medmindre du bad om originalerne. Oplysningerne
+                        ${BRAND}, medmindre du bad om originalerne. Oplysningerne
                         i filer.json gælder altid den fil, du lagde op.
 
 Adgangskoder, loginnøgler og dit MitID-id er ikke med. Det er nøgler til

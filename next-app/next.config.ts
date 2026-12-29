@@ -3,6 +3,7 @@ import { withSentryConfig } from "@sentry/nextjs";
 import type { NextConfig } from "next";
 
 import { BACKEND_URL } from "./lib/backend-url";
+import { REBRANDED } from "./lib/brand";
 import { PROXY_MAX_BODY_BYTES } from "./lib/upload-limits";
 
 
@@ -212,6 +213,13 @@ const nextConfig: NextConfig = {
       },
       // Ofte stillede spørgsmål was `/om/greatest-feedback` until 2026-12-18:
       // old links and bookmarks reach `/om/faq`, its form `/om/faq/rediger`.
+      // Under another name: their FAQ and their changelog are not ours to show.
+      ...(REBRANDED
+        ? [
+            { source: "/om/faq/:path*", destination: "/om/brugervejledning", permanent: false },
+            { source: "/om/nyheder/changelog", destination: "/om/nyheder", permanent: false },
+          ]
+        : []),
       { source: "/om/greatest-feedback", destination: "/om/faq", permanent: true },
       { source: "/om/greatest-feedback/rediger", destination: "/om/faq/rediger", permanent: true },
     ];
@@ -219,6 +227,14 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return {
       beforeFiles: [
+        // Their legal documents describe their service; a notice stands in until ours are written.
+        // Here, not in their layouts: a page that is not shown still sends its text along.
+        ...(REBRANDED
+          ? ["/vilkaar-for-brug", "/privatlivspolitik", "/tilgaengelighed", "/boernesikkerhed"].map((source) => ({
+              source,
+              destination: "/om/dokument-w-przygotowaniu",
+            }))
+          : []),
         // The new API (spec D1). Same-origin for the browser, proxied to the
         // port backend — so no CORS, and the session cookie is a first-party
         // cookie. Only `/api/v1/*` is proxied: any Next route handler under
