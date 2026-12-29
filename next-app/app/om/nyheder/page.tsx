@@ -4,6 +4,7 @@ import { getLocale } from "@/lib/i18n/server";
 import m from "@/lib/i18n/messages/thetaNews";
 import ma from "@/lib/i18n/messages/about";
 import { CHANGELOG_PATH } from "@/lib/changelogCategories";
+import { REBRANDED } from "@/lib/brand";
 import { loadThetaNews } from "@/lib/api/server-reads";
 import { Card } from "@/components/ui/Card";
 import { PAGE_TITLE } from "@/components/ui/PageHeader";
@@ -55,12 +56,15 @@ export default async function ThetaNewsPage() {
             <p className="mt-1 text-sm text-muted-foreground native:mt-0">{t.intro}</p>
           </Card>
           <ThetaNewsBlog initialPage={firstPage} />
-          <p className="px-1 pb-4">
-            <Link href={CHANGELOG_PATH} className="inline-block py-1 text-sm text-muted-foreground hover:text-foreground hover:underline">
-              {t.allChanges}
-              {" ›"}
-            </Link>
-          </p>
+          {/* The changelog is upstream's, in Danish. */}
+          {!REBRANDED && (
+            <p className="px-1 pb-4">
+              <Link href={CHANGELOG_PATH} className="inline-block py-1 text-sm text-muted-foreground hover:text-foreground hover:underline">
+                {t.allChanges}
+                {" ›"}
+              </Link>
+            </p>
+          )}
         </div>
       </div>
     </div>
