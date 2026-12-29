@@ -1,3 +1,6 @@
+import { DocumentPending } from "@/components/DocumentPending";
+import { REBRANDED } from "@/lib/brand";
+import { LOCALES } from "@/lib/i18n/core";
 import type { Metadata } from "next";
 import type { PlatformMeta } from "@theta/api-client";
 import Link from "next/link";
@@ -128,6 +131,8 @@ async function loadMeta(): Promise<Pick<
  * therefore drawn twice, one copy per layout, each hidden in the other.
  */
 export default async function OmPage() {
+  // Who owns and funds upstream's service is not true of a renamed one.
+  if (REBRANDED) return <DocumentPending missing={LOCALES}>{null}</DocumentPending>;
   const [meta, faq] = await Promise.all([loadMeta(), loadFaq()]);
   const locale = await getLocale();
   const t = m[locale];

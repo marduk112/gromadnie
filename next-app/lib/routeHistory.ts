@@ -1,3 +1,4 @@
+import { BRAND } from "@/lib/brand";
 /**
  * ============================================================================
  * WHERE THE READER CAME FROM, INSIDE THIS DOCUMENT
@@ -110,8 +111,8 @@ const titles = new Map<string, string>();
 /** `path`'s page is showing `title` (the tab's text) and is being left by a link. */
 export function rememberTitle(path: string, title: string): void {
   // "(3) Albumklubben | Theta" → "Albumklubben"; Theta's bare name names no page.
-  const name = title.replace(/^\(\d+\)\s*/, "").replace(/\s*\|\s*Theta$/, "").trim();
-  if (name && name !== "Theta") titles.set(path, name);
+  const name = title.replace(/^\(\d+\)\s*/, "").replace(new RegExp(`\\s*\\|\\s*${BRAND}$`), "").trim();
+  if (name && name !== BRAND) titles.set(path, name);
 }
 
 /** The name `path`'s page had when a link left it, if one did. */

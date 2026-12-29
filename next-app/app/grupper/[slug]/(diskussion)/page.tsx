@@ -1,3 +1,4 @@
+import { BRAND } from "@/lib/brand";
 import type { Metadata } from "next";
 import { loadGroup, loadGroupPosts } from "@/lib/api/server-reads";
 import { DEFAULT_GROUP_FEED_SORT } from "@/lib/groupFeedSort";
@@ -29,11 +30,11 @@ export async function generateMetadata({
   // The card is Danish whoever asks (docs/i18n/README.md, link previews).
   const t = m.da;
   const fallback: Metadata = {
-    title: { absolute: "Theta" },
+    title: { absolute: BRAND },
     openGraph: {
-      title: "Theta",
+      title: BRAND,
       description: t.findYourCommunity,
-      siteName: "Theta",
+      siteName: BRAND,
       type: "website",
     },
     twitter: { card: "summary_large_image" },
@@ -62,7 +63,7 @@ export async function generateMetadata({
       openGraph: {
         title: group.name,
         description,
-        siteName: "Theta",
+        siteName: BRAND,
         type: "website",
       },
       twitter: { card: "summary_large_image" },

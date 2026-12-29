@@ -1,9 +1,10 @@
+import { BRAND } from "@/lib/brand";
 import { useEffect } from "react";
 import { useEmojiCatalog } from "./useEmojiCatalog";
 import { useUnreadBadgeTotal } from "./useConversations";
 
 /** The root layout's title, used for any route that sets none of its own. */
-const FALLBACK_TITLE = "Theta";
+const FALLBACK_TITLE = BRAND;
 
 /**
  * Sets document.title to "suffix | Theta" (or just "Theta" if no suffix),
@@ -34,7 +35,7 @@ export function useTitle(suffix?: string | null) {
 
   useEffect(() => {
     const resolved = suffix && catalog ? catalog.resolveShortcodes(suffix) : suffix;
-    const base = resolved ? `${resolved} | Theta` : FALLBACK_TITLE;
+    const base = resolved ? `${resolved} | ${BRAND}` : FALLBACK_TITLE;
     const title = unread > 0 ? `(${unread}) ${base}` : base;
     document.title = title;
 
@@ -52,7 +53,7 @@ export function useTitle(suffix?: string | null) {
      * Both strings are still computed here from `suffix`, so the observer can
      * only ever recognise a title this hook derived from its own input.
      */
-    const serverBase = suffix ? `${suffix} | Theta` : FALLBACK_TITLE;
+    const serverBase = suffix ? `${suffix} | ${BRAND}` : FALLBACK_TITLE;
 
     /**
      * Next streams route metadata separately from the page, so React commits

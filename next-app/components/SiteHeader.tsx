@@ -1,5 +1,6 @@
 "use client";
 
+import { BRAND } from "@/lib/brand";
 import { cn } from "@/components/ui/cn";
 import { useState, useRef, useEffect } from "react";
 import { useDismissable } from "@/lib/hooks/useDismissable";
@@ -548,14 +549,14 @@ export function SiteHeader() {
           className="shrink-0 group flex items-center gap-0 overflow-hidden p-1.5 lg:p-0 native:p-0"
         >
           <ThetaMark
-            alt="Theta" // i18n-ignore: product name
+            alt={BRAND} // i18n-ignore: product name
             className="w-7 h-7 shrink-0"
           />
           <span
             className="text-2xl tracking-tight text-foreground max-w-0 lg:group-hover:max-w-[120px] overflow-hidden whitespace-nowrap transition-all duration-300 ease-in-out opacity-0 lg:group-hover:opacity-100 ml-0 lg:group-hover:ml-1.5 native:max-w-[120px] native:opacity-100 native:ml-1.5 native:text-primary"
             style={{ fontFamily: "Neureal, var(--font-inter), sans-serif" }}
           >
-            Theta{/* i18n-ignore: product name */}
+            {BRAND}
           </span>
         </Link>
         </div>
@@ -1084,7 +1085,7 @@ export function SiteHeader() {
               menu (with the backdrop and Escape): the row itself is not a
               button any more. */}
           {/* 57px with its line INSIDE, so the line sits exactly on the
-              header's: that is 56px with its line BELOW. "Theta" closes the
+              header's: that is 56px with its line BELOW. BRAND closes the
               menu too — a second, larger target for a thumb; the "<" is the
               one a screen reader and the keyboard get. */}
           <div className="flex items-center justify-between pl-4 pr-2.5 h-[3.5625rem] shrink-0 border-b border-border">
@@ -1096,7 +1097,7 @@ export function SiteHeader() {
               className="text-xl tracking-tight text-foreground"
               style={{ fontFamily: "Neureal, var(--font-inter), sans-serif" }}
             >
-              Theta{/* i18n-ignore: product name */}
+              {BRAND}
             </button>
             <button
               type="button"

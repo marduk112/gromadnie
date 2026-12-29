@@ -1,5 +1,6 @@
 "use client";
 
+import { BRAND } from "@/lib/brand";
 import { useCallback, useEffect } from "react";
 import Link from "next/link";
 import { useQueryClient } from "@tanstack/react-query";
@@ -64,7 +65,7 @@ export function EventMembersOnly({
             className="text-5xl text-center mb-6 tracking-tight text-primary forced-colors:text-[color:CanvasText]"
             style={{ fontFamily: "Neureal, var(--font-inter), sans-serif" }}
           >
-            Theta{/* i18n-ignore: the product name */}
+            {BRAND}
           </p>
         }
         framed

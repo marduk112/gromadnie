@@ -1,3 +1,4 @@
+import { BRAND } from "../../lib/brand.ts";
 import {
   generateAuthenticationOptions,
   generateRegistrationOptions,
@@ -87,7 +88,7 @@ export async function registrationOptions(
   existing: readonly StoredPasskey[],
 ): Promise<CreationOptions> {
   const options = await generateRegistrationOptions({
-    rpName: "Theta",
+    rpName: BRAND,
     rpID: relyingParty().rpId,
     userName: user.email,
     userDisplayName: user.name,

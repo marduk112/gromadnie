@@ -1,5 +1,6 @@
 "use client";
 
+import { BRAND } from "@/lib/brand";
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import Link from "next/link";
 import { useT } from "@/lib/i18n/client";
@@ -133,7 +134,7 @@ export function AuthStepHead({ back, className }: { back?: AuthBackTarget; class
       {back && <AuthBack target={back} />}
       {/* The wordmark, not the page's h1: that is the step's own heading, which says what the page is for (WCAG 1.3.1). */}
       <p className={`${AUTH_SMALL_WORDMARK} mb-2`} style={{ fontFamily: "Neureal, var(--font-inter), sans-serif" }}>
-        Theta{/* i18n-ignore: the product name */}
+        {BRAND}
       </p>
     </div>
   );

@@ -1,3 +1,9 @@
+> **Gromadnie** to polski pilotaż platformy dla stowarzyszeń i organizacji pozarządowych, oparty na
+> [osogdata/theta](https://github.com/osogdata/theta) (AGPL-3.0). Nie jest związany z Os & Data ani przez nich
+> prowadzony. Nazwa i logo Theta należą do Os & Data ([TRADEMARKS.md](TRADEMARKS.md)). Stan: prace przed pilotażem,
+> tłumaczenia maszynowe czekają na korektę. Nazwę ustawiają `THETA_BRAND_NAME` i `NEXT_PUBLIC_THETA_BRAND_NAME`.
+> Poniżej README oryginału.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.png">
   <img src=".github/assets/banner-light.png" alt="Theta" width="100%">

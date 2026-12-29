@@ -1,3 +1,4 @@
+import { BRAND as PRODUCT_NAME } from "../../lib/brand.ts";
 import { config } from "../../config.ts";
 import type { IllegalContentCategory } from "../../data/content-reports.ts";
 import { INTL_TAG, currentLocale, t } from "../../lib/i18n.ts";
@@ -152,7 +153,7 @@ export interface LayoutOptions {
 /**
  * Mark + wordmark, above the card, linking home. One image.
  *
- * `alt="Theta"` IS THE WHOLE MITIGATION, NOT A NICETY. Many clients block
+ * `alt="${escapeHtml(PRODUCT_NAME)}"` IS THE WHOLE MITIGATION, NOT A NICETY. Many clients block
  * remote images by default. When the wordmark was live text beside the mark,
  * a blocked header still said "Theta"; baking both into one picture takes that
  * away, and the alt text is what puts it back. Every style on the `<img>`
@@ -168,7 +169,7 @@ export interface LayoutOptions {
 function brandHeader(feed = false): string {
   const home = escapeHtml(appUrl());
   const img = (path: string, extra: string) =>
-    `<img src="${escapeHtml(appUrl(path))}" width="${HEADER_W}" height="${HEADER_H}" alt="Theta"` +
+    `<img src="${escapeHtml(appUrl(path))}" width="${HEADER_W}" height="${HEADER_H}" alt="${escapeHtml(PRODUCT_NAME)}"` +
     ` style="${extra}width:${HEADER_W}px;height:${HEADER_H}px;border:0;outline:none;` +
     `font-size:32px;font-weight:300;letter-spacing:-0.5px;line-height:${HEADER_H}px;` +
     `color:${BRAND.primary};text-decoration:none;"`;
@@ -1682,7 +1683,7 @@ const DIGEST_ITEM_LIMIT = 10;
 
 function moreLine(total: number): string {
   const rest = total - DIGEST_ITEM_LIMIT;
-  return rest > 0 ? `${rest} mere, som ikke er vist her. De står alle i Theta.` : "";
+  return rest > 0 ? `${rest} mere, som ikke er vist her. De står alle i ${PRODUCT_NAME}.` : "";
 }
 
 /** One feedback submission, as the morning mail lists it. */
@@ -1838,7 +1839,7 @@ export function buildOperatorDigestEmail(args: {
       const intro = `${who(item.submitterName, item.submitterEmail)} skrev:`;
       const cut = item.message ? excerpt(item.message) : null;
       const attached = attachmentsLine(item.hasVoice, item.imageCount);
-      const truncated = cut?.truncated ? "Beskeden er forkortet her. Hele teksten står i Theta." : "";
+      const truncated = cut?.truncated ? `Beskeden er forkortet her. Hele teksten står i ${PRODUCT_NAME}.` : "";
       // A submission with no text is a voice memo or a screenshot; an empty
       // quote would read as a rendering bug.
       const body = cut ? cut.text : "Ingen skrevet besked.";
@@ -1861,7 +1862,7 @@ export function buildOperatorDigestEmail(args: {
   return {
     kind: "operator_digest",
     to: args.to,
-    subject: `Theta: ${summary}`,
+    subject: `${PRODUCT_NAME}: ${summary}`,
     text: text.join("\n\n"),
     html: layout(html, { settingsFooter: false }),
   };

@@ -1,3 +1,4 @@
+import { BRAND } from "@/lib/brand";
 import type { Metadata } from "next";
 import SinglePostClient from "./SinglePostClient";
 import { loadGroup, loadPost } from "@/lib/api/server-reads";
@@ -98,11 +99,11 @@ export async function generateMetadata({
   // The card is Danish whoever asks (docs/i18n/README.md, link previews).
   const t = m.da;
   const fallback: Metadata = {
-    title: { absolute: "Theta" },
+    title: { absolute: BRAND },
     openGraph: {
-      title: "Theta",
+      title: BRAND,
       description: t.findYourCommunity,
-      siteName: "Theta",
+      siteName: BRAND,
       type: "website",
       images: [{ url: `${BASE_URL}/icon-192.png` }],
     },
@@ -146,7 +147,7 @@ export async function generateMetadata({
     openGraph: {
       title,
       description,
-      siteName: "Theta",
+      siteName: BRAND,
       type: "website",
       images: [{ url: image }],
     },

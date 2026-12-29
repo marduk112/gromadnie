@@ -1,5 +1,6 @@
 "use client";
 
+import { BRAND } from "@/lib/brand";
 import {
   createContext,
   useCallback,
@@ -322,7 +323,7 @@ export function CallProvider({
   }, [noMic, connected, session, t]);
 
   const flashing = snapshot?.phase === "incoming" && hidden;
-  const flashText = t.tabRinging(peer.known ? peer.name : ringName || "Theta");
+  const flashText = t.tabRinging(peer.known ? peer.name : ringName || BRAND);
   useEffect(() => {
     if (flashing) return flashTitle(flashText);
   }, [flashing, flashText]);

@@ -1,3 +1,4 @@
+import { BRAND } from "@/lib/brand";
 import { ImageResponse } from "next/og";
 import m from "@/lib/i18n/messages/about";
 import { loadFont, publicFileDataUri } from "@/lib/api/og-image";
@@ -54,7 +55,7 @@ export default async function Image() {
             lineHeight: 1,
           }}
         >
-          Theta{/* i18n-ignore: the product name */}
+          {BRAND}
         </div>
         <div
           style={{

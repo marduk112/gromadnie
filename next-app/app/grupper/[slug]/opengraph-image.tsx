@@ -1,3 +1,4 @@
+import { BRAND } from "@/lib/brand";
 import { UI_DEFAULT_LOCALE } from "@/lib/i18n/core";
 import { ImageResponse } from "next/og";
 import type { Group } from "@theta/api-client";
@@ -51,7 +52,7 @@ export default async function Image({
     group = await api.group(slug);
   } catch {}
 
-  const name = group?.name ?? "Theta";
+  const name = group?.name ?? BRAND;
   const initial = name[0]?.toUpperCase() ?? "T";
 
   // The text of the rendered markdown (OSO-1226), entities decoded.

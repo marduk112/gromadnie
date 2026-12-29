@@ -1,3 +1,4 @@
+import { BRAND } from "@/lib/brand";
 import type { Metadata } from "next";
 import { thetaServerApi } from "@/lib/api/theta-server";
 import { THETA_TIME_ZONE, formatFullDate, formatTime } from "@/lib/dates";
@@ -72,9 +73,9 @@ const generic = (locale: Locale): Metadata => ({
    */
   title: m[locale].eventTitle,
   openGraph: {
-    title: "Theta",
+    title: BRAND,
     description: about.da.tagline,
-    siteName: "Theta",
+    siteName: BRAND,
     type: "website",
     images: ["/opengraph-image"],
   },
@@ -132,7 +133,7 @@ export async function eventMetadata(
       openGraph: {
         title,
         description,
-        siteName: "Theta",
+        siteName: BRAND,
         type: "website",
         images: [event.coverUrl ?? "/opengraph-image"],
       },

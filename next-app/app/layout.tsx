@@ -1,3 +1,4 @@
+import { BRAND } from "@/lib/brand";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
@@ -60,7 +61,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_BASE_URL ?? "https://app.theta.dk"),
   // Pages that set a server-side title get " | Theta" appended, matching what
   // useTitle produces client-side. Use `title: { absolute: ... }` to opt out.
-  title: { default: "Theta", template: "%s | Theta" },
+  title: { default: BRAND, template: `%s | ${BRAND}` },
   // Danish whatever the reader chose: this is what a link preview shows, and
   // an unfurler carries no language cookie.
   description: "Find dit fællesskab", // i18n-ignore
@@ -97,7 +98,7 @@ export const metadata: Metadata = {
    * server metadata one at a time, and that is the rest of OSO-619.
    */
   openGraph: {
-    siteName: "Theta",
+    siteName: BRAND,
     type: "website",
   },
   twitter: {

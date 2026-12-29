@@ -1,3 +1,4 @@
+import { BRAND } from "@/lib/brand";
 import type { Metadata } from "next";
 import { thetaServerApi } from "@/lib/api/theta-server";
 import { getT } from "@/lib/i18n/server";
@@ -40,7 +41,7 @@ export async function generateMetadata({
         // The card is Danish whoever asks (docs/i18n/README.md, link previews).
         title: m.da.invitedToChat(inviter, chat),
         description: m.da.ogDescription,
-        siteName: "Theta",
+        siteName: BRAND,
         type: "website",
         images: ["/opengraph-image"],
       },

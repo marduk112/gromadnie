@@ -1,5 +1,6 @@
 "use client";
 
+import { BRAND } from "@/lib/brand";
 import { useState, type FormEvent } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { isThetaError, type EntityId } from "@theta/api-client";
@@ -85,7 +86,7 @@ export function VouchersSection({
               <p className="text-sm font-medium text-foreground">{v.user.name}</p>
               <p className="text-xs text-muted-foreground">
                 {v.status === "offered" && `${t.voucherOffered} · `}
-                {t.voucherGrantedBy(v.grantedBy?.name ?? "Theta", formatDate(v.grantedAt, locale))}
+                {t.voucherGrantedBy(v.grantedBy?.name ?? BRAND, formatDate(v.grantedAt, locale))}
               </p>
             </div>
             <Button size="sm" variant="secondary" disabled={remove.isPending} onClick={() => remove.mutate(v.user.id)}>

@@ -1,5 +1,6 @@
 "use client";
 
+import { BRAND } from "@/lib/brand";
 import { useEffect, useId, useRef, useState } from "react";
 import { MARK_HOLE as HOLE, MARK_OUTER as OUTER } from "@/lib/qr/mark";
 
@@ -215,7 +216,7 @@ export function LogoIdent({
       viewBox={`0 0 ${VB_W} ${VB_H}`}
       className={className}
       role="img"
-      aria-label="Theta" // i18n-ignore: the product name
+      aria-label={BRAND} // i18n-ignore: the product name
       style={{ isolation: "isolate" }}
     >
       <defs>
@@ -290,7 +291,7 @@ export function LogoIdent({
           transform: `translateY(${(WORD_RISE * (1 - clamp(word))).toFixed(2)}px)`,
         }}
       >
-        Theta{/* i18n-ignore: the product name */}
+        {BRAND}
       </text>
     </svg>
   );

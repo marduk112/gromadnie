@@ -1,3 +1,5 @@
+import { BRAND, REBRANDED } from "@/lib/brand";
+import brandPitch from "@/lib/i18n/messages/brandPitch";
 import type { ReactNode } from "react";
 import { FEEDBACK_GLYPH, GROUP_GLYPH } from "@/components/HeaderIcons";
 import { useT } from "@/lib/i18n/client";
@@ -19,6 +21,8 @@ import { ThetaMark } from "@/components/ThetaMark";
  */
 export function Pitch({ compact = false }: { compact?: boolean }) {
   const t = useT(m);
+  // Upstream's headline and ownership are claims about their service, not about a renamed one.
+  const own = useT(brandPitch);
   const Headline = compact ? "h1" : "p";
   return (
     // A phone's blocks are its screen's own flex items (`contents`), so the
@@ -29,20 +33,20 @@ export function Pitch({ compact = false }: { compact?: boolean }) {
         <p className="flex items-center gap-1">
           <ThetaMark width={24} height={24} className={compact ? "size-[clamp(21px,calc(21px_+_(100svh_-_700px)_*_0.025),24px)]" : "size-6"} />
           <span className="font-display text-base leading-[22px] tracking-[-0.02em] text-foreground">
-            Theta{/* i18n-ignore: the product name */}
+            {BRAND}
           </span>
         </p>
         {/* A phone's first screen has no form in sight, so its headline is the page's h1
             there; beside the desktop's form, whose "Log ind på Theta" is, it is text. */}
         <Headline className={`font-display text-[32px] text-accent [text-wrap:balance] ${compact ? "leading-[1.18]" : "leading-[1.15]"}`}>
-          {t.pitchHeadline(<br aria-hidden />)}
+          {REBRANDED ? own.headline : t.pitchHeadline(<br aria-hidden />)}
         </Headline>
         {!compact && (
-          <p className="font-display text-base leading-[22px] tracking-[-0.02em] text-foreground">{t.pitchIntro}</p>
+          <p className="font-display text-base leading-[22px] tracking-[-0.02em] text-foreground">{REBRANDED ? own.intro : t.pitchIntro}</p>
         )}
       </div>
       <ul data-backdrop-quiet className={compact ? "flex w-full max-w-[444px] flex-col gap-[clamp(19.6px,calc(19.6px_+_(100svh_-_700px)_*_0.1033),32px)]" : "flex flex-col gap-8"}>
-        <Point icon={<Glyph>{HANDSHAKE_GLYPH}</Glyph>}>{t.pitchOwned}</Point>
+        {!REBRANDED && <Point icon={<Glyph>{HANDSHAKE_GLYPH}</Glyph>}>{t.pitchOwned}</Point>}
         <Point icon={<Glyph>{GROUP_GLYPH}</Glyph>}>{t.pitchFeatures}</Point>
         <Point icon={<Glyph>{FEEDBACK_GLYPH}</Glyph>}>{t.pitchFeedback}</Point>
       </ul>

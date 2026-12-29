@@ -1,3 +1,4 @@
+import { BRAND as PRODUCT_NAME } from "../../../lib/brand.ts";
 import { currentLocale, t } from "../../../lib/i18n.ts";
 import messages from "../../../messages/interop.ts";
 import { BRAND, appUrl, escapeHtml } from "../../mail/templates.ts";
@@ -17,7 +18,7 @@ function page(title: string, body: string): string {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>${escapeHtml(title)} · Theta</title>
+<title>${escapeHtml(title)} · ${escapeHtml(PRODUCT_NAME)}</title>
 <style>
   body { margin: 0; min-height: 100dvh; display: flex; align-items: center; justify-content: center;
          background: ${BRAND.page}; color: ${BRAND.text}; font-family: ${BRAND.font}; padding: 16px; box-sizing: border-box; }

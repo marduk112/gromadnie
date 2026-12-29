@@ -1,3 +1,4 @@
+import { BRAND } from "../../lib/brand.ts";
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { keyProvider } from "../../crypto/dm/kek.ts";
 import { unwrapKeys } from "../../crypto/dm/keys.ts";
@@ -86,10 +87,10 @@ export function base32(bytes: Buffer): string {
  * apart in the app.
  */
 export function otpauthUri(secret: Buffer, account: string): string {
-  const label = encodeURIComponent(`Theta:${account}`);
+  const label = encodeURIComponent(`${BRAND}:${account}`);
   const params = new URLSearchParams({
     secret: base32(secret),
-    issuer: "Theta",
+    issuer: BRAND,
     algorithm: "SHA1",
     digits: String(TOTP_DIGITS),
     period: String(TOTP_STEP_SECONDS),

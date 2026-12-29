@@ -1,5 +1,6 @@
 "use client";
 
+import { BRAND } from "@/lib/brand";
 import { UI_DEFAULT_LOCALE } from "@/lib/i18n/core";
 import { useEffect } from "react";
 import * as Sentry from "@sentry/nextjs";
@@ -20,7 +21,7 @@ export default function GlobalError({ error }: { error: Error & { digest?: strin
   return (
     <html lang={UI_DEFAULT_LOCALE}>
       <head>
-        <title>{`${common[UI_DEFAULT_LOCALE].somethingWentWrong} | Theta`}</title>
+        <title>{`${common[UI_DEFAULT_LOCALE].somethingWentWrong} | ${BRAND}`}</title>
       </head>
       <body style={{ margin: 0, fontFamily: "system-ui, sans-serif", background: "#f3f4f6", color: "#111827" }}>
         <div style={{ maxWidth: 420, margin: "64px auto", padding: 32, background: "#fff", border: "1px solid #e5e7eb", borderRadius: 16, textAlign: "center" }}>

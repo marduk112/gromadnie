@@ -1,3 +1,4 @@
+import { BRAND } from "@/lib/brand";
 import type { Metadata } from "next";
 import m from "@/lib/i18n/messages/settingsVerification";
 
@@ -35,7 +36,7 @@ export const metadata: Metadata = {
      */
     title: t.metaOgTitle,
     description: t.metaDescription,
-    siteName: "Theta",
+    siteName: BRAND,
     type: "website",
     images: ["/opengraph-image"],
   },

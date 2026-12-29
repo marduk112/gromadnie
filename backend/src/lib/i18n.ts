@@ -1,4 +1,5 @@
 import { AsyncLocalStorage } from "node:async_hooks";
+import { rebrandSides } from "./brand.ts";
 
 /**
  * THE UI LANGUAGE OF WHATEVER IS RUNNING NOW — docs/i18n/README.md.
@@ -118,12 +119,12 @@ export function defineMessages<T extends MessageShape>(messages: {
 }): Messages<T> {
   const { klPending, pl, ...rest } = messages;
   const sides = { ...rest, pl };
-  if (!klPending?.length) return sides;
+  if (!klPending?.length) return rebrandSides(sides);
   // Greenlandic nobody has reviewed goes out in Danish (OSO-1646); the web's
   // `withKlPending` in next-app/lib/i18n/core.ts explains the rule.
   const kl: Record<string, MessageValue> = { ...sides.kl };
   for (const key of klPending) kl[key] = sides.da[key] as MessageValue;
-  return { ...sides, kl: kl as T };
+  return rebrandSides({ ...sides, kl: kl as T });
 }
 
 /**

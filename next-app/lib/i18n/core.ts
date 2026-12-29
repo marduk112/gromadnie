@@ -27,6 +27,7 @@
  * components, `lib/` helpers, tests — so it touches no React and no Next.
  */
 
+import { rebrandSides } from "../brand";
 import { tagForCapture } from "./capture";
 
 export const LOCALES = ["da", "en", "kl", "pl"] as const;
@@ -137,7 +138,7 @@ export function defineMessages<T extends MessageShape>(messages: {
   // A capture build photographs the drafts: the screenshots are what the translator reviews.
   if (process.env.NEXT_PUBLIC_I18N_CAPTURE === "1") return tagForCapture({ da: messages.da, en: messages.en, kl: messages.kl, pl: messages.pl } as Messages<Widen<T>>);
   const { pl, ...rest } = messages;
-  return { ...withKlPending(rest), pl } as Messages<Widen<T>>;
+  return rebrandSides({ ...withKlPending(rest), pl }) as Messages<Widen<T>>;
 }
 
 /**

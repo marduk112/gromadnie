@@ -1,3 +1,4 @@
+import { BRAND } from "@/lib/brand";
 import { ImageResponse } from "next/og";
 import { thetaServerApi } from "@/lib/api/theta-server";
 import m from "@/lib/i18n/messages/invitations";
@@ -199,7 +200,7 @@ export default async function Image({ params }: { params: Promise<{ token: strin
             letterSpacing: "-1px",
           }}
         >
-          Theta{/* i18n-ignore: the product name */}
+          {BRAND}
         </div>
       </div>
     </div>,

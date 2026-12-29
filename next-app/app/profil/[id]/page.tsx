@@ -1,3 +1,4 @@
+import { BRAND } from "@/lib/brand";
 import { cache } from "react";
 import type { Metadata } from "next";
 import { notFound, unstable_rethrow } from "next/navigation";
@@ -51,11 +52,11 @@ function absolute(url: string | null): string {
 }
 
 const fallbackMetadata = (tagline: string): Metadata => ({
-  title: { absolute: "Theta" },
+  title: { absolute: BRAND },
   openGraph: {
-    title: "Theta",
+    title: BRAND,
     description: tagline,
-    siteName: "Theta",
+    siteName: BRAND,
     type: "website",
     images: [{ url: `${BASE_URL}/icon-192.png` }],
   },
@@ -144,7 +145,7 @@ export async function generateMetadata({
   // `name` is the only human label on the wire now (O-21) and the SERVER
   // guarantees it is never blank — `displayName()` writes `Bruger {id}` for a
   // row with no name, so there is no `name || username` fallback left to do.
-  const title = profile.name ?? "Theta";
+  const title = profile.name ?? BRAND;
   const description = profile.bioText?.slice(0, 200) ?? tagline;
 
   return {
@@ -152,7 +153,7 @@ export async function generateMetadata({
     openGraph: {
       title,
       description,
-      siteName: "Theta",
+      siteName: BRAND,
       type: "website",
       images: [{ url: absolute(profile.avatar.large) }],
     },

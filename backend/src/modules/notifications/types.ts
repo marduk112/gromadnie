@@ -1,3 +1,4 @@
+import { BRAND } from "../../lib/brand.ts";
 /**
  * THE NOTIFICATION TYPE REGISTRY — defined ONCE, here.
  *
@@ -300,7 +301,7 @@ export const NOTIFICATION_TYPES = {
 } as const satisfies Record<string, number>;
 
 /** The name a `thetaMessage` is shown under, in every language. */
-export const THETA_NAME = "Theta";
+export const THETA_NAME: string = BRAND;
 
 /** The logo it is shown with: the app icon, a path the web app serves. */
 export const THETA_LOGO_PATH = "/icon-192.png";

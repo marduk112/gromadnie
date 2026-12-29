@@ -1,3 +1,4 @@
+import { BRAND } from "@/lib/brand";
 import type { Metadata } from "next";
 import { thetaServerApi } from "@/lib/api/theta-server";
 import { getT } from "@/lib/i18n/server";
@@ -85,7 +86,7 @@ export async function generateMetadata({
       robots: NOINDEX,
       title: { absolute: t.joinTitle(data.data.groupName) },
       description,
-      openGraph: { title: card, description, siteName: "Theta", type: "website" },
+      openGraph: { title: card, description, siteName: BRAND, type: "website" },
       twitter: { card: "summary_large_image", title: card, description },
     };
   } catch {

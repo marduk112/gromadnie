@@ -1,5 +1,6 @@
 "use client";
 
+import { BRAND } from "@/lib/brand";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { isThetaError } from "@theta/api-client";
@@ -393,7 +394,7 @@ function Frame({ children, bar }: { children: React.ReactNode; bar?: React.React
               className="text-2xl leading-none tracking-tight text-primary"
               style={{ fontFamily: "Neureal, var(--font-inter), sans-serif" }}
             >
-              Theta{/* i18n-ignore: the product name */}
+              {BRAND}
             </span>
           </Link>
           <p className="text-xs text-muted-foreground max-w-sm">{t.poweredBy}</p>
