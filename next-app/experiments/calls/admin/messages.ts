@@ -81,10 +81,49 @@ const en: typeof da = {
   noLog: "No event log (older app).",
 };
 
+const pl: typeof da = {
+  pageTitle: "Połączenia – Admin",
+  intro:
+    "Najnowsze połączenia z pomiarami, dziennikiem zdarzeń i opiniami każdego uczestnika. W każdym połączeniu uczestnicy mają numer zamiast nazwy. Uczestnik 1 to osoba dzwoniąca; jeśli brakuje uczestnika 1, jej konto zostało usunięte.",
+  seat: (n) => `Uczestnik ${n}`,
+  noAccess: "Brak dostępu",
+  loadFailed: "Nie udało się wczytać połączeń.",
+  empty: "Nie ma jeszcze żadnych połączeń.",
+  more: "Pokaż więcej",
+  colTime: "Czas",
+  colKind: "Rodzaj",
+  colMedia: "Media",
+  colState: "Status",
+  colDuration: "Czas trwania",
+  direct: "1:1",
+  group: "Grupa",
+  audio: "Głos",
+  video: "Wideo",
+  showSeats: "Pokaż uczestników",
+  hideSeats: "Ukryj uczestników",
+  joined: "Wejście",
+  left: "Wyjście",
+  stats: "Pomiary",
+  noStats: "Nie przesłano pomiarów.",
+  rtt: "RTT p50 / p95",
+  jitter: "Jitter p95",
+  loss: "Utrata przych. / wych.",
+  candidate: "Połączenie sieciowe",
+  app: "Aplikacja",
+  endCause: "Przyczyna zakończenia",
+  feedback: "Opinia",
+  noFeedback: "Brak opinii.",
+  good: "Dobrze",
+  bad: "Źle",
+  log: (n) => `Dziennik zdarzeń (${n})`,
+  noLog: "Brak dziennika zdarzeń (starsza aplikacja).",
+};
+
 export default defineMessages({
   da,
   en,
   kl: da,
   // Greenlandic not yet reviewed: shown in Danish.
   klPending: Object.keys(da) as (keyof typeof da)[],
+  pl,
 });

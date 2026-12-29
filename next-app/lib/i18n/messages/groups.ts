@@ -1,4 +1,5 @@
 import { defineMessages, klCase } from "../core";
+import { plural, pluralWord } from "../pl";
 
 /** `/grupper`, `/grupper/mine` and the member-facing screens of one group. */
 export default defineMessages({
@@ -315,4 +316,100 @@ export default defineMessages({
   klPending: [
     "groupChatFailed", "groupChatMembersOnly", "groupChatNone", "groupChatTitle", "groupChatTurnOn", "grid",
   ],
+  pl: {
+    loading: "Wczytywanie...",
+    loadingMore: "Wczytywanie…",
+    showMore: "Pokaż więcej",
+    tryAgain: "Spróbuj ponownie",
+    checkConnection: "Sprawdź połączenie z internetem i spróbuj ponownie.",
+    backToGroup: "Wróć do grupy",
+    showWhichEvents: "Pokaż wydarzenia",
+    backToNamed: (name) => name,
+    anonymous: "Anonim",
+    findYourCommunity: "Znajdź swoją społeczność",
+
+    groupsTitle: "Grupy",
+    toTop: "Wróć na górę",
+    exploreGroups: "Odkrywaj grupy",
+    exploreIntro: "Znajdź społeczność dla siebie",
+    map: "Mapa",
+    grid: "Siatka",
+    view: "Widok",
+    clearSearch: "Wyczyść wyszukiwanie",
+    createGroup: "Utwórz grupę",
+    create: "Utwórz",
+
+    myGroups: "Moje grupy",
+    searchMyGroupsPlaceholder: "Szukaj w swoich grupach…",
+    searchMyGroups: "Szukaj w swoich grupach",
+    noGroupNamed: (query) => `Żadna z Twoich grup nie nazywa się „${query}”.`,
+    noGroupsYet: "Nie należysz jeszcze do żadnej grupy.",
+
+    groupNotFound: "Ta grupa nie istnieje",
+    linkOutdated: "Link może być nieaktualny.",
+    groupLoadFailed: "Nie udało się wczytać grupy",
+    loadingGroup: "Wczytywanie grupy...",
+    loadingPost: "Wczytywanie posta...",
+
+    privateGroup: "Grupa prywatna",
+    requestPending: "Twoja prośba dotarła i czeka na zatwierdzenie przez administratora.",
+    requestToSee: "Poproś o dołączenie, aby widzieć posty i brać udział w dyskusjach.",
+    sortPostsBy: (order: string) => `Sortowanie postów: ${order}`,
+    sortNewest: "Najnowsze posty",
+    sortRecentComments: "Najnowsze komentarze",
+    sortPopular: "Popularne",
+    loadingMorePosts: "Wczytywanie kolejnych postów...",
+
+    privacyPublic: "Publiczna",
+    privacyPrivate: "Prywatna",
+    privacySecret: "Ukryta",
+
+    membersTitle: (group) => `Członkowie — ${group}`,
+    groupChatTitle: (group) => `Czat — ${group}`,
+    groupChatNone: "Ta grupa nie ma czatu.",
+    groupChatTurnOn: "Włącz czat grupy",
+    groupChatMembersOnly: "Czat grupy jest tylko dla członków.",
+    groupChatFailed: "Nie udało się wczytać czatu.",
+    eventsTitle: (group) => `Wydarzenia — ${group}`,
+    galleryTitle: (group) => `Galeria — ${group}`,
+    aboutTitle: (group) => `O grupie — ${group}`,
+    subGroupsTitle: (group) => `Podgrupy — ${group}`,
+
+    upcoming: "Nadchodzące",
+    past: "Minione",
+    showMoreEvents: "Pokaż więcej wydarzeń",
+    noPastEvents: "Brak minionych wydarzeń",
+    noUpcomingEvents: "Brak nadchodzących wydarzeń",
+    noPastEventsBody: "Ta grupa nie ma minionych wydarzeń.",
+    firstEventBody: "Utwórz pierwsze wydarzenie w tej grupie!",
+
+    goToPost: "Przejdź do posta",
+    playVideo: (filename) => `Odtwórz film: ${filename}`,
+    galleryIntro: "Tutaj znajdziesz zdjęcia i filmy udostępnione w dyskusjach.",
+    noMediaYet: "Nie ma jeszcze udostępnionych zdjęć ani filmów",
+
+    listLoadFailed: "Nie udało się wczytać listy.",
+    restOfListFailed: "Nie udało się wczytać reszty listy.",
+    admins: "Administratorzy",
+    moderators: "Moderatorzy",
+
+    noSubGroupsYet: "Nie ma jeszcze podgrup",
+    searchSubGroups: "Szukaj podgrup…",
+    matchCount: (n, more) =>
+      more ? `${n}+ dopasowań` : `${n} ${pluralWord(n, "dopasowanie", "dopasowania", "dopasowań")}`,
+    subGroupCount: (n) => plural(n, "podgrupa", "podgrupy", "podgrup"),
+    noSubGroupsMatch: (query) => `Żadna podgrupa nie pasuje do „${query}”.`,
+
+    writePostTitle: "Utwórz post",
+    onlyMembersCanPost: "Publikować mogą tu tylko członkowie grupy.",
+    editPostTitle: "Edytuj post",
+    signedOut: "Nastąpiło wylogowanie.",
+    signInAgain: "Zaloguj się ponownie",
+    signIn: "Zaloguj się",
+    postNotFound: "Ten post nie istnieje lub nie masz do niego dostępu.",
+    postLoadFailed: "Nie udało się wczytać posta.",
+    postLoadFailedHeading: "Nie udało się wczytać posta",
+    cannotEditPost: "Nie możesz edytować tego posta.",
+    backToDiscussion: "Dyskusja",
+  },
 });

@@ -32,4 +32,14 @@ export default defineMessages({
     explore: "Eqimattat misissukkit",
     continue: "Saqqaamut ingerlaqqigit",
   },
+  pl: {
+    title: "Witaj w Theta",
+    intro: "Theta to społeczności blisko Ciebie. Znajdź grupę dla siebie — albo najpierw się rozejrzyj.",
+    invitedBy: (name) => `${name} zaprasza Cię`,
+    recommends: (name) => `${name} poleca te grupy`,
+    findMore: "Znajdź więcej społeczności",
+    search: "Szukaj w Theta",
+    explore: "Odkrywaj grupy",
+    continue: "Przejdź na stronę główną",
+  },
 });

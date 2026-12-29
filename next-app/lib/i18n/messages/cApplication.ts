@@ -20,4 +20,10 @@ export default defineMessages({
     sendingDots: "Nassiunneqarpoq...",
     submit: "Qinnuteqaat nassiuguk",
   },
+  pl: {
+    title: "Wniosek o członkostwo",
+    intro: "Odpowiedz na poniższe pytania",
+    sendingDots: "Wysyłanie...",
+    submit: "Wyślij wniosek",
+  },
 });

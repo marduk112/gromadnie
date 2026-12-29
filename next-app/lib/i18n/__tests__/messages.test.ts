@@ -86,11 +86,12 @@ describe("klPending", () => {
       en: { save: "Save", members: (n) => `${n} members` },
       kl: { save: "Toqqoruk", members: (n) => `ilaasortat ${n}` },
       klPending: ["members"],
+      pl: { save: "Zapisz", members: (n) => `Członkowie: ${n}` },
     });
     expect(m.kl.save).toBe("Toqqoruk");
     expect(m.kl.members(3)).toBe("3 medlemmer");
     expect(m.en.members(3)).toBe("3 members");
-    expect(Object.keys(m)).toEqual(["da", "en", "kl"]);
+    expect(Object.keys(m)).toEqual(["da", "en", "kl", "pl"]);
   });
 });
 

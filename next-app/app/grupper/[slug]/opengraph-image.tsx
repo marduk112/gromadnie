@@ -1,3 +1,4 @@
+import { UI_DEFAULT_LOCALE } from "@/lib/i18n/core";
 import { ImageResponse } from "next/og";
 import type { Group } from "@theta/api-client";
 import { memberCountLabel } from "@/lib/counts";
@@ -20,7 +21,7 @@ export default async function Image({
 }) {
   const { slug } = await params;
   // Danish whoever asks: link previews are (docs/i18n/README.md).
-  const locale = "da";
+  const locale = UI_DEFAULT_LOCALE;
   const t = translate(m, locale);
 
   const fontRegular = loadFont("inter-400.woff");

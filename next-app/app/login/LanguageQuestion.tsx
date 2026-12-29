@@ -1,5 +1,6 @@
 "use client";
 
+import { UI_DEFAULT_LOCALE } from "@/lib/i18n/core";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { LANGUAGE_LABEL } from "@/components/LanguageSetting";
@@ -86,13 +87,13 @@ function LanguageCard({ other }: { other: Locale }) {
   const isTopmost = useEscapeLayer(open, ESCAPE_LAYER.languageCard, panel);
   const notNow = () => {
     markAnswered();
-    writeLocaleCookie("da");
+    writeLocaleCookie(UI_DEFAULT_LOCALE);
     setOpen(false);
   };
   const choose = (locale: Locale) => {
     markAnswered();
     answerLanguageQuestion(locale);
-    if (locale === "da") setOpen(false);
+    if (locale === UI_DEFAULT_LOCALE) setOpen(false);
     else window.location.reload();
   };
   // Esc as ✕, wherever focus is (the card never takes it), unless something over it answers.
@@ -104,7 +105,7 @@ function LanguageCard({ other }: { other: Locale }) {
       // Answered, so spent: no layer under the card acts on the same Esc.
       e.preventDefault();
       markAnswered();
-      writeLocaleCookie("da");
+      writeLocaleCookie(UI_DEFAULT_LOCALE);
       setOpen(false);
     };
     document.addEventListener("keydown", onKey);
@@ -124,7 +125,7 @@ function LanguageCard({ other }: { other: Locale }) {
           <CloseButton onClick={notNow} aria-label={theirs.close} titleType="text-sm" />
         </div>
         <div className="mt-3 flex gap-2">
-          {(["da", other] as const).map((locale) => (
+          {([UI_DEFAULT_LOCALE, other] as const).map((locale) => (
             <button
               key={locale}
               type="button"

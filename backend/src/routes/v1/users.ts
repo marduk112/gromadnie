@@ -51,7 +51,7 @@ import {
   UserSearchResultSchema,
 } from "../../schemas/user.ts";
 import { cookieLocale } from "../../http/locale.ts";
-import { DEFAULT_LOCALE, t, withLocale } from "../../lib/i18n.ts";
+import { fallbackLocale, t, withLocale } from "../../lib/i18n.ts";
 import { syncBadge } from "../../modules/notifications/badge-sync.ts";
 import { forgetContactRequestsOfDeletedAccount } from "../../modules/notifications/producers.ts";
 import { blockUser } from "../../modules/users/block.ts";
@@ -570,7 +570,7 @@ export async function userRoutes(app: FastifyInstance): Promise<void> {
       const run = <R>(fn: () => R): R =>
         body.locale === undefined
           ? fn()
-          : withLocale(body.locale ?? cookieLocale(request) ?? DEFAULT_LOCALE, fn);
+          : withLocale(body.locale ?? cookieLocale(request) ?? fallbackLocale(), fn);
 
       return ok(
         await run(() => request.data(async (ctx) => {

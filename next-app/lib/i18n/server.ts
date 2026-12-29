@@ -1,6 +1,6 @@
 import { cookies, headers } from "next/headers";
 import {
-  DEFAULT_LOCALE,
+  UI_DEFAULT_LOCALE,
   LOCALE_COOKIE,
   firstLanguage,
   isLocale,
@@ -36,9 +36,9 @@ export async function getLocaleState(): Promise<{ locale: Locale; enabled: boole
    * on at runtime would reach only the routes that happened to be dynamic.
    */
   const jar = await cookies();
-  if (!i18nEnabled()) return { locale: DEFAULT_LOCALE, enabled: false };
+  if (!i18nEnabled()) return { locale: UI_DEFAULT_LOCALE, enabled: false };
   const cookie = jar.get(LOCALE_COOKIE)?.value;
-  return { locale: isLocale(cookie) ? cookie : DEFAULT_LOCALE, enabled: true };
+  return { locale: isLocale(cookie) ? cookie : UI_DEFAULT_LOCALE, enabled: true };
 }
 
 /**

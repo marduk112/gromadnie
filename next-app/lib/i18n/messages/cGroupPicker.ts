@@ -21,4 +21,10 @@ export default defineMessages({
     noneFound: "Eqimattat nassaarineqanngillat",
     maxReached: (max) => `Eqimattat annerpaamik ${max} toqqarsinnaavatit.`,
   },
+  pl: {
+    remove: (name) => `Usuń: ${name}`,
+    suggestions: "Propozycje",
+    noneFound: "Nie znaleziono grup",
+    maxReached: (max) => `Liczba grup do wyboru: maksymalnie ${max}.`,
+  },
 });

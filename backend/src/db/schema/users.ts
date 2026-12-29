@@ -240,7 +240,7 @@ export const users = pgTable(
     // Bots are rare; this is what the AI-badge join and the platform-wide
     // bot rate limit scan.
     index("users_is_bot_idx").on(t.isBot).where(sql`${t.isBot}`),
-    check("users_locale_known", sql`${t.locale} IN ('da', 'en', 'kl')`),
+    check("users_locale_known", sql`${t.locale} IN ('da', 'en', 'kl', 'pl')`),
     check("users_name_changes_left_check", sql`${t.nameChangesLeft} >= 0`),
     check("users_theme_known", sql`${t.theme} IN ('light', 'dark', 'system')`),
     check("users_text_size_known", sql`${t.textSize} IN ('small', 'normal', 'large', 'larger')`),

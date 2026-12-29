@@ -1,4 +1,5 @@
 import { defineMessages, klCase, klClock } from "../lib/i18n.ts";
+import { plural } from "../lib/pl.ts";
 
 /**
  * Greenlandic case endings on a name that is content (a group, a person):
@@ -30,6 +31,11 @@ type Shared = { image: number; video: number; audio: number; file: number };
 /** "a, b og c": the parts with counts, in a fixed order, joined by `and`. */
 const listOf = (parts: string[], and: string) =>
   parts.length > 1 ? `${parts.slice(0, -1).join(", ")} ${and} ${parts.at(-1)}` : (parts[0] ?? "");
+
+/** A group's name stays in the nominative after "grupa": "w grupie X", "do grupy X". */
+const plIn = (group: string | null) => (group ? `w grupie ${group}` : "w grupie");
+const plTo = (group: string | null) => (group ? `do grupy ${group}` : "do grupy");
+const plOf = (group: string | null) => (group ? `grupy ${group}` : "grupy");
 
 /**
  * A notification's sentence (modules/notifications/render.ts): the bell row,
@@ -673,4 +679,159 @@ export default defineMessages({
     "eventInvitation",
     "staffReport",
   ],
+  pl: {
+    somebody: "Ktoś",
+    andOthers: (names, n) => `${names} i ${plural(n, "inna osoba", "inne osoby", "innych osób")}`,
+    and: (names, last) => `${names} i ${last}`,
+
+    reaction: (actors, onComment, emoji) =>
+      emoji
+        ? `${actors}: reakcja ${emoji} na Twój ${onComment ? "komentarz" : "post"}`
+        : `${actors}: reakcja na Twój ${onComment ? "komentarz" : "post"}`,
+    membershipApproved: (group) => `Przyjęto Cię ${plTo(group)}`,
+    membershipSuspended: (group, until, reason) =>
+      `Zawieszono Ci publikowanie ${plIn(group)}` +
+      (until ? ` do ${until}` : "") +
+      (reason ? `. Powód: ${reason}` : ""),
+    membershipSuspensionEnded: (group) => `Możesz znowu publikować ${plIn(group)}`,
+    membershipSuspensionEndedRejoin: (group) => `Możesz znowu dołączyć ${plTo(group)}`,
+    groupReportResolved: (group) => `Zespół Theta rozpatrzył Twoje zgłoszenie ${plOf(group)}`,
+    contentRemovedByTheta: (isComment, removal, group, note) =>
+      `Theta: Twój ${isComment ? "komentarz" : "post"}${group ? ` w grupie ${group}` : ""} został ${removal === "deleted" ? "usunięty" : "ukryty"}` +
+      (note ? `. Notatka od Theta: ${note}` : ""),
+    groupContentRemovedByTheta: (author, isComment, removal, group, note) =>
+      `Theta: ${isComment ? "komentarz" : "post"} (autor: ${author})${group ? ` w grupie ${group}` : ""} został ${removal === "deleted" ? "usunięty" : "ukryty"}` +
+      (note ? `. Notatka od Theta: ${note}` : ""),
+    contentReportRemoved: (isComment, group) =>
+      `Theta: zgłoszony przez Ciebie ${isComment ? "komentarz" : "post"}${group ? ` w grupie ${group}` : ""} został usunięty`,
+    contentReportDismissed: (isComment, group, advice) =>
+      `Theta: Twoje zgłoszenie ${isComment ? "komentarza" : "posta"}` +
+      (group ? ` w grupie ${group}` : "") +
+      " zostało rozpatrzone i treść zostaje" +
+      (advice ? ". Jeśli łamie zasady grupy, możesz ją zgłosić administratorom grupy" : ""),
+    replyFromTheta: (reply) => `. Odpowiedź od Theta: ${reply}`,
+    illegalCategory: (category) =>
+      ({
+        threats: "Groźby lub przemoc",
+        hate_speech: "Mowa nienawiści",
+        child_sexual_material: "Materiały seksualne z udziałem dzieci",
+        intimate_images: "Udostępnianie intymnych zdjęć bez zgody",
+        fraud: "Oszustwo",
+        other: "Inne nielegalne treści",
+      })[category] ?? category,
+    groupChatOptIn: (group) =>
+      `Czat ${plOf(group)} jest teraz dobrowolny. Możesz dołączyć ponownie, kiedy chcesz`,
+    appNotification: (app, text) => `${app}: ${text}`,
+    membershipRequest: (actor, group) => `${actor}: prośba o dołączenie ${plTo(group)}`,
+    groupMention: (actors, topic) =>
+      topic ? `${actors}: wzmianka o Tobie w: ${topic}` : `${actors}: wzmianka o Tobie`,
+    replyToComment: (actors) => `${actors}: odpowiedź na Twój komentarz`,
+    commentOnPost: (actors) => `${actors}: komentarz pod Twoim postem`,
+    replySummary: (actors, onPost, onComment) =>
+      `${actors}: ${[
+        ...(onPost > 0 ? ["komentarze pod Twoim postem"] : []),
+        ...(onComment > 0
+          ? [onComment > 1 ? "odpowiedzi na Twoje komentarze" : "odpowiedź na Twój komentarz"]
+          : []),
+      ].join(" i ")}`,
+    coComment: (actors) => `${actors}: nowy komentarz pod postem, który komentujesz`,
+    postCreated: (actor, group) =>
+      group ? `${actor}: nowy post w grupie ${group}` : `${actor}: nowy post`,
+    postShared: (actor, group) =>
+      group ? `${actor}: udostępniony post w grupie ${group}` : `${actor}: udostępniony post`,
+    groupComment: (actors, group) =>
+      group ? `${actors}: komentarz w grupie ${group}` : `${actors}: komentarz pod postem`,
+    inviteAccepted: (actor) => `${actor}: Twoje zaproszenie zostało przyjęte`,
+    inviteeJoined: (actor) => `${actor}: nowe konto w Theta z Twojego linku`,
+    inviteeJoinedGrouped: (actors) => `${actors}: nowe konta w Theta z Twoich zaproszeń`,
+    contactRequest: (actor) => `${actor} chce dodać Cię do kontaktów`,
+    contactRequestGrouped: (actors) => `${actors} chcą dodać Cię do kontaktów`,
+    contactAccepted: (actor) => `${actor}: Twoja prośba o kontakt została przyjęta`,
+    joinedViaSubGroup: (actor, group, sub) =>
+      `${actor}: dołączenie ${plTo(group)} przez ${sub ? `podgrupę ${sub}` : "podgrupę"}`,
+    joinedViaSubGroupGrouped: (actors, group) => `${actors}: dołączenie ${plTo(group)} przez podgrupy`,
+    inviteReceived: (actor, group) =>
+      group ? `${actor} zaprasza Cię do grupy ${group}` : `${actor} zaprasza Cię do grupy`,
+    contentFlaggedAutomatic: (group) =>
+      group ? `Treść wychwycona przez listę słów w grupie ${group}` : "Treść wychwycona przez listę słów",
+    contentFlagged: (group) => (group ? `Zgłoszona treść w grupie ${group}` : "Zgłoszona treść"),
+    pendingComment: (group) =>
+      group ? `Nowy komentarz czeka na zatwierdzenie w grupie ${group}` : "Nowy komentarz czeka na zatwierdzenie",
+    pendingPost: (group) =>
+      group ? `Nowy post czeka na zatwierdzenie w grupie ${group}` : "Nowy post czeka na zatwierdzenie",
+    dmReport: (group) => (group ? `Zgłoszenie spamu w grupie ${group}` : "Zgłoszenie spamu"),
+    dmReportExcerpt: (reporter, reported) => `Zgłaszający: ${reporter}. Zgłoszona osoba: ${reported}`,
+    postRejected: (isComment, removal, rule, note) => {
+      const subject = isComment ? "Twój komentarz" : "Twój post";
+      const verb =
+        removal === "hidden" ? "został ukryty" : removal === "deleted" ? "został usunięty" : "został odrzucony";
+      const cited = rule ? `zasady ${rule.position} (${rule.title})` : null;
+      return cited
+        ? note
+          ? `${subject} ${verb} na podstawie ${cited}: ${note}`
+          : `${subject} ${verb} na podstawie ${cited}`
+        : note
+          ? `${subject} ${verb}: ${note}`
+          : `${subject} ${verb} przez moderatora`;
+    },
+    mediaFailedMessage: "Nie udało się przetworzyć filmu w Twojej wiadomości",
+    mediaFailedPost: "Nie udało się przetworzyć filmu w Twoim poście",
+    dmAdded: (actor) => `${actor}: dodano Cię do rozmowy`,
+    dmGroup: (actor) => `${actor}: wiadomość w rozmowie grupowej`,
+    dmDirect: (actor) => `${actor}: nowa wiadomość do Ciebie`,
+    dmReaction: (actor, emoji) => `${actor}: reakcja ${emoji} na Twoją wiadomość`,
+    dmLeft: (actor, group) =>
+      `${actor} nie uczestniczy już w ${group ? "Twoim czacie grupowym" : "Twojej rozmowie"}`,
+    dmRejoined: (actor, group) =>
+      `${actor} ponownie uczestniczy w ${group ? "Twoim czacie grupowym" : "Twojej rozmowie"}`,
+    callStarted: (actor) => `${actor} rozpoczyna połączenie`,
+    callRinging: (actor) => `${actor} dzwoni`,
+    callAudio: "Połączenie głosowe",
+    callVideo: "Połączenie wideo",
+    callMissed: (video) => (video ? "📹 Nieodebrane połączenie wideo" : "📞 Nieodebrane połączenie głosowe"),
+    callMissedFrom: (actor, video) => `Nieodebrane połączenie ${video ? "wideo" : "głosowe"} od: ${actor}`,
+    dmPushOnlyYou: "Tylko Ty",
+    dmPushUnknown: "Nieznana osoba",
+    dmPushNoText: "Nowa wiadomość",
+    dmPushReaction: (emoji) => `Reakcja ${emoji} na Twoją wiadomość`,
+    dmPushReactionBy: (actor, emoji) => `${actor}: reakcja ${emoji} na Twoją wiadomość`,
+    dmPushAdded: (actor) => `${actor}: dodano Cię do rozmowy`,
+    dmPushAddedYou: "Dodano Cię do rozmowy",
+    dmPushRequest: "Prośba o możliwość pisania do Ciebie",
+    eventCreated: (actor, title) => `${actor}: nowe wydarzenie „${title}”`,
+    eventSeriesCreated: (actor, title, when) => `${actor}: nowy cykl wydarzeń „${title}”, ${when}`,
+    // The weekday stays in the nominative, so no gender or case tables are needed.
+    seriesWhen: (repeat, weekday, nth, time) =>
+      repeat === "monthly"
+        ? `co miesiąc (${nth}. ${weekday} miesiąca), godz. ${time}`
+        : `${repeat === "biweekly" ? "co 2 tygodnie" : repeat === "triweekly" ? "co 3 tygodnie" : "co tydzień"} (${weekday}), godz. ${time}`,
+    eventMention: (actor, title) => `${actor}: wzmianka o Tobie w wydarzeniu „${title}”`,
+    eventPost: (actor, title) => `${actor}: nowy post w wydarzeniu „${title}”`,
+    eventReminder: (title) => `„${title}” zaczyna się za godzinę`,
+    eventUpdated: (title) => `Wydarzenie „${title}” zostało zaktualizowane`,
+    eventCancelled: (title) => `Wydarzenie „${title}” zostało odwołane`,
+    eventCancelledFrom: (title, from) => `Wydarzenie „${title}” jest odwołane od ${from}`,
+    eventRsvp: (actors, title) => `${actors}: zapis na „${title}”`,
+    eventFull: (title) => `Na „${title}” nie ma już miejsc`,
+    eventEditorAdded: (actor, title) => `${actor}: masz teraz uprawnienia redaktora wydarzenia „${title}”`,
+    eventInvitation: (actor, title) => `${actor} zaprasza Cię na „${title}”`,
+    eventAttendanceRequested: (actors, title) => `${actors}: prośba o udział w wydarzeniu „${title}”`,
+    eventAttendanceApproved: (title) => `Twoja prośba o udział w „${title}” została przyjęta`,
+    eventAttendanceDeclined: (title) => `Twoja prośba o udział w „${title}” została odrzucona`,
+    eventAttendanceDeclinedExcerpt: (message) => `Wiadomość od organizatorów: ${message}`,
+    sharedAttachments: (c) =>
+      `Udostępniono: ${listOf(
+        [
+          c.image ? (c.image === 1 ? "zdjęcie" : plural(c.image, "zdjęcie", "zdjęcia", "zdjęć")) : "",
+          c.video ? (c.video === 1 ? "film" : plural(c.video, "film", "filmy", "filmów")) : "",
+          c.audio ? (c.audio === 1 ? "plik audio" : plural(c.audio, "plik audio", "pliki audio", "plików audio")) : "",
+          c.file ? (c.file === 1 ? "plik" : plural(c.file, "plik", "pliki", "plików")) : "",
+        ].filter(Boolean),
+        "i",
+      )}`,
+    staffReport: (subject) =>
+      `Nowe zgłoszenie do Theta: ${{ post: "post", comment: "komentarz", messages: "wiadomości", group: "grupa" }[subject] ?? "zobacz kolejkę"}`,
+    fallback: "Nowe powiadomienie",
+    muteOptionUnavailable: "Tego ustawienia nie można zmienić z tego powiadomienia",
+  },
 });

@@ -29,10 +29,18 @@
 
 import { tagForCapture } from "./capture";
 
-export const LOCALES = ["da", "en", "kl"] as const;
+export const LOCALES = ["da", "en", "kl", "pl"] as const;
 export type Locale = (typeof LOCALES)[number];
 
 export const DEFAULT_LOCALE: Locale = "da";
+
+/**
+ * The language a reader gets before choosing one. `DEFAULT_LOCALE` stays the SOURCE language of the
+ * messages; a deployment picks what it starts in with `NEXT_PUBLIC_THETA_DEFAULT_LOCALE` (e.g. "pl").
+ */
+export const UI_DEFAULT_LOCALE: Locale =
+  (LOCALES as readonly string[]).find((l): l is Locale => l === process.env.NEXT_PUBLIC_THETA_DEFAULT_LOCALE) ??
+  DEFAULT_LOCALE;
 
 /**
  * The cookie that carries the reader's language. The web server reads it to
@@ -68,7 +76,7 @@ export function isLocale(value: unknown): value is Locale {
  * is Greenlandic, and that comes from the hand-written table in
  * `messages/format.ts` (`fmt.kl.monthYear`), not from `Intl`.
  */
-export const INTL_TAG: Record<Locale, string> = { da: "da-DK", en: "en-GB", kl: "da-DK" };
+export const INTL_TAG: Record<Locale, string> = { da: "da-DK", en: "en-GB", kl: "da-DK", pl: "pl-PL" };
 
 /**
  * THE BROWSER'S FIRST LANGUAGE, from `Accept-Language`: the primary subtag of
@@ -90,8 +98,8 @@ export function firstLanguage(acceptLanguage: string | null | undefined): string
  * mobile/src/i18n/phone.ts.
  */
 export function offeredLocale(language: string | null): Locale | null {
-  if (language === null || language === "da") return null;
-  return language === "kl" ? "kl" : "en";
+  if (language === null || language === UI_DEFAULT_LOCALE) return null;
+  return isLocale(language) ? language : "en";
 }
 
 /**
@@ -123,10 +131,13 @@ export function defineMessages<T extends MessageShape>(messages: {
   en: NoInfer<Widen<T>>;
   kl: NoInfer<Widen<T>>;
   klPending?: readonly NoInfer<keyof T & string>[];
+  /** Polish: every key, so a Polish page never falls back to another language. */
+  pl: NoInfer<Widen<T>>;
 }): Messages<Widen<T>> {
   // A capture build photographs the drafts: the screenshots are what the translator reviews.
-  if (process.env.NEXT_PUBLIC_I18N_CAPTURE === "1") return tagForCapture({ da: messages.da, en: messages.en, kl: messages.kl } as Messages<Widen<T>>);
-  return withKlPending(messages) as Messages<Widen<T>>;
+  if (process.env.NEXT_PUBLIC_I18N_CAPTURE === "1") return tagForCapture({ da: messages.da, en: messages.en, kl: messages.kl, pl: messages.pl } as Messages<Widen<T>>);
+  const { pl, ...rest } = messages;
+  return { ...withKlPending(rest), pl } as Messages<Widen<T>>;
 }
 
 /**

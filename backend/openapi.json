@@ -719,7 +719,8 @@
         "enum": [
           "da",
           "en",
-          "kl"
+          "kl",
+          "pl"
         ]
       },
       "ThemeInput": {
@@ -8867,7 +8868,8 @@
         "enum": [
           "da",
           "en",
-          "kl"
+          "kl",
+          "pl"
         ]
       },
       "Theme": {

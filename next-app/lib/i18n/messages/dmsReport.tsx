@@ -84,4 +84,29 @@ export default defineMessages({
     staffSee: (name) =>
       `Thetami oqariartuutit ${name ? `${klCase(name, "-p", "-ip")}` : "inuup"} ilinnut nassiussai kisimik takuneqartarput. Oqaloqatigiinnerup sinnera allanut matoqqasuuvoq.`,
   },
+  pl: {
+    title: "Zgłoś",
+    sendFailed: "Nie udało się wysłać zgłoszenia. Spróbuj ponownie.",
+    fetching: "Wczytywanie…",
+    gone: "Ta rozmowa lub osoba już nie istnieje, więc nie ma czego zgłaszać.",
+    prepareFailed: "Nie udało się przygotować zgłoszenia. Spróbuj ponownie.",
+    alreadyReported: (name) =>
+      `Zgłoszono ✓. Masz już zgłoszenie w tej rozmowie. Dotyczy: ${name ?? "ta osoba"}.`,
+    aboutToReport: (name) => <>Zamierzasz zgłosić: {name}.</>,
+    thePerson: "ta osoba",
+    sendTo: "Wyślij zgłoszenie do administratorów grupy",
+    chooseGroup: "Wybierz grupę",
+    sendToStaff: "Zgłoszenie trafi do Thety",
+    staffNote: "Nie macie wspólnych grup, więc zgłoszeniem zajmie się zespół Thety zamiast administratorów grupy.",
+    reason: "Powód",
+    reasonPlaceholder: "Powód (opcjonalnie)...",
+    blockAndHide: "Zablokuj nadawcę i ukryj rozmowę",
+    adminsSee: (name) =>
+      `Administratorzy grupy widzą tylko wiadomości, które ${name ?? "ta osoba"} wysyła do Ciebie. Reszta rozmowy pozostaje prywatna.`,
+    sending: "Wysyłanie...",
+    send: "Wyślij zgłoszenie",
+    nothingToReport: (name) => `${name ?? "Ta osoba"}: brak wiadomości do Ciebie, więc nie ma czego zgłaszać.`,
+    staffSee: (name) =>
+      `Theta widzi tylko wiadomości, które ${name ?? "ta osoba"} wysyła do Ciebie. Reszta rozmowy pozostaje prywatna.`,
+  },
 });

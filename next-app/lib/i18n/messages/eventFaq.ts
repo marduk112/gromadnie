@@ -51,6 +51,19 @@ const messages = defineMessages({
   klPending: [
     "answerOf", "answerPlaceholder", "editorHeading", "heading", "intro", "moveDown", "moveUp",
   ],
+  pl: {
+    heading: "Pytania i odpowiedzi",
+    editorHeading: "Pytania i odpowiedzi (FAQ)",
+    intro: "Odpowiedz na to, o co ludzie zwykle pytają. Widoczne pod opisem.",
+    questionOf: (n) => `Pytanie ${n}`,
+    answerOf: (n) => `Odpowiedź na pytanie ${n}`,
+    questionPlaceholder: "Pytanie",
+    answerPlaceholder: "Odpowiedź",
+    add: "+ Dodaj pytanie",
+    moveUp: (n) => `Przesuń pytanie ${n} w górę`,
+    moveDown: (n) => `Przesuń pytanie ${n} w dół`,
+    remove: (n) => `Usuń pytanie ${n}`,
+  },
 });
 
 /**

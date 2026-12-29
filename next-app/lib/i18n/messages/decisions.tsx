@@ -109,4 +109,37 @@ export default defineMessages({
   },
   // OSO-1595's lines are not translated yet: Danish to Greenlandic readers.
   klPending: ["thetaHeading", "thetaNote", "thetaReason", "thetaWayForward"],
+  pl: {
+    title: "Decyzja",
+    heading: (isComment, removal) => {
+      const subject = isComment ? "Twój komentarz" : "Twój post";
+      return removal === "hidden"
+        ? `${subject} został ukryty`
+        : removal === "deleted"
+          ? `${subject} został usunięty`
+          : `${subject} został usunięty przez moderatora`;
+    },
+    notFound: "Nie znaleziono decyzji",
+    notFoundHint: "Ta wiadomość już nie istnieje albo nie jest Twoja.",
+    backToNotifications: "Powiadomienia",
+    loadingDecision: "Wczytywanie decyzji...",
+    inGroup: (group) => <>W grupie {group}</>,
+    removedContent: "Usunięta treść",
+    reason: "Powód",
+    rule: (position, title) => `Zasada ${position} — ${title}`,
+    noRule: "Moderator nie wskazał konkretnej zasady.",
+    moderatorNote: (note) => `Notatka moderatora: ${note}`,
+    seeRules: "Zobacz zasady grupy",
+    rephrase: (isComment) =>
+      isComment
+        ? "Jeśli możesz przeformułować komentarz tak, aby był zgodny z zasadami grupy, napisz go ponownie."
+        : "Jeśli możesz przeformułować post tak, aby był zgodny z zasadami grupy, opublikuj go ponownie.",
+    seeInThread: (isComment) => `Zobacz ${isComment ? "komentarz" : "post"} w wątku`,
+    gone: (isComment, deleted) =>
+      `${isComment ? "Komentarz" : "Post"} ${deleted ? "został usunięty i nie można go już zobaczyć." : "nie może już być otwarty."}`,
+    thetaHeading: (isComment, deleted) => `Theta: ${isComment ? "Twój komentarz" : "Twój post"} został ${deleted ? "usunięty" : "ukryty"}`,
+    thetaReason: "Usunięte przez zespół Thety.",
+    thetaNote: (note) => `Notatka od Thety: ${note}`,
+    thetaWayForward: "Jeśli to pomyłka, odpowiedz na e-mail od Thety. Nigdy nie ujawniamy, kto zgłosił treść.",
+  },
 });

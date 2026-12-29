@@ -13,6 +13,7 @@ export const LANGUAGE_LABEL = {
   da: "languageDanish",
   en: "languageEnglish",
   kl: "languageGreenlandic",
+  pl: "languagePolish",
 } as const satisfies Record<Locale, keyof (typeof common)["da"]>;
 
 /**

@@ -32,4 +32,12 @@ export default defineMessages({
     followingGroup: (group) => `${group}, malinnaaffigisat`,
     followFailed: "Iluatsinngilaq. Misileeqqigit.",
   },
+  pl: {
+    follow: "Obserwuj grupę",
+    unfollow: "Przestań obserwować",
+    youFollow: "Obserwujesz",
+    following: "Obserwujesz",
+    followingGroup: (group) => `${group}, obserwujesz`,
+    followFailed: "Nie udało się. Spróbuj ponownie.",
+  },
 });

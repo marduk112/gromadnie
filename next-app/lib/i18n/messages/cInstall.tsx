@@ -17,4 +17,9 @@ export default defineMessages({
     addToHomeScreen: "Theta PC-ippit saqqaanut ilanngukkiuk, sukkanerusumik iserfiginnaaniarlugu.",
     install: "Ikkussoruk",
   },
+  pl: {
+    title: "Zainstaluj Thetę",
+    addToHomeScreen: "Dodaj Thetę do ekranu głównego, aby mieć szybszy dostęp",
+    install: "Zainstaluj",
+  },
 });

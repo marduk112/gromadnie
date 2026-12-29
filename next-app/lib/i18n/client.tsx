@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext } from "react";
 import {
-  DEFAULT_LOCALE,
+  UI_DEFAULT_LOCALE,
   isLocale,
   LOCALE_COOKIE,
   LOCALE_COOKIE_MAX_AGE,
@@ -23,7 +23,7 @@ import {
  * before it was converted. That is what lets the conversion change no test.
  */
 const LocaleContext = createContext<{ locale: Locale; enabled: boolean }>({
-  locale: DEFAULT_LOCALE,
+  locale: UI_DEFAULT_LOCALE,
   enabled: false,
 });
 

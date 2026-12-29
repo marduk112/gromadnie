@@ -60,4 +60,20 @@ export default defineMessages({
     "allow", "expired", "expiredHeading", "onTheWayTo", "returnAfter", "signInHeading",
     "signedInAs", "title", "wait", "wantsTo", "whySignIn",
   ],
+  pl: {
+    title: "Połącz aplikację",
+    wantsTo: (app) => `Aplikacja ${app} chce:`,
+    allow: "Zezwól",
+    deny: "Odmów",
+    signedInAs: (name) => `Zalogowano jako ${name}`,
+    returnAfter: (app) => `Potem wrócisz do aplikacji ${app}.`,
+    wait: "Chwileczkę …",
+    expiredHeading: "Prośba wygasła",
+    expired: "Wróć do aplikacji i zaloguj się z niej ponownie.",
+    failed: "Coś poszło nie tak. Spróbuj ponownie.",
+    signInHeading: "Zaloguj się przez Thetę",
+    onTheWayTo: "Przechodzisz do",
+    whySignIn: (app) =>
+      `Aplikacja ${app} loguje Cię za pomocą konta Theta. Zaloguj się tutaj, a przejdziesz dalej do aplikacji ${app}. Za pierwszym razem zapytamy, co ${app} może zobaczyć.`,
+  },
 });

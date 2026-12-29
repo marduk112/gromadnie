@@ -3,7 +3,7 @@ import { z } from "zod";
 import { parseTrustProxy, type TrustProxyOption } from "./auth/trust-proxy.ts";
 import { DEV_MASTER_KEYS, KEY_ID_PATTERN, parseMasterKeys } from "./crypto/key-ring.ts";
 import { DEV_DM_LOCAL_KEK, parseLocalKek } from "./crypto/dm/local-kek.ts";
-import { currentLocale, type Locale } from "./lib/i18n.ts";
+import { LOCALES, currentLocale, setFallbackLocale, type Locale } from "./lib/i18n.ts";
 
 /**
  * Zod speaks the reader's language, because its messages are shown to people.
@@ -32,6 +32,7 @@ const zodByLocale: Record<Locale, typeof zodDanish> = {
   da: zodDanish,
   en: z.locales.en().localeError,
   kl: zodDanish,
+  pl: z.locales.pl().localeError,
 };
 z.config({
   localeError: (issue) => zodByLocale[currentLocale()](issue),
@@ -452,6 +453,8 @@ const schema = z.object({
    * See quirk QN3.
    */
   THETA_LOCAL_TIME_ZONE: z.string().default("Europe/Copenhagen"),
+  /** The language of a person who never chose one. Unset: Danish, as upstream. */
+  THETA_DEFAULT_LOCALE: z.enum(LOCALES).optional(),
   /**
    * An Uptime Kuma push URL the nightly `theta.daily-stats` job GETs after a
    * snapshot is written, so a night with no row alerts. Unset = no ping.
@@ -1224,6 +1227,7 @@ export function config(): Config {
   }
 
   const env = parsed.data;
+  if (env.THETA_DEFAULT_LOCALE) setFallbackLocale(env.THETA_DEFAULT_LOCALE);
   const isProduction = env.NODE_ENV === "production";
 
 

@@ -18,4 +18,9 @@ export default defineMessages({
     confirm: "Uppernarsaruk",
     pleaseWait: "Utaqqilaarit…",
   },
+  pl: {
+    loading: "Wczytywanie",
+    confirm: "Potwierdź",
+    pleaseWait: "Proszę czekać…",
+  },
 });

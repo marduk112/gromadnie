@@ -22,4 +22,9 @@ export default defineMessages({
     canStillRead: "Suli atuarsinnaavutit pisussanullu nalunaarsinnaallutit.",
     suspendedUntilShort: (until) => `${until} tikillugu tunuartitaavoq`,
   },
+  pl: {
+    suspendedUntil: (until) => `Masz zawieszoną możliwość publikowania w grupie do ${until}.`,
+    canStillRead: "Nadal możesz czytać i zapisywać się na wydarzenia.",
+    suspendedUntilShort: (until) => `Zawieszenie do ${until}`,
+  },
 });

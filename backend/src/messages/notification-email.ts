@@ -1,4 +1,5 @@
 import { defineMessages, klCase, klNum } from "../lib/i18n.ts";
+import { plural, pluralWord } from "../lib/pl.ts";
 
 /** Greenlandic writes a date on its own exactly as Danish does, "2. okt." (Naja, 2026-10-08). */
 const DA_MONTHS = [
@@ -8,6 +9,11 @@ const DA_MONTHS = [
 const EN_MONTHS = [
   "Jan", "Feb", "Mar", "Apr", "May", "Jun",
   "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+];
+
+const PL_MONTHS = [
+  "sty", "lut", "mar", "kwi", "maj", "cze",
+  "lip", "sie", "wrz", "paź", "lis", "gru",
 ];
 
 /** "Ada", "Ada og Bo", "Ada, Bo og Cille", "Ada, Bo og 2 andre": a mail's list of who wrote. */
@@ -138,5 +144,44 @@ export default defineMessages({
     audio: (n) => (n === 1 ? "nipip filia 1" : `nipip filii ${n}`),
     newCommentsOn: (name) => `${klCase(name, "-p", "-ip")} allagarsiussaanut oqaaseqaatit nutaat`,
     imageAlt: "Allagarsiussami asseq",
+  },
+  pl: {
+    seeInTheta: "Zobacz w Theta",
+    bundleSubject: (n) => `Masz ${plural(n, "nowe powiadomienie", "nowe powiadomienia", "nowych powiadomień")}`,
+    bundleIntro: "Oto co Cię ominęło.",
+    seeAllNotifications: "Zobacz wszystkie powiadomienia",
+    openTheta: "Otwórz Theta",
+    openConversation: "Otwórz rozmowę",
+    newMessagesFrom: (names, n) =>
+      `${nameList(names, "i", (k) => plural(k, "inna osoba", "inne osoby", "innych osób"))}: ${plural(n, "nowa wiadomość", "nowe wiadomości", "nowych wiadomości")}.`,
+    moreComments: (n) => `+ jeszcze ${plural(n, "komentarz", "komentarze", "komentarzy")}`,
+    newEvents: (n) => plural(n, "nowe wydarzenie", "nowe wydarzenia", "nowych wydarzeń"),
+    newPosts: (n) => plural(n, "nowy post", "nowe posty", "nowych postów"),
+    newComments: (n) => plural(n, "nowy komentarz", "nowe komentarze", "nowych komentarzy"),
+    replyTo: (name, snippet) => `Odpowiedz: ${name} · ${snippet}`,
+    digestSubject: (n) =>
+      n === 1
+        ? "Coś nowego w Twoich grupach"
+        : `${plural(n, "nowość", "nowości", "nowości")} w Twoich grupach`,
+    digestNewEvents: "Nowe wydarzenia",
+    digestUpcomingEvents: "Nadchodzące wydarzenia",
+    digestSomebody: "Ktoś",
+    digestCommented: (author) => `${author} – komentarz`,
+    digestWrote: (author) => `${author} – post`,
+    digestPostOf: (name) => `Post – ${name}`,
+    digestToday: (clock) => `dzisiaj ${clock}`,
+    digestYesterday: (clock) => `wczoraj ${clock}`,
+    digestTomorrow: (clock) => `jutro ${clock}`,
+    digestClock: (hh, mm) => `${hh}:${mm}`,
+    digestDate: (day, month, clock) => `${day} ${PL_MONTHS[month - 1]} ${clock}`,
+    openInTheta: "Otwórz w Theta",
+    images: (n) => plural(n, "zdjęcie", "zdjęcia", "zdjęć"),
+    moreImages: (n) => `+${n} ${pluralWord(n, "kolejne zdjęcie", "kolejne zdjęcia", "kolejnych zdjęć")}`,
+    comments: (n) => plural(n, "komentarz", "komentarze", "komentarzy"),
+    reactions: (n) => plural(n, "reakcja", "reakcje", "reakcji"),
+    videos: (n) => plural(n, "film", "filmy", "filmów"),
+    audio: (n) => plural(n, "plik audio", "pliki audio", "plików audio"),
+    newCommentsOn: (name) => `Nowe komentarze pod postem – ${name}`,
+    imageAlt: "Zdjęcie z posta",
   },
 });

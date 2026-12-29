@@ -61446,7 +61446,7 @@ export interface components {
             legalName: string;
         };
         /** @enum {string} */
-        LocaleInput: "da" | "en" | "kl";
+        LocaleInput: "da" | "en" | "kl" | "pl";
         /** @enum {string} */
         ThemeInput: "light" | "dark" | "system";
         /** @enum {string} */
@@ -63010,7 +63010,7 @@ export interface components {
             invite: boolean;
         };
         /** @enum {string} */
-        Locale: "da" | "en" | "kl";
+        Locale: "da" | "en" | "kl" | "pl";
         /** @enum {string} */
         Theme: "light" | "dark" | "system";
         /** @enum {string} */

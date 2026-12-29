@@ -37,4 +37,15 @@ export default defineMessages({
   },
   // Organisationskonti v1: a draft, shown in Danish until the translator approves it.
   klPending: ["organisations"],
+  pl: {
+    settings: "Ustawienia",
+    account: "Konto",
+    notifications: "Powiadomienia",
+    appearance: "Wygląd",
+    privacy: "Prywatność",
+    verification: "Weryfikacja",
+    connectedApps: "Połączone aplikacje",
+    experimental: "Funkcje eksperymentalne",
+    organisations: "Organizacje",
+  },
 });

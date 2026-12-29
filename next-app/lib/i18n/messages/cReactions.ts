@@ -1,4 +1,5 @@
 import { defineMessages } from "../core";
+import { plural } from "../pl";
 
 /** `ReactionChips` and the list behind a pill (`WhoReacted`). */
 export default defineMessages({
@@ -66,5 +67,21 @@ export default defineMessages({
     pillTip: () => `Qisuariarneq marloriarlugu tooruk, ingerlaannaq qisuariaatit ilanngunniarlugu peerniarluguluunniit.`,
     pillTipOk: "OK",
     showMoreReactions: (n) => (n === 1 ? "Qisuariarneq suli 1 takutiguk" : `Qisuariarnerit suli ${n} takutikkit`),
+  },
+  pl: {
+    addReaction: "Dodaj reakcję",
+    reactionChip: (emoji, n) => `${emoji} ${n}`,
+    whoReacted: (emoji) => `Kto zareagował: ${emoji}`,
+    noNames: "Nie ma imion do pokazania.",
+    you: "Ty",
+    yours: "Twoja reakcja",
+    removeYours: "Usuń swoją reakcję",
+    addYours: "Dodaj",
+    unknownName: "Nieznana osoba",
+    reactions: "Reakcje",
+    reactionCount: (n) => plural(n, "reakcja", "reakcje", "reakcji"),
+    pillTip: (touch) => `${touch ? "Stuknij dwukrotnie" : "Kliknij dwukrotnie"} reakcję, aby od razu dodać lub usunąć swoją.`,
+    pillTipOk: "OK",
+    showMoreReactions: (n) => `Pokaż jeszcze ${plural(n, "reakcję", "reakcje", "reakcji")}`,
   },
 });

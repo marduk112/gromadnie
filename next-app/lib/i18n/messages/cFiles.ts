@@ -31,4 +31,13 @@ export default defineMessages({
     shareOrSave: "Siammaruk imaluunniit toqqoruk",
     download: "Aajuk",
   },
+  pl: {
+    open: (name) => `Otwórz plik: ${name}`,
+    fileFallback: "PLIK",
+    loadingFile: "Pobieranie pliku",
+    fileFailed: "Nie udało się tutaj pobrać pliku.",
+    openFile: "Otwórz plik",
+    shareOrSave: "Udostępnij lub zapisz",
+    download: "Pobierz",
+  },
 });

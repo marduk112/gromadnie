@@ -1,4 +1,5 @@
 import { defineMessages, klNum } from "../lib/i18n.ts";
+import { plural } from "../lib/pl.ts";
 
 /** The request-level guards in src/http and src/auth: headers, NUL bytes, rate limits. */
 export default defineMessages({
@@ -37,5 +38,17 @@ export default defineMessages({
       `Qinnuteqaatit amerlavallaarput. Sekundit ${klNum(seconds, "-t", "-it")} qaangiuppata misileeqqikkina.`,
     tooManyAttempts: (seconds) =>
       `Misiliinerit amerlavallaarput. Sekundit ${klNum(seconds, "-t", "-it")} qaangiuppata misileeqqikkina.`,
+  },
+  pl: {
+    clientHeaderMissing: "W żądaniu brakuje X-Theta-Client.",
+    unknownOrigin: "Żądanie pochodzi z nieznanego źródła.",
+    idempotencyKeyMissing: "W tym żądaniu brakuje Idempotency-Key.",
+    idempotencyKeyLength: (min, max) =>
+      `Długość Idempotency-Key musi wynosić od ${min} do ${max} znaków.`,
+    nulByte: "Żądanie zawiera niedozwolone znaki.",
+    tooManyRequests: (seconds) =>
+      `Zbyt wiele żądań. Spróbuj ponownie za ${plural(seconds, "sekundę", "sekundy", "sekund")}.`,
+    tooManyAttempts: (seconds) =>
+      `Zbyt wiele prób. Spróbuj ponownie za ${plural(seconds, "sekundę", "sekundy", "sekund")}.`,
   },
 });

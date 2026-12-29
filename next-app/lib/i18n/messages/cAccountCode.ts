@@ -26,4 +26,12 @@ export default defineMessages({
     sendAgain: "Nassiuteqqiguk",
     sendFailed: "Kodi nassiunneqarsinnaanngilaq. Misileeqqigit.",
   },
+  pl: {
+    sendCode: "Wyślij kod",
+    sending: "Wysyłanie...",
+    codeSent: (email) => `Kod wysłany na adres ${email}.`,
+    code: "Kod z e-maila",
+    sendAgain: "Wyślij ponownie",
+    sendFailed: "Nie udało się wysłać kodu. Spróbuj ponownie.",
+  },
 });

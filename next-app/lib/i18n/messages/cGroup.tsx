@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { Group } from "@theta/api-client";
 import { defineMessages, klCase } from "../core";
+import { pluralWord } from "../pl";
 
 const PRIVACY_DA: Record<Group["privacyLevel"], string> = {
   public_group: "Offentlig",
@@ -19,6 +20,12 @@ const PRIVACY_KL: Record<Group["privacyLevel"], string> = {
 };
 /** Allative ("to X") on a name: `-mut` after a vowel, `-imut` after a consonant. */
 const toName = (name: string) => klCase(name, "-mut", "-imut");
+
+const PRIVACY_PL: Record<Group["privacyLevel"], string> = {
+  public_group: "Publiczna",
+  private_group: "Prywatna",
+  secret_group: "Ukryta",
+};
 
 /**
  * The smaller group components: `GroupCard`, `GroupDiscovery`,
@@ -234,4 +241,62 @@ export default defineMessages({
   },
   // Greenlandic not yet reviewed: shown in Danish (OSO-1646).
   klPending: ["withoutLocation"],
+  pl: {
+    privacy: (level) => PRIVACY_PL[level],
+    member: "Członek",
+    subGroupOf: (name) => `Podgrupa grupy ${name}`,
+    groupCardFor: (name) => `Wizytówka grupy ${name}`,
+    sortGroups: "Sortuj grupy",
+    sortGroupsBy: (order: string) => `Sortowanie grup: ${order}`,
+    sortGroupsByPublic: (order: string) => `Sortowanie grup: ${order}, tylko publiczne`,
+    sortRecommended: "Polecane",
+    sortLargest: "Największe",
+    sortNewest: "Najnowsze",
+    sortNearest: "Najbliższe",
+    publicOnly: "Tylko grupy publiczne",
+    howRecommendedWorks: "Jak działa sortowanie „Polecane”",
+    filterGroups: "Filtruj grupy",
+    filterGroupsPublic: "Filtr grup: tylko publiczne",
+    nearYou: "W pobliżu",
+    inYourArea: "W Twojej okolicy",
+    nearApproximate: "Na podstawie środka Twojej okolicy",
+    nearFailed: "Nie udało się wczytać grup.",
+    nearAreaPrompt: "Wybierz okolicę w profilu, aby zobaczyć grupy w pobliżu",
+    nearAreaPick: "Wybierz okolicę",
+    searchGroups: "Szukaj grup...",
+    loadingMoreGroups: "Wczytywanie kolejnych grup…",
+    noGroupsFound: "Nie znaleziono grup",
+    loadingMap: "Wczytywanie mapy…",
+    mapFailed: "Nie udało się wczytać mapy.",
+    noPlacesYet: "Żadna grupa nie wybrała jeszcze lokalizacji.",
+    noPublicPlacesYet: "Żadna grupa publiczna nie wybrała jeszcze lokalizacji.",
+    groupWord: (n) => pluralWord(n, "grupa", "grupy", "grup"),
+    openGroup: (name) => `Przejdź do grupy ${name}`,
+    showNearestResult: "Pokaż najbliższy wynik",
+    withoutLocation: (_n, count) => `Bez lokalizacji: ${count}`,
+    subGroupWord: (n) => pluralWord(n, "podgrupa", "podgrupy", "podgrup"),
+    subGroupsWithoutLocation: (_n, count) => `Podgrupy bez lokalizacji: ${count}`,
+    welcomeGreetingFrom: (group) => `Powitanie od grupy ${group}`,
+    welcomeGreeting: "Powitanie",
+    welcomeTo: (group) => `Witaj w grupie ${group}`,
+    defaultGreeting: "Tutaj członkowie grupy mogą dzielić się postami, zdjęciami i dokumentami. Śmiało, przywitaj się w wątku.",
+    noDescriptionYet: (settingsLink) => (
+      <>Grupa nie ma jeszcze opisu. Dodaj go w sekcji {settingsLink("Ustawienia grupy")}.</>
+    ),
+    groups: "Grupy",
+    yourCommunities: "Twoje społeczności",
+    showAllGroups: (n) => `Pokaż wszystkie grupy (${n})`,
+    events: "Wydarzenia",
+    upcomingEvents: "Nadchodzące wydarzenia",
+    createGroup: "Utwórz grupę",
+    discoverGroups: "Odkryj nowe grupy",
+    about: "Opis",
+    showMoreText: "Pokaż więcej",
+    rules: "Zasady",
+    info: "Informacje",
+    created: (monthYear) => `Data utworzenia: ${monthYear}`,
+    shareLink: "Udostępnij link do grupy",
+    shareGroup: "Udostępnij grupę",
+    hiddenLinkNote: "Grupa nie pojawia się w wyszukiwaniu ani propozycjach — znajdą ją tylko osoby z linkiem.",
+  },
 });

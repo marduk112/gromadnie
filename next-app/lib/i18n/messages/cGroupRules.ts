@@ -62,4 +62,24 @@ export default defineMessages({
     deleteBody: (position, title) =>
       `"${position}. ${title}" peerneqassaaq, malittarisassallu sinneri qummut nuussapput.`,
   },
+  pl: {
+    saveFailed: "Nie udało się zapisać zmiany. Spróbuj ponownie.",
+    rules: "Zasady",
+    intro: "Ponumerowane, pojedyncze zasady, na które moderatorzy mogą się powołać przy ukrywaniu lub usuwaniu treści.",
+    titleOf: (n) => `Tytuł zasady ${n}`,
+    bodyOf: (n) => `Rozwinięcie zasady ${n}`,
+    bodyPlaceholder: "Rozwinięcie (opcjonalnie)",
+    cancel: "Anuluj",
+    moveUp: (n) => `Przesuń zasadę ${n} w górę`,
+    moveDown: (n) => `Przesuń zasadę ${n} w dół`,
+    edit: "Edytuj",
+    noRulesYet: "Nie ma jeszcze zasad.",
+    newTitlePlaceholder: (n) => `Zasada ${n}, krótko i konkretnie`,
+    newTitleLabel: "Tytuł nowej zasady",
+    newBodyLabel: "Rozwinięcie nowej zasady",
+    addRule: "+ Dodaj zasadę",
+    deleteTitle: "Usunąć zasadę?",
+    deleteBody: (position, title) =>
+      `„${position}. ${title}” zostanie usunięta, a pozostałe zasady przesuną się w górę.`,
+  },
 });

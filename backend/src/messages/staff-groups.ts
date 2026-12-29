@@ -42,4 +42,15 @@ export default defineMessages({
     mailReply: "If this is a mistake, reply to this email.",
   },
   klPending: ["bell", "reporterBell", "mailSubject", "mailHeading", "mailBody", "mailReason", "mailReply"],
+  pl: {
+    bell: (group, reason) => `Theta: grupa ${group} została usunięta. Powód: ${reason}`,
+    reporterBell: (group) => `Zespół Theta rozpatrzył Twoje zgłoszenie grupy ${group}. Grupa została usunięta.`,
+    mailSubject: (group) => `Theta: grupa ${group} została usunięta`,
+    mailHeading: "Grupa została usunięta",
+    mailBody: (group) =>
+      `Zespół Theta usunął grupę ${group}, w której masz rolę administratora lub moderatora. ` +
+      "Razem z nią usunięte zostały jej posty, komentarze, lista członków i dokumenty.",
+    mailReason: (reason) => `Powód: ${reason}`,
+    mailReply: "Jeśli to pomyłka, odpowiedz na ten e-mail.",
+  },
 });

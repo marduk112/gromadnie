@@ -1,10 +1,13 @@
 import { defineMessages } from "../core";
 import type { CoverFillKey } from "../../coverFill";
+import { plural } from "../pl";
 
 const FILL_DA: Record<CoverFillKey, string> = { white: "Hvid", black: "Sort", indigo: "Lilla", lightIndigo: "Lyselilla" };
 const FILL_EN: Record<CoverFillKey, string> = { white: "White", black: "Black", indigo: "Violet", lightIndigo: "Light violet" };
 // The krea karton's colour words (cKrea's KARTON_KL). Reviewed by Naja, round 4 (2026-12).
 const FILL_KL: Record<CoverFillKey, string> = { white: "Qaqortoq", black: "Qernertoq", indigo: "Tunguusaq", lightIndigo: "Tunguusaq qaamasoq" };
+
+const FILL_PL: Record<CoverFillKey, string> = { white: "Biały", black: "Czarny", indigo: "Fioletowy", lightIndigo: "Jasnofioletowy" };
 
 /** `ImageCropper` and `ImageLightbox`. */
 export default defineMessages({
@@ -147,5 +150,45 @@ export default defineMessages({
     position: (n, total) => `Asseq ${n}/${total}`,
     anonymous: "Ateqanngitsoq",
     comments: (n) => (n === 1 ? "oqaaseqaat 1" : `oqaaseqaatit ${n}`),
+  },
+  pl: {
+    adjustAvatar: "Dopasuj zdjęcie profilowe",
+    adjustCover: "Dopasuj zdjęcie w tle",
+    cropHint: "Przeciągnij, aby przesunąć. Przewiń lub użyj suwaka, aby przybliżyć.",
+    lowRes: "Zdjęcie ma niską rozdzielczość i może być nieostre. Rozważ wybranie większego.",
+    loadFailed: "Nie można otworzyć tego zdjęcia. Spróbuj innego, na przykład JPG.",
+    loadingImage: "Wczytywanie zdjęcia…",
+    squareHint: "Przeciągnij kwadrat na fragment, który ma być widoczny jako miniatura.",
+    squareLabel: "Miniatura",
+    panLabel: "Zdjęcie. Przesuwaj je strzałkami na klawiaturze",
+    zoom: "Powiększenie",
+    zoomIn: "Przybliż",
+    zoomOut: "Oddal",
+    moveUp: "Przesuń zdjęcie w górę",
+    moveDown: "Przesuń zdjęcie w dół",
+    moveLeft: "Przesuń zdjęcie w lewo",
+    moveRight: "Przesuń zdjęcie w prawo",
+    squareLeft: "Przesuń kwadrat w lewo",
+    squareRight: "Przesuń kwadrat w prawo",
+    squareUp: "Przesuń kwadrat w górę",
+    squareDown: "Przesuń kwadrat w dół",
+    pauseGif: "Wstrzymaj GIF",
+    playGif: "Odtwórz GIF",
+    squarePreview: "Wygląd na liście",
+    untitled: "Bez tytułu",
+    fill: "Kolor tła",
+    fillName: (key) => FILL_PL[key],
+    stepCover: "Krok 1 z 2: Zdjęcie w tle",
+    stepSquare: "Krok 2 z 2: Miniatura na liście",
+    nextStep: "Dalej",
+    viewer: "Przeglądarka zdjęć",
+    closeViewer: "Zamknij przeglądarkę zdjęć",
+    previous: "Poprzednie zdjęcie",
+    next: "Następne zdjęcie",
+    showImage: (n, total) => `Pokaż zdjęcie ${n} z ${total}`,
+    playVideo: (n, total) => `Odtwórz film ${n} z ${total}`,
+    position: (n, total) => `Zdjęcie ${n} z ${total}`,
+    anonymous: "Anonim",
+    comments: (n) => plural(n, "komentarz", "komentarze", "komentarzy"),
   },
 });

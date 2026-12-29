@@ -1,3 +1,4 @@
+import { DocumentPending } from "@/components/DocumentPending";
 import { cookies } from "next/headers";
 import type { Metadata } from "next";
 import { Card } from "@/components/ui/Card";
@@ -105,71 +106,72 @@ export default async function TilgaengelighedPage() {
   const lang = await langOf();
   const t = TEXT[lang];
   return (
-    // Om Theta's ground, cards on grey: in the app it is the header's colour
-    // too, so the page and the bar above it are one (Thea, 2026-11-20).
-    <div className="min-h-screen bg-ground">
-      {/* Om Theta's column (its padding, the app's closer top), narrowed to a text's reading width. */}
-      <article
-        lang={lang}
-        className={cn(ABOUT_COLUMN_CLASS, "max-w-3xl space-y-4")}
-      >
-        {/* As Om Theta: the page's name heads its first card, and in the app it is the
-            header's above (mobile WebScreen), so the card drops it there and starts
-            with its date and text. */}
-        <Card className="p-6">
-          <h1 className={`${PAGE_TITLE} native:sr-only`}>
-            {t.heading}
-          </h1>
-          <p className="text-sm text-muted-foreground mt-2 native:mt-0">
-            {t.updated} {UPDATED[lang]}
-          </p>
-          <div className="mt-4 space-y-3 text-sm text-foreground leading-relaxed">
-            {lang === "en" ? (
-              <p>
-                Theta should be usable by everyone. We start from the
-                international guidelines for accessibility on digital platforms,{" "}
-                <WcagLink />, which describe three levels of success criteria:
-                A, AA (covers A) and AAA (covers A and AA). By law, all public
-                authorities&apos; websites and apps in Denmark must meet level
-                AA, so we have decided that this is the minimum here too. To the
-                best of our ability we have examined ourselves and made
-                corrections, and we now believe Theta meets level AA. So we are
-                now working on the AAA requirements that are relevant to Theta.
-              </p>
-            ) : (
-              <p>
-                Theta skal kunne bruges af alle. Vi tager udgangspunkt i de
-                internationale retningslinjer for tilgængelighed på digitale
-                platforme, <WcagLink />, som beskriver tre niveauer af
-                succeskriterier: A, AA (dækker A) og AAA (dækker A og AA).
-                Ifølge loven skal alle offentlige myndigheders hjemmesider og
-                apps leve op til niveau AA, så det har vi besluttet også skal
-                være minimumskravet her. Efter bedste evne har vi undersøgt os
-                selv og rettet til, og vi mener nu, at Theta lever op til niveau
-                AA. Derfor arbejder vi nu på at imødekomme de AAA-krav, der er
-                relevante for Theta.
-              </p>
-            )}
-            <FeedbackDoor signedIn={signedIn} lang={lang} />
-            <p>{t.below}</p>
-          </div>
-        </Card>
+    <DocumentPending missing={["pl"]}>
+      {/* Om Theta's ground, cards on grey: in the app it is the header's colour too, so the page and the bar above it are one (Thea, 2026-11-20). */}
+      <div className="min-h-screen bg-ground">
+        {/* Om Theta's column (its padding, the app's closer top), narrowed to a text's reading width. */}
+        <article
+          lang={lang}
+          className={cn(ABOUT_COLUMN_CLASS, "max-w-3xl space-y-4")}
+        >
+          {/* As Om Theta: the page's name heads its first card, and in the app it is the
+              header's above (mobile WebScreen), so the card drops it there and starts
+              with its date and text. */}
+          <Card className="p-6">
+            <h1 className={`${PAGE_TITLE} native:sr-only`}>
+              {t.heading}
+            </h1>
+            <p className="text-sm text-muted-foreground mt-2 native:mt-0">
+              {t.updated} {UPDATED[lang]}
+            </p>
+            <div className="mt-4 space-y-3 text-sm text-foreground leading-relaxed">
+              {lang === "en" ? (
+                <p>
+                  Theta should be usable by everyone. We start from the
+                  international guidelines for accessibility on digital platforms,{" "}
+                  <WcagLink />, which describe three levels of success criteria:
+                  A, AA (covers A) and AAA (covers A and AA). By law, all public
+                  authorities&apos; websites and apps in Denmark must meet level
+                  AA, so we have decided that this is the minimum here too. To the
+                  best of our ability we have examined ourselves and made
+                  corrections, and we now believe Theta meets level AA. So we are
+                  now working on the AAA requirements that are relevant to Theta.
+                </p>
+              ) : (
+                <p>
+                  Theta skal kunne bruges af alle. Vi tager udgangspunkt i de
+                  internationale retningslinjer for tilgængelighed på digitale
+                  platforme, <WcagLink />, som beskriver tre niveauer af
+                  succeskriterier: A, AA (dækker A) og AAA (dækker A og AA).
+                  Ifølge loven skal alle offentlige myndigheders hjemmesider og
+                  apps leve op til niveau AA, så det har vi besluttet også skal
+                  være minimumskravet her. Efter bedste evne har vi undersøgt os
+                  selv og rettet til, og vi mener nu, at Theta lever op til niveau
+                  AA. Derfor arbejder vi nu på at imødekomme de AAA-krav, der er
+                  relevante for Theta.
+                </p>
+              )}
+              <FeedbackDoor signedIn={signedIn} lang={lang} />
+              <p>{t.below}</p>
+            </div>
+          </Card>
 
-        {LEVELS.map((level, i) => (
-          <LevelTable
-            key={level.id}
-            id={level.id}
-            {...t.levels[i]}
-            rows={
-              lang === "en"
-                ? level.rows.map((row) => ({ ...row, ...WCAG_EN[row.crit] }))
-                : level.rows
-            }
-            t={t}
-          />
-        ))}
-      </article>
-    </div>
+          {LEVELS.map((level, i) => (
+            <LevelTable
+              key={level.id}
+              id={level.id}
+              {...t.levels[i]}
+              rows={
+                lang === "en"
+                  ? level.rows.map((row) => ({ ...row, ...WCAG_EN[row.crit] }))
+                  : level.rows
+              }
+              t={t}
+            />
+          ))}
+        </article>
+      </div>
+    </DocumentPending>
   );
 }
 

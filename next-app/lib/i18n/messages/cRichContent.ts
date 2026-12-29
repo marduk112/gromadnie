@@ -20,4 +20,10 @@ export default defineMessages({
     showImage: (n) => `Asseq ${n} takutiguk`,
     playVideo: (n) => `Video ${n} isiginnaaruk`,
   },
+  pl: {
+    showLess: "Pokaż mniej",
+    showMore: "Pokaż więcej",
+    showImage: (n) => `Pokaż zdjęcie ${n}`,
+    playVideo: (n) => `Odtwórz film ${n}`,
+  },
 });

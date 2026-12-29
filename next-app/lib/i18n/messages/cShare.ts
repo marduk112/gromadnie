@@ -14,4 +14,8 @@ export default defineMessages({
     linkCopied: "Linki assilineqarpoq!",
     copyFailed: "Linki assilineqarsinnaanngilaq.",
   },
+  pl: {
+    linkCopied: "Link skopiowany!",
+    copyFailed: "Nie udało się skopiować linku",
+  },
 });

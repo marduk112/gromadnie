@@ -1,6 +1,6 @@
 import type { FastifyInstance, FastifyRequest } from "fastify";
 import {
-  DEFAULT_LOCALE,
+  fallbackLocale,
   LOCALE_COOKIE,
   isLocale,
   withLocaleResolver,
@@ -26,7 +26,7 @@ export function cookieLocale(request: FastifyRequest): Locale | null {
  * account that never chose.
  */
 export function requestLocale(request: FastifyRequest): Locale {
-  return request.authUser?.locale ?? cookieLocale(request) ?? DEFAULT_LOCALE;
+  return request.authUser?.locale ?? cookieLocale(request) ?? fallbackLocale();
 }
 
 /**
@@ -60,7 +60,7 @@ export function installLocale(app: FastifyInstance): void {
     const holder: LocaleHolder = { request };
     holders.set(request, holder);
     withLocaleResolver(
-      () => holder.locale ?? (holder.request ? requestLocale(holder.request) : DEFAULT_LOCALE),
+      () => holder.locale ?? (holder.request ? requestLocale(holder.request) : fallbackLocale()),
       done,
     );
   });

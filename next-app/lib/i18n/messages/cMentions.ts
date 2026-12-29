@@ -11,4 +11,7 @@ export default defineMessages({
   kl: {
     notifyEveryone: "Eqimattamiittut tamaasa nalunaarfigikkit.",
   },
+  pl: {
+    notifyEveryone: "Powiadom wszystkich w grupie",
+  },
 });

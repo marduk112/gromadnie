@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { defineMessages, klCase, klNum } from "../core";
+import { plural } from "../pl";
 
 /**
  * `/beskeder`: the inbox, the open conversation around its messages, and the
@@ -428,4 +429,127 @@ export default defineMessages({
     "joinGroupChatFailed", "joinGroupChatIntro", "previewEmpty", "joinedGroupChat",
     "leftGroupChat",
   ],
+  pl: {
+    inboxTitle: "Wiadomości",
+    conversationTitle: "Rozmowa",
+    conversationWith: (names) => `Wiadomości — ${names}`,
+
+    unknownPerson: "Nieznana osoba",
+    noParticipants: "Brak uczestników",
+    deletedPerson: "Usunięte konto",
+    newGroupChat: "Nowy czat grupowy",
+    yourself: (name) => `${name} (Ty)`,
+
+    heading: "Wiadomości",
+    newMessage: "Nowa wiadomość",
+    inboxFailed: "Nie udało się wczytać wiadomości. Spróbuj ponownie.",
+    noMessagesYet: "Nie ma jeszcze wiadomości",
+    newMessagesArrived: (n) => plural(n, "nowa wiadomość", "nowe wiadomości", "nowych wiadomości"),
+    searchLabel: "Szukaj w wiadomościach",
+    searchNamesLabel: "Wyszukaj osobę lub rozmowę",
+    searchPeople: "Osoby",
+    searchMessages: "Wiadomości",
+    searchFurther: "Szukaj dalej wstecz",
+    searchingMessages: "Przeszukiwanie wiadomości…",
+    searchFailed: "Nie udało się przeszukać wiadomości",
+    messageHits: (n, more) => (more ? `Ponad ${n} wiadomości` : plural(n, "wiadomość", "wiadomości", "wiadomości")),
+    messageGone: "Tej wiadomości już nie ma",
+    showLabel: "Pokaż rozmowy",
+    noMatches: "Brak pasujących rozmów",
+    noUnread: "Brak nieprzeczytanych wiadomości",
+    conversationCount: (n, more) => (more ? `Ponad ${n} rozmów` : plural(n, "rozmowa", "rozmowy", "rozmów")),
+    loading: "Wczytywanie…",
+    pickConversation: "Wybierz rozmowę, aby ją przeczytać",
+    aboutConversation: "O rozmowie",
+    closeAboutConversation: "Zamknij panel „O rozmowie”",
+    requestExcerpt: "Nowa wiadomość · otwórz, aby przyjąć",
+    mineExcerpt: (excerpt) => <>Ty: {excerpt}</>,
+    attachmentKind: (kind) => ({ image: "Zdjęcie", video: "Film", audio: "Nagranie", file: "Plik" })[kind],
+    noMessages: "Brak wiadomości",
+    muted: "Powiadomienia wyłączone",
+
+    blockedPeople: (listed, more) => `Zablokowane osoby (${listed}${more ? "+" : ""})`,
+    unblock: "Odblokuj",
+    unblockFailed: "Nie udało się odblokować. Spróbuj ponownie.",
+    fetching: "Wczytywanie…",
+
+    backToInbox: "Wróć do wiadomości",
+    loadingConversation: "Wczytywanie rozmowy...",
+    participantCount: (n) => plural(n, "uczestnik", "uczestników", "uczestników"),
+    groupChatFor: (group) => <>Czat grupowy dla członków grupy {group}</>,
+    youParticipant: "Ty",
+    andMoreMembers: (n) => `i jeszcze ${plural(n, "członek", "członków", "członków")} — zobacz wszystkich`,
+    participantsAndYou: (names) => `Uczestnicy: ${names} i Ty`,
+    allLeft: "Wszyscy opuścili rozmowę",
+
+    tenureMember: "Członek",
+    tenureToday: "Członkostwo od dziś",
+    tenureDays: (n) => `Członkostwo od ${plural(n, "dnia", "dni", "dni")}`,
+    tenureWeeks: (n) => `Członkostwo od ${plural(n, "tygodnia", "tygodni", "tygodni")}`,
+    tenureMonths: (n) => `Członkostwo od ${plural(n, "miesiąca", "miesięcy", "miesięcy")}`,
+    tenureYears: (years, months) => {
+      const y = plural(years, "roku", "lat", "lat");
+      return months === 0
+        ? `Członkostwo od ${y}`
+        : `Członkostwo od ${y} i ${plural(months, "miesiąca", "miesięcy", "miesięcy")}`;
+    },
+    bothMembersOf: "Wasze wspólne grupy: ",
+    allMembersOf: "Wasze wspólne grupy: ",
+    listSeparator: (i, n) => (i === 0 ? "" : i === n - 1 ? " i " : ", "),
+    participantsHeading: "Uczestnicy",
+    noSharedGroupsWithYou: "Brak wspólnych grup z Tobą",
+
+    bothMembersOfGroup: (group) => `Wasza wspólna grupa: ${group}`,
+    noSharedGroups: "Brak wspólnych grup",
+
+    requestFrom: (name, isGroup) => (
+      <>
+        {name} {isGroup ? "chce rozpocząć z Tobą rozmowę grupową" : "pisze do Ciebie"}
+      </>
+    ),
+    moreWaiting: (n) => `+${plural(n, "kolejna wiadomość czeka", "kolejne wiadomości czekają", "kolejnych wiadomości czeka")}`,
+    requestNotTold: (firstName) =>
+      `${firstName} nie dostanie informacji o przyjęciu ani odrzuceniu prośby. Po odrzuceniu rozmowa znika na zawsze.`,
+    accept: "Przyjmij",
+    accepting: "Przyjmowanie…",
+    acceptFailed: "Nie udało się przyjąć prośby. Spróbuj ponownie.",
+    decline: "Odrzuć",
+    declining: "Odrzucanie…",
+    declineConfirm: "Odrzucić prośbę? Nie będzie można jej ponownie zobaczyć.",
+    declineFailed: "Nie udało się odrzucić prośby. Spróbuj ponownie.",
+    report: "Zgłoś",
+
+    olderFailed: "Nie udało się wczytać starszych wiadomości. Spróbuj ponownie.",
+    notFound: "Ta rozmowa nie istnieje",
+    threadFailed: "Nie udało się wczytać rozmowy. Spróbuj ponownie.",
+    joinGroupChat: "Dołącz do czatu",
+    joinGroupChatIntro: "Możesz czytać. Dołącz, aby także pisać i dowiadywać się o nowościach.",
+    previewEmpty: "Nikt jeszcze nic nie napisał. Dołącz i napisz pierwszą wiadomość.",
+    joinGroupChatFailed: "Nie udało się dołączyć do czatu. Spróbuj ponownie.",
+    joinedGroupChat: "Jesteś na czacie",
+    leftGroupChat: "Czat opuszczony",
+    loadOlder: "Wczytaj starsze wiadomości",
+    loadNewer: "Wczytaj nowsze wiadomości",
+
+    replyingTo: (name) => `Odpowiedź dla: ${name}`,
+    replyingToSelf: "Odpowiadasz sobie",
+    cancelReply: "Anuluj odpowiedź",
+    quoteGone: "Ta wiadomość została usunięta",
+    quoteNoWords: "Załącznik",
+    repliedYouTo: (to) => `Twoja odpowiedź dla: ${to}`,
+    repliedToYou: (from) => `${from} odpowiada na Twoją wiadomość`,
+    repliedTo: (from, to) => `${from} odpowiada na wiadomość od: ${to}`,
+    repliedYouSelf: "Odpowiadasz na własną wiadomość",
+    repliedSelf: (from) => `${from} odpowiada na własną wiadomość`,
+    repliedGoneYou: "Odpowiadasz na wiadomość",
+    repliedGone: (from) => `${from} odpowiada na wiadomość`,
+    quoteLabel: (to, text) => `Odpowiedź na wiadomość od: ${to}: ${text}`,
+    quoteLabelYou: (text) => `Odpowiedź na Twoją wiadomość: ${text}`,
+
+    composerPlaceholder: "Napisz wiadomość…",
+    composerLabel: "Napisz wiadomość",
+    sendFailed: "Nie udało się wysłać wiadomości. Spróbuj ponownie.",
+    attachFile: "Dołącz plik",
+    sendMessage: "Wyślij wiadomość",
+  },
 });

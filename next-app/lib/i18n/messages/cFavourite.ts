@@ -17,4 +17,9 @@ export default defineMessages({
     remove: "Piukkunnerusanit peeruk",
     add: "Piukkunnerusanut ilanngukkiuk",
   },
+  pl: {
+    notSaved: "Nie udało się zapisać ulubionej pozycji. Spróbuj ponownie.",
+    remove: "Usuń z ulubionych",
+    add: "Dodaj do ulubionych",
+  },
 });

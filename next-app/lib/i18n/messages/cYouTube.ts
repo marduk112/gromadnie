@@ -24,4 +24,11 @@ export default defineMessages({
     more: (n) => `Allat ${n} takutikkit`,
     row: (title, i, n) => `YouTube-mit video isiginnaaruk${title ? `: ${title}` : ""}, video ${i}/${n}`,
   },
+  pl: {
+    iframeTitle: "Film z YouTube",
+    play: "Odtwórz film z YouTube",
+    brand: "YouTube",
+    more: (n) => `Pokaż więcej (${n})`,
+    row: (title, i, n) => `Odtwórz film z YouTube${title ? `: ${title}` : ""}, film ${i} z ${n}`,
+  },
 });

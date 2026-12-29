@@ -18,10 +18,19 @@ import { AsyncLocalStorage } from "node:async_hooks";
  * code that never heard of this renders exactly what it did before.
  */
 
-export const LOCALES = ["da", "en", "kl"] as const;
+export const LOCALES = ["da", "en", "kl", "pl"] as const;
 export type Locale = (typeof LOCALES)[number];
 
 export const DEFAULT_LOCALE: Locale = "da";
+
+/** What a person who never chose a language gets; `THETA_DEFAULT_LOCALE` sets it at boot. */
+let fallback: Locale = DEFAULT_LOCALE;
+export function fallbackLocale(): Locale {
+  return fallback;
+}
+export function setFallbackLocale(locale: Locale): void {
+  fallback = locale;
+}
 
 /** The cookie the web app writes when a person picks a language. */
 export const LOCALE_COOKIE = "theta_locale";
@@ -38,7 +47,7 @@ export function isLocale(value: unknown): value is Locale {
  * Greenlandic sentence is inflected ("aggustimi 2025-mi") and belongs in the
  * message, not here.
  */
-export const INTL_TAG: Record<Locale, string> = { da: "da-DK", en: "en-GB", kl: "da-DK" };
+export const INTL_TAG: Record<Locale, string> = { da: "da-DK", en: "en-GB", kl: "da-DK", pl: "pl-PL" };
 
 /** A moment, in the current locale, as Denmark's clock has it: "8. januar 2027 kl. 14.00". */
 export function formatWhen(at: Date): string {
@@ -104,8 +113,11 @@ export function defineMessages<T extends MessageShape>(messages: {
   en: NoInfer<T>;
   kl: NoInfer<T>;
   klPending?: readonly NoInfer<keyof T & string>[];
+  /** Polish: every key, so a Polish text never falls back to another language. */
+  pl: NoInfer<T>;
 }): Messages<T> {
-  const { klPending, ...sides } = messages;
+  const { klPending, pl, ...rest } = messages;
+  const sides = { ...rest, pl };
   if (!klPending?.length) return sides;
   // Greenlandic nobody has reviewed goes out in Danish (OSO-1646); the web's
   // `withKlPending` in next-app/lib/i18n/core.ts explains the rule.
@@ -124,7 +136,7 @@ const storage = new AsyncLocalStorage<() => Locale>();
 
 /** The locale of the current scope; Danish outside any. */
 export function currentLocale(): Locale {
-  return storage.getStore()?.() ?? DEFAULT_LOCALE;
+  return storage.getStore()?.() ?? fallbackLocale();
 }
 
 /**
@@ -132,7 +144,7 @@ export function currentLocale(): Locale {
  * Danish, so a caller can pass `recipient.locale` as it comes off the row.
  */
 export function withLocale<R>(locale: Locale | null | undefined, fn: () => R): R {
-  const fixed = locale ?? DEFAULT_LOCALE;
+  const fixed = locale ?? fallbackLocale();
   return storage.run(() => fixed, fn);
 }
 

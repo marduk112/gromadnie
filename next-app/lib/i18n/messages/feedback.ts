@@ -11,4 +11,7 @@ export default defineMessages({
   kl: {
     title: "Isummersorit",
   },
+  pl: {
+    title: "Podziel się opinią",
+  },
 });

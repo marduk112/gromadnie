@@ -21,4 +21,8 @@ export default defineMessages({
   klPending: [
     "foldIn", "foldOut",
   ],
+  pl: {
+    foldIn: (name) => `Zwiń podgrupy grupy ${name}`,
+    foldOut: (name) => `Rozwiń podgrupy grupy ${name}`,
+  },
 });

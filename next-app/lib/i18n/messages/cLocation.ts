@@ -14,4 +14,8 @@ export default defineMessages({
     clear: "Peeruk",
     searchPlaceholder: "Nunap immikkoortuanik, kommunimik imaluunniit allakkeriviup normuanik ujarlerit...",
   },
+  pl: {
+    clear: "Wyczyść",
+    searchPlaceholder: "Szukaj regionu, gminy lub kodu pocztowego…",
+  },
 });

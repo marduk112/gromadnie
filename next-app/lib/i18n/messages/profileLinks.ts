@@ -1,4 +1,5 @@
 import { defineMessages } from "../core";
+import { plural } from "../pl";
 
 /**
  * OSO-1290 — the links on a profile: the list on the web's profile and the
@@ -51,5 +52,20 @@ export default defineMessages({
     invalid: "Nittartakkap sumiiffia allaguk, assersuutigalugu assersuut.dk.",
     missing: "Linkip allassimaffia allaguk.",
     tooLong: "Linkip allassimaffia takivallaarpoq.",
+  },
+  pl: {
+    heading: "Linki",
+    intro: (n) => `Możesz dodać do ${plural(n, "linku", "linków", "linków")} prowadzących do innych miejsc, w których można Cię znaleźć.`,
+    urlOf: (n) => `Adres linku ${n}`,
+    labelOf: (n) => `Tytuł linku ${n}`,
+    urlPlaceholder: "example.com",
+    labelPlaceholder: "np. Mój blog",
+    labelColumn: "Tytuł (opcjonalnie)",
+    urlColumn: "Adres",
+    add: "+ Dodaj link",
+    remove: (n) => `Usuń link ${n}`,
+    invalid: "Wpisz adres strony, np. example.com.",
+    missing: "Wpisz adres tego linku.",
+    tooLong: "Adres jest za długi.",
   },
 });

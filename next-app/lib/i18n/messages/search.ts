@@ -1,4 +1,5 @@
 import { defineMessages, klCase } from "../core";
+import { plural } from "../pl";
 
 /** `/soeg`. */
 export default defineMessages({
@@ -59,5 +60,23 @@ export default defineMessages({
     scopedTo: (group) => `${klCase(group, "-mi", "-imi")} ujarlerit`,
     removeScope: (group) => `${klCase(group, "-mut", "-imut")} killilersuineq peeruk`,
     scopedPlaceholder: "Allagarsiussani pisussanilu ujarlerit...",
+  },
+  pl: {
+    title: "Szukaj",
+    fieldLabel: "Szukaj grup, postów, wydarzeń i osób",
+    loadingMore: "Wczytywanie…",
+    searching: "Wyszukiwanie…",
+    failed: "Coś poszło nie tak i nie wiemy dlaczego. Przepraszamy.",
+    showMoreResults: "Pokaż więcej wyników",
+    noResults: (query) => `Brak wyników dla „${query}”`,
+    resultCount: (n) => plural(n, "wynik", "wyniki", "wyników"),
+    filterLabel: "Pokaż",
+    filterAll: "Wszystko",
+    filterGroups: "Grupy",
+    filterPosts: "Posty",
+    filterEvents: "Wydarzenia",
+    scopedTo: (group) => `Szukaj w grupie ${group}`,
+    removeScope: (group) => `Nie ograniczaj wyszukiwania do grupy ${group}`,
+    scopedPlaceholder: "Szukaj postów i wydarzeń…",
   },
 });

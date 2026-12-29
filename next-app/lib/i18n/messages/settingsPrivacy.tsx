@@ -26,4 +26,10 @@ export default defineMessages({
     ),
     dataHeading: "Paasissutissaatitit",
   },
+  pl: {
+    title: "Prywatność – Ustawienia",
+    heading: "Prywatność",
+    intro: (link) => <>Przeczytaj, jak przetwarzamy Twoje dane, w {link("polityce prywatności Theta")}.</>,
+    dataHeading: "Twoje dane",
+  },
 });
