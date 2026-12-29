@@ -180,3 +180,18 @@ PUT /admin/users/{id}/features/{feature} added the new `organisations` enum valu
 # A report to Theta's staff: `staff_report`, the same way.
 GET /notifications added the new `staff_report` enum value to the `data/anyOf[subschema #1]/items/notificationType` response property for the response status `200`
 GET /notifications/{id} added the new `staff_report` enum value to the `data/notificationType` response property for the response status `200`
+# Gromadnie: Polish is a new `Locale`. The web ships with the backend that sends it, and upstream's
+# app is not released against this fork.
+POST /event-signups/redeem added the new `pl` enum value to the `data/user/locale/anyOf[#/components/schemas/Locale]` response property for the response status `200`
+POST /group-creation-requests/redeem added the new `pl` enum value to the `data/user/locale/anyOf[#/components/schemas/Locale]` response property for the response status `200`
+POST /group-creation-requests/redeem-code added the new `pl` enum value to the `data/user/locale/anyOf[#/components/schemas/Locale]` response property for the response status `200`
+POST /login-codes/redeem added the new `pl` enum value to the `data/user/locale/anyOf[#/components/schemas/Locale]` response property for the response status `200`
+POST /login-links/redeem added the new `pl` enum value to the `data/user/locale/anyOf[#/components/schemas/Locale]` response property for the response status `200`
+GET /me added the new `pl` enum value to the `data/anyOf[#/components/schemas/Me]/locale/anyOf[#/components/schemas/Locale]` response property for the response status `200`
+PATCH /me added the new `pl` enum value to the `data/locale/anyOf[#/components/schemas/Locale]` response property for the response status `200`
+POST /me/email-change/confirm added the new `pl` enum value to the `data/locale/anyOf[#/components/schemas/Locale]` response property for the response status `200`
+POST /password-resets/redeem added the new `pl` enum value to the `data/user/locale/anyOf[#/components/schemas/Locale]` response property for the response status `200`
+POST /registrations/activate added the new `pl` enum value to the `data/user/locale/anyOf[#/components/schemas/Locale]` response property for the response status `200`
+POST /sessions added the new `pl` enum value to the `data/user/locale/anyOf[#/components/schemas/Locale]` response property for the response status `201`
+POST /sessions/passkey added the new `pl` enum value to the `data/user/locale/anyOf[#/components/schemas/Locale]` response property for the response status `201`
+POST /signup-requests/redeem-code added the new `pl` enum value to the `data/user/locale/anyOf[#/components/schemas/Locale]` response property for the response status `200`
