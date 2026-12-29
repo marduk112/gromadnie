@@ -117,7 +117,7 @@ jobs:
         if: steps.base.outputs.exists == 'true'
         # Pinned by SHA (@main as of 2026-12-01): a moving third-party ref runs
         # whatever its owner pushes, on every PR. Bump deliberately.
-        uses: oasdiff/oasdiff-action/breaking@a3c563c3a5cd6a75eb8d9b24dad4206a8a4dc2a7
+        uses: oasdiff/oasdiff-action/breaking@3fe3c9d05cf99c7b9e85983096bba7cfada9d1d9
         with:
           base: origin/main:backend/openapi.json
           revision: backend/openapi.json
