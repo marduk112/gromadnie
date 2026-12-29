@@ -19,7 +19,7 @@ name: CI Mobile
 
 on:
   push:
-    branches: [main]
+    branches: [main, pl]
     paths:
       - 'mobile/**'
       - 'packages/api-client/**'

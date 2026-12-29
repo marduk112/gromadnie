@@ -16,7 +16,7 @@ name: CI Contract
 
 on:
   push:
-    branches: [main]
+    branches: [main, pl]
     paths:
       - 'backend/**'
       - 'packages/api-client/**'

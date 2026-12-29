@@ -23,6 +23,15 @@ describe("rebrandSides", () => {
     expect(sides.da.b(2)).toBe("2 på Nowa");
   });
 
+  it("leaves what a message function was given: a group may be called Theta", () => {
+    const sides = rebrandSides(
+      { da: { join: (name: string) => `Velkommen til ${name} på Theta`, all: (names: string[]) => names.join(", ") } },
+      "Nowa",
+    );
+    expect(sides.da.join("Theta Klubben")).toBe("Velkommen til Theta Klubben på Nowa");
+    expect(sides.da.all(["Theta", "The Band"])).toBe("Theta, The Band");
+  });
+
   it("changes nothing while the name is upstream's", () => {
     const sides = { da: { a: "Theta" } };
     expect(rebrandSides(sides, "Theta")).toBe(sides);

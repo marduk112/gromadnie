@@ -13,6 +13,17 @@ const NAME = /\bTheta/g;
 /** Polish declines it ("Thety", "w Thecie"); the new name is used in the one form. */
 const POLISH_NAME = /\bThe(?:ta|ty|tę|tą|to|cie)(?!\p{L})/gu;
 
+/**
+ * What a message function is GIVEN is people's own words (a group's name, a title), which keep their
+ * "Theta": an invisible joiner inside it hides it from the patterns above, and comes out again after.
+ */
+const JOINER = "\u2060";
+function shield(value: unknown): unknown {
+  if (typeof value === "string") return value.replace(/\bThe/g, `Th${JOINER}e`);
+  return Array.isArray(value) ? value.map(shield) : value;
+}
+const unshield = (text: string) => text.replaceAll(`Th${JOINER}e`, "The");
+
 export function rebrandText(text: string, locale: string, brand: string = BRAND): string {
   return (locale === "pl" ? text.replace(POLISH_NAME, brand) : text).replace(NAME, brand);
 }
@@ -22,15 +33,19 @@ export function rebrandSides<T extends Record<string, object>>(sides: T, brand: 
   if (brand === "Theta") return sides;
   const rename = (value: unknown, locale: string): unknown => {
     if (typeof value === "string") return rebrandText(value, locale, brand);
-    if (typeof value === "function") {
-      return (...args: unknown[]) => rename((value as (...a: unknown[]) => unknown)(...args), locale);
-    }
     return value;
+  };
+  const message = (value: unknown, locale: string): unknown => {
+    if (typeof value !== "function") return rename(value, locale);
+    return (...args: unknown[]) => {
+      const result = (value as (...a: unknown[]) => unknown)(...args.map(shield));
+      return typeof result === "string" ? unshield(rename(result, locale) as string) : result;
+    };
   };
   return Object.fromEntries(
     Object.entries(sides).map(([locale, side]) => [
       locale,
-      Object.fromEntries(Object.entries(side).map(([key, value]) => [key, rename(value, locale)])),
+      Object.fromEntries(Object.entries(side).map(([key, value]) => [key, message(value, locale)])),
     ]),
   ) as T;
 }

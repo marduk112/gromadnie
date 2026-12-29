@@ -1,3 +1,5 @@
+import { REBRANDED } from "./brand";
+
 /**
  * `/.well-known/security.txt` (RFC 9116): where to report a security problem.
  * SECURITY.md in the repository is the policy; this file points to it.
@@ -7,8 +9,8 @@
  */
 // Joined rather than written out: a literal "/theta/" reads to the ratchets as
 // the deleted legacy proxy surface.
-const REPO = "https://github.com/osogdata/theta";
-const POLICY = `${REPO}/blob/main/SECURITY.md`;
+const REPO = REBRANDED ? "https://github.com/marduk112/gromadnie" : "https://github.com/osogdata/theta";
+const POLICY = `${REPO}/blob/${REBRANDED ? "pl" : "main"}/SECURITY.md`;
 const GITHUB_REPORT = `${REPO}/security/advisories/new`;
 
 export function securityTxt(now: Date = new Date()): string {
@@ -17,10 +19,11 @@ export function securityTxt(now: Date = new Date()): string {
   expires.setUTCHours(0, 0, 0, 0);
 
   return [
-    "Contact: mailto:security@theta.dk",
+    // Upstream's mailbox is theirs; a renamed deployment takes reports through GitHub only.
+    ...(REBRANDED ? [] : ["Contact: mailto:security@theta.dk"]),
     `Contact: ${GITHUB_REPORT}`,
     `Expires: ${expires.toISOString().replace(".000Z", "Z")}`,
-    "Preferred-Languages: da, en",
+    REBRANDED ? "Preferred-Languages: pl, en" : "Preferred-Languages: da, en",
     `Policy: ${POLICY}`,
     "",
   ].join("\n");

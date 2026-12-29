@@ -1,0 +1,71 @@
+name: Upstream check
+
+# OURS, not upstream's. Once a week: can osogdata/theta's newest main still be merged into `pl`,
+# with the Polish texts wired back in and both projects typechecking? It pushes nothing; a red run
+# (GitHub mails about it) means the merge needs a person.
+
+on:
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  merge:
+    name: Merge upstream
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: pl
+          fetch-depth: 0
+
+      - name: Merge upstream/main
+        id: merge
+        run: |
+          git config user.name "upstream-check"
+          git config user.email "upstream-check@users.noreply.github.com"
+          git fetch --quiet https://github.com/osogdata/theta.git main
+          if git merge-base --is-ancestor FETCH_HEAD HEAD; then
+            echo "Nothing new upstream." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          echo "new=true" >> "$GITHUB_OUTPUT"
+          echo "$(git rev-list --count HEAD..FETCH_HEAD) new commits upstream." >> "$GITHUB_STEP_SUMMARY"
+          if ! git merge --no-edit FETCH_HEAD; then
+            # A messages module is resolved by taking theirs: pl-wire puts our two lines back.
+            git diff --name-only --diff-filter=U | { grep -E '(/messages/[^/]+|/messages)\.tsx?$' || true; } |
+              while read -r file; do git checkout --theirs -- "$file" && git add -- "$file"; done
+            left="$(git diff --name-only --diff-filter=U)"
+            if [ -n "$left" ]; then
+              printf 'Conflicts to resolve by hand:\n%s\n' "$left" | tee -a "$GITHUB_STEP_SUMMARY"
+              exit 1
+            fi
+          fi
+          node scripts/pl-wire.mjs
+
+      - if: steps.merge.outputs.new == 'true'
+        uses: pnpm/action-setup@v6
+        with:
+          package_json_file: next-app/package.json
+
+      - if: steps.merge.outputs.new == 'true'
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Typecheck web
+        if: steps.merge.outputs.new == 'true'
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm --dir next-app exec tsc --noEmit -p .
+
+      - name: Typecheck backend
+        if: steps.merge.outputs.new == 'true'
+        working-directory: backend
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm typecheck

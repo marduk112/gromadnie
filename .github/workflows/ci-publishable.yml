@@ -15,7 +15,7 @@ name: CI Publishable
 
 on:
   push:
-    branches: [main]
+    branches: [main, pl]
   pull_request:
   workflow_dispatch:
 
