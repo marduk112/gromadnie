@@ -1,8 +1,10 @@
+import pl from "./pl/post";
 import type { MenuKey, Moderation } from "../../post/PostMenu";
 import { defineMessages, klCase } from "../core";
 
 /** A post: its card, menu, media, polls, reactions and comment rows. */
 export default defineMessages({
+  pl,
   da: {
     /** The ⋮ rows; Gem opslag's two are bookmarks.ts's (`bookmarkLabel`). */
     menu: (key: Exclude<MenuKey, "bookmark" | "unbookmark">): string =>

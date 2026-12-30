@@ -30,6 +30,7 @@ import { useToast } from "../src/ui/Toast";
 import { useShell } from "../src/shell/Shell";
 import { FAQ_PATH, SUPPORT_EMAIL, USER_GUIDE_PATH } from "../../next-app/lib/support";
 import { Ionicons } from "../src/ui/icons";
+import { HAS_FAQ } from "../../next-app/lib/brand";
 
 // Speech for a transcriber, not music: mono at 64 kbps, half the preset's bytes.
 const MEMO = { ...RecordingPresets.HIGH_QUALITY, numberOfChannels: 1, bitRate: 64000 };
@@ -231,7 +232,7 @@ export default function Feedback() {
               support desk. */}
           <Text style={[styles.help, { color: t.muted }]}>
             {tm.help(
-              <Text key="faq" accessibilityRole="link" style={{ color: t.link, textDecorationLine: "underline" }} onPress={() => leaveFor(FAQ_PATH)}>{tm.faqLink}</Text>,
+              <Text key="faq" accessibilityRole="link" style={{ color: t.link, textDecorationLine: "underline" }} onPress={() => leaveFor(HAS_FAQ ? FAQ_PATH : USER_GUIDE_PATH)}>{tm.faqLink}</Text>,
               <Text key="guide" accessibilityRole="link" style={{ color: t.link, textDecorationLine: "underline" }} onPress={() => leaveFor(USER_GUIDE_PATH)}>{tm.guideLink}</Text>,
               <Text key="mail" accessibilityRole="link" style={{ color: t.link, textDecorationLine: "underline" }} onPress={() => void Linking.openURL(`mailto:${SUPPORT_EMAIL}`)}>{SUPPORT_EMAIL}</Text>,
             )}

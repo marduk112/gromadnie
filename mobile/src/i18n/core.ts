@@ -10,12 +10,19 @@
  * No React here, so a helper outside a component can use `translate`.
  */
 
+import { BRAND, rebrandSides } from "../../../next-app/lib/brand";
+
 import { tagForCapture } from "./capture";
 
-export const LOCALES = ["da", "en", "kl"] as const;
+export const LOCALES = ["da", "en", "kl", "pl"] as const;
 export type Locale = (typeof LOCALES)[number];
 
 export const DEFAULT_LOCALE: Locale = "da";
+
+/** The language before anybody chooses one, as the web's: `EXPO_PUBLIC_THETA_DEFAULT_LOCALE` (e.g. "pl"). */
+export const UI_DEFAULT_LOCALE: Locale =
+  (LOCALES as readonly string[]).find((l): l is Locale => l === process.env.EXPO_PUBLIC_THETA_DEFAULT_LOCALE) ??
+  DEFAULT_LOCALE;
 
 export function isLocale(value: unknown): value is Locale {
   return (LOCALES as readonly unknown[]).includes(value);
@@ -29,7 +36,7 @@ export function isLocale(value: unknown): value is Locale {
  * is the Danish one ("2. okt. 2026", Naja 2026-10-08); only a month inflected
  * inside a sentence ("aggustimi") comes from a hand-written table (`messages/time.ts`).
  */
-export const INTL_TAG: Record<Locale, string> = { da: "da-DK", en: "en-GB", kl: "da-DK" };
+export const INTL_TAG: Record<Locale, string> = { da: "da-DK", en: "en-GB", kl: "da-DK", pl: "pl-PL" };
 
 type MessageValue = string | ((...args: any[]) => unknown);
 export type MessageShape = { readonly [key: string]: MessageValue };
@@ -40,11 +47,12 @@ export function defineMessages<T extends MessageShape>(messages: {
   da: T;
   en: NoInfer<T>;
   kl: NoInfer<T>;
+  pl: NoInfer<T>;
   klPending?: readonly NoInfer<keyof T & string>[];
 }): Messages<T> {
   // A capture build photographs the drafts: the screenshots are what the translator reviews.
-  if (process.env.EXPO_PUBLIC_I18N_CAPTURE === "1") return tagForCapture({ da: messages.da, en: messages.en, kl: messages.kl } as Messages<T>);
-  return withKlPending(messages) as Messages<T>;
+  if (process.env.EXPO_PUBLIC_I18N_CAPTURE === "1") return tagForCapture({ da: messages.da, en: messages.en, kl: messages.kl, pl: messages.pl } as Messages<T>);
+  return rebrandSides(withKlPending(messages) as Messages<T>, BRAND);
 }
 
 /**

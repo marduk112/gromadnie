@@ -1,3 +1,4 @@
+import pl from "./pl/eventForm";
 import { defineMessages } from "../core";
 
 /**
@@ -7,6 +8,7 @@ import { defineMessages } from "../core";
  * eventOrganizers, eventFaq, eventAttendanceAdmin, cCalendar).
  */
 export default defineMessages({
+  pl,
   da: {
     /** A date or time row with nothing picked yet. */
     choose: "Vælg",

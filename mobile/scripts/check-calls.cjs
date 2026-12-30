@@ -451,7 +451,8 @@ test("CallsSwitch shows the debug row only with debugTools", () => {
 });
 
 // ---- Task 7: the RN touch points (call items, the header, the inbox line, buildRows) ----
-const { default: callsMessages } = load("src/i18n/messages/calls.ts", { "../core": { defineMessages: (m) => m } });
+// OURS: the module now imports its Polish side, which needs no more than a plural here.
+const { default: callsMessages } = load("src/i18n/messages/calls.ts", { "../core": { defineMessages: (m) => m }, "./pl/calls": { default: {} } });
 const T = callsMessages.da;
 const { callItemText, callPreview, joinedNames } = load("src/experiments/calls/callItemText.ts", {});
 const direct = (o) => ({ id: 1, kind: "direct", media: "audio", state: "ended", endReason: "completed", createdBy: 7, participantCount: 0, joined: false, ...o });

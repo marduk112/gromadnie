@@ -34,6 +34,8 @@ import { TextField } from "../ui/TextField";
 import { SYSTEM_SAYS_COPIED, useToast } from "../ui/Toast";
 import { useTheme } from "../ui/theme";
 import type { AccountProof, FactorAdded } from "./api";
+import { BRAND, HAS_MITID } from "../../../next-app/lib/brand";
+import brandPitch from "../../../next-app/lib/i18n/messages/brandPitch";
 
 const wordmark = require("../../assets/wordmark.png");
 
@@ -816,7 +818,7 @@ export function OfferPage({ intro, noLabel, onYes, onNo, inScreen = false }: { i
       contentContainerStyle={[styles.page, styles.offer, inScreen ? { paddingTop: 24, paddingBottom: dockSpace + 24 } : { paddingTop: insets.top + 24, paddingBottom: insets.bottom + 24 }]}
     >
       {!inScreen && (
-        <Image accessibilityIgnoresInvertColors source={wordmark} style={styles.wordmark} contentFit="contain" accessibilityLabel="Theta" accessibilityRole="image" />
+        <Image accessibilityIgnoresInvertColors source={wordmark} style={styles.wordmark} contentFit="contain" accessibilityLabel={BRAND} accessibilityRole="image" />
       )}
       <Titled heading={tm.offerHeading} intro={intro} />
       <OfferPoints />
@@ -831,10 +833,11 @@ export function OfferPage({ intro, noLabel, onYes, onNo, inScreen = false }: { i
 function OfferPoints() {
   const t = useTheme();
   const tm = useT(m);
+  const own = useT(brandPitch);
   const [unlock] = useState(() => (passkeysAvailable() ? biometry() : null));
   return (
     <View style={styles.methods}>
-      {[tm.offerPoint1, tm.offerPoint2(unlock, passkeysAvailable()), tm.offerPoint3].map((point) => (
+      {[tm.offerPoint1, tm.offerPoint2(unlock, passkeysAvailable()), HAS_MITID ? tm.offerPoint3 : own.offerLost].map((point) => (
         <View key={point} style={styles.method}>
           <Ionicons name="checkmark-circle" size={20} color={t.green} />
           <Text style={[styles.methodText, { color: t.text }]}>{point}</Text>

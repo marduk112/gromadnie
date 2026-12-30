@@ -28,6 +28,7 @@ import { CARD_INSET, GUTTER } from "../ui/layout";
 import { mediaUrl } from "../ui/mediaUrl";
 import { Text } from "../ui/Text";
 import type { Theme } from "../ui/theme";
+import { HAS_MITID } from "../../../next-app/lib/brand";
 
 /**
  * A NEW MEMBER'S TWO WELCOME POSTS — the web's components/WelcomePosts.tsx
@@ -98,7 +99,7 @@ function WelcomePost({ t, profile, at }: { t: Theme; profile: UserProfile; at: s
       <Text accessibilityRole="header" style={[styles.title, { color: t.text }]}>{tw.welcomeTitle}</Text>
       <Text style={[styles.body, { color: t.text }]}>{tw.welcomeHello(profile.firstName?.trim() || null)}</Text>
       {/* A post's words stay as they were written: only the boxes under them follow the member. */}
-      <Text style={[styles.body, { color: t.text }]}>{tw.welcomeMitid}</Text>
+      {HAS_MITID && <Text style={[styles.body, { color: t.text }]}>{tw.welcomeMitid}</Text>}
       <View style={styles.boxes}>
         <ProfileCard t={t} profile={profile} />
         {!verified && <MitidAsk t={t} />}

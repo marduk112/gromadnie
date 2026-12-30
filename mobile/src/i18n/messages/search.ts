@@ -1,3 +1,4 @@
+import pl from "./pl/search";
 import { defineMessages, klCase } from "../core";
 
 /**
@@ -8,6 +9,7 @@ import { defineMessages, klCase } from "../core";
  * review's records still match.
  */
 export default defineMessages({
+  pl,
   da: {
     title: "Søg",
     pill: "Søg i Theta",

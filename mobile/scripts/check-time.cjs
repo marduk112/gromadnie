@@ -23,6 +23,14 @@ for (const f of [
   "mobile/src/experiments/calls/callItemText.ts",
   "next-app/lib/emoji/categories.ts",
   "next-app/lib/joinList.ts",
+  "next-app/lib/brand.ts",
+  // OURS: the Polish side of the modules above.
+  "mobile/src/i18n/pl.ts",
+  "next-app/lib/i18n/pl.ts",
+  "mobile/src/i18n/messages/pl/common.ts",
+  "mobile/src/i18n/messages/pl/dm.ts",
+  "mobile/src/i18n/messages/pl/time.ts",
+  "mobile/src/i18n/messages/pl/calls.ts",
 ]) {
   const js = ts.transpileModule(fs.readFileSync(path.join("..", f), "utf8"), {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },

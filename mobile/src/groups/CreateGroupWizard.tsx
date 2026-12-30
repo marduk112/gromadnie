@@ -52,6 +52,7 @@ import {
   type Texts,
 } from "./createGroupParts";
 import { ChoiceCard, Help, Label, LinkedText, TickRow, WarnNotice, formStyles } from "./formLook";
+import { HAS_DANISH_GEO } from "../../../next-app/lib/brand";
 
 /**
  * TRIN FOR TRIN (OSO-1174), as the web's on a phone: one card —
@@ -151,7 +152,7 @@ export function CreateGroupWizard({
     { label: tm.summaryName, value: d.name.trim() || tm.nameMissingValue, step: "name" },
     { label: tm.coverImage, value: d.cover || d.coverUploading ? tm.coverChosen : tm.coverNone, step: "name" },
     { label: tm.privacy, value: privacyText(tm, fields), step: "privacy" },
-    { label: tm.location, value: placeText ?? tm.locationNone, step: "location" },
+    ...(HAS_DANISH_GEO ? [{ label: tm.location, value: placeText ?? tm.locationNone, step: "location" as const }] : []),
     { label: tm.groupChat, value: fields.chat ? tm.yes : tm.no, step: "chat" },
     { label: tm.stepSubGroup, value: namedSubGroups(fields).join(", ") || tm.subGroupNone, step: "subGroup" },
     { label: tm.stepTabs, value: tabsText(tm, fields), step: "tabs" },

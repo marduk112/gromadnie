@@ -1,7 +1,9 @@
+import pl from "./pl/common";
 import { defineMessages } from "../core";
 
 /** The words every screen uses. */
 export default defineMessages({
+  pl,
   da: {
     cancel: "Annullér",
     clearSearch: "Ryd søgning",

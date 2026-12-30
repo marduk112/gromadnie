@@ -32,6 +32,7 @@ import groupReportMessages, { GROUP_REPORT_REASONS } from "../i18n/messages/grou
 import { noRetryOn404 } from "../group/hooks";
 import illegalMessages, { ILLEGAL_CONTENT_CATEGORIES, type IllegalContentCategory } from "../i18n/messages/illegalReport";
 import { markFiled, openRoutes, wasFiled, type ReportRoute, type ReportRoutes } from "./routes";
+import { BRAND } from "../../../next-app/lib/brand";
 
 /** Whether an illegal-content report may be sent: a category, and words with "Andet ulovligt". */
 const illegalReady = (category: IllegalContentCategory | null, text: string) =>
@@ -467,7 +468,7 @@ function PersonReport({
           {toStaff && (
             // Information, not a choice.
             <Section title={tm.reportGoesTo}>
-              <ValueRow label="Theta" icon="shield-checkmark-outline" />
+              <ValueRow label={BRAND} icon="shield-checkmark-outline" />
             </Section>
           )}
           {chosen === "illegal" && <CategoryChoice value={pickedCategory} onChange={setCategory} />}

@@ -1,3 +1,4 @@
+import pl from "./pl/eventFilters";
 import type { EventSort, TimeChoice } from "../../events/filters";
 import { defineMessages } from "../core";
 
@@ -70,6 +71,7 @@ const da = {
 };
 
 export default defineMessages({
+  pl,
   da,
   en: {
     place: "Place",

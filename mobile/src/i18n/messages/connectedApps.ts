@@ -1,3 +1,4 @@
+import pl from "./pl/connectedApps";
 import { defineMessages } from "../core";
 
 /**
@@ -11,6 +12,7 @@ import { defineMessages } from "../core";
  * Nothing here names an app: its name comes from the API.
  */
 export default defineMessages({
+  pl,
   da: {
     via: (app: string) => `via ${app}`,
     viaTitle: (app: string) => `Skrevet via ${app}`,

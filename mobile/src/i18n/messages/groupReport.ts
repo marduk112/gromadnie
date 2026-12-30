@@ -1,3 +1,4 @@
+import pl from "./pl/groupReport";
 import type { components } from "@theta/api-client";
 import { defineMessages } from "../core";
 
@@ -31,6 +32,7 @@ const REASON_KL: Record<GroupReportReason, string> = {
  * receipt. The web's `groupReport` messages, word for word.
  */
 export default defineMessages({
+  pl,
   da: {
     reportGroup: "Anmeld gruppe",
     shareGroup: "Del gruppe",

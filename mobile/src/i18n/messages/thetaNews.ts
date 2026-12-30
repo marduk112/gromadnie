@@ -1,3 +1,4 @@
+import pl from "./pl/thetaNews";
 import { defineMessages } from "../core";
 
 /**
@@ -6,6 +7,7 @@ import { defineMessages } from "../core";
  * Indstillinger › Notifikationer). The web's Danish, word for word.
  */
 export default defineMessages({
+  pl,
   da: {
     /** The index's title, and the switches' heading in Notifikationer. */
     title: "Nyheder fra Theta",

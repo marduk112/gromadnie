@@ -78,6 +78,7 @@ import {
 } from "./formRules";
 import { MarkdownField } from "./MarkdownField";
 import { sayOnIos } from "../ui/LiveText";
+import { HAS_DANISH_GEO } from "../../../next-app/lib/brand";
 
 /**
  * THE EVENT FORM, NATIVE (OSO-1268): the web's EventComposer
@@ -606,17 +607,22 @@ export function EventForm({ editEvent, section, draft, defaultGroupId }: { editE
     <>
       <Section footer={pinError}>
         <FieldRow label={tm.placeNameLabel} value={form.location} onChangeText={(location) => set({ location })} placeholder={tm.placeNamePlaceholder} />
-        <Pressable
-          onPress={() => pickPin(form.point, onPin)}
-          accessibilityRole="button"
-          accessibilityLabel={`${tp.searchLabel}, ${addressText}`}
-          style={({ pressed }) => [styles.address, pressed && { backgroundColor: t.surface2 }]}
-        >
-          <Ionicons name="location-outline" size={20} color={t.primary} />
-          <Text style={{ flex: 1, color: form.point ? t.text : t.placeholder, fontSize: 16 }}>{addressText}</Text>
-          <Ionicons name="chevron-forward" size={18} color={t.subtle} />
-        </Pressable>
-        {form.point ? <PinMapStill point={form.point} onPress={() => pickPin(form.point, onPin)} style={styles.map} /> : null}
+        {/* No Danish geography: the place is its typed name, as the web's PlaceField. */}
+        {HAS_DANISH_GEO && (
+          <>
+            <Pressable
+              onPress={() => pickPin(form.point, onPin)}
+              accessibilityRole="button"
+              accessibilityLabel={`${tp.searchLabel}, ${addressText}`}
+              style={({ pressed }) => [styles.address, pressed && { backgroundColor: t.surface2 }]}
+            >
+              <Ionicons name="location-outline" size={20} color={t.primary} />
+              <Text style={{ flex: 1, color: form.point ? t.text : t.placeholder, fontSize: 16 }}>{addressText}</Text>
+              <Ionicons name="chevron-forward" size={18} color={t.subtle} />
+            </Pressable>
+            {form.point ? <PinMapStill point={form.point} onPress={() => pickPin(form.point, onPin)} style={styles.map} /> : null}
+          </>
+        )}
       </Section>
       {linkShown ? (
         <Section>

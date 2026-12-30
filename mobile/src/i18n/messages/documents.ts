@@ -1,7 +1,9 @@
+import pl from "./pl/documents";
 import { defineMessages, klCase } from "../core";
 
 /** A group's Dokumenter tab and a document's own page (src/documents). Sizes and dates come from next-app/lib/documents. */
 export default defineMessages({
+  pl,
   da: {
     /** The file-type square's text when a file has no extension. */
     fileFallback: "FIL",

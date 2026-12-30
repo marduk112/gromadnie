@@ -35,6 +35,7 @@ const LANGUAGE_LABEL = {
   da: "languageDanish",
   en: "languageEnglish",
   kl: "languageGreenlandic",
+  pl: "languagePolish",
 } as const satisfies Record<Locale, keyof (typeof m)["da"]>;
 const LANGUAGES = LOCALES.map((value) => ({ value, label: LANGUAGE_LABEL[value] }));
 

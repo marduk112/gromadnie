@@ -1,3 +1,4 @@
+import pl from "./pl/auth";
 import { isValidElement, type ReactNode } from "react";
 
 import type { LoginError, SignedOutNotice } from "../../auth/AuthProvider";
@@ -17,6 +18,7 @@ function klEnding(value: ReactNode, afterVowel: string, afterConsonant: string):
 }
 
 export default defineMessages({
+  pl,
   da: {
     email: "E-mail",
     password: "Adgangskode",

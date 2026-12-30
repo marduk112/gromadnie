@@ -1,7 +1,9 @@
+import pl from "./pl/comments";
 import { defineMessages, klCase } from "../core";
 
 /** The post screen's comment box, and the mention and link-preview pieces it shares with the post composer. */
 export default defineMessages({
+  pl,
   da: {
     loadFailed: "Kommentaren kunne ikke hentes. Prøv igen.",
     saveFailed: "Kommentaren kunne ikke gemmes. Prøv igen.",

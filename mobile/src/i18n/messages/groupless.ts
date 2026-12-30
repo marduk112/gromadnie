@@ -1,3 +1,4 @@
+import pl from "./pl/groupless";
 import { defineMessages, klCase } from "../core";
 
 /**
@@ -7,6 +8,7 @@ import { defineMessages, klCase } from "../core";
  * what a removed person sees instead of the answer button.
  */
 export default defineMessages({
+  pl,
   da: {
     eventType: "Begivenhedstype",
     personal: "Personlig",

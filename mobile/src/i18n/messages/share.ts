@@ -1,7 +1,9 @@
+import pl from "./pl/share";
 import { defineMessages, klCase } from "../core";
 
 /** "Del i Theta" (OSO-1585, src/share): pictures and videos shared to Theta from another app. */
 export default defineMessages({
+  pl,
   da: {
     title: "Del i Theta",
     /** Under the shared pictures: what the page asks. */

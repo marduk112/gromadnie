@@ -1,7 +1,9 @@
+import pl from "./pl/notifications";
 import { defineMessages } from "../core";
 
 /** The Notifikationer tab. */
 export default defineMessages({
+  pl,
   da: {
     title: "Notifikationer",
     settings: "Indstillinger for notifikationer",

@@ -1,3 +1,4 @@
+import pl from "./pl/groupFollow";
 import { defineMessages } from "../core";
 
 /**
@@ -5,6 +6,7 @@ import { defineMessages } from "../core";
  * side menu's Følger section and the feed card's small "Følger".
  */
 export default defineMessages({
+  pl,
   da: {
     follow: "Følg gruppen",
     unfollow: "Stop med at følge",

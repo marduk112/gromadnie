@@ -2,11 +2,12 @@
  * Polish plural forms: 1 grupa, 2 grupy, 5 grup.
  * `plural(n, "grupa", "grupy", "grup")` returns "5 grup"; `pluralWord` returns the word alone.
  */
-const forms = new Intl.PluralRules("pl-PL");
-
+// Not `Intl.PluralRules`: the phone app imports these dictionaries, and its engine (Hermes) has none.
 export function pluralWord(n: number, one: string, few: string, many: string): string {
-  const form = forms.select(n);
-  return form === "one" ? one : form === "few" ? few : many;
+  const abs = Math.abs(n);
+  if (abs === 1) return one;
+  const tens = abs % 100;
+  return Number.isInteger(abs) && abs % 10 >= 2 && abs % 10 <= 4 && (tens < 12 || tens > 14) ? few : many;
 }
 
 export function plural(n: number, one: string, few: string, many: string): string {

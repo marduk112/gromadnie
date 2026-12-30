@@ -17,6 +17,7 @@ import { CARD_INSET, EDGE } from "./layout";
 import { Text } from "./Text";
 import { useContentWidth } from "../shell/sides";
 import { useShell } from "../shell/Shell";
+import { HAS_FAQ } from "../../../next-app/lib/brand";
 
 /**
  * GIV FEEDBACK, ON THE FEED ONLY (Niels, 2026-10-21; OSO-1085): the bulb,
@@ -103,7 +104,7 @@ export function useFeedbackMenu() {
   const { openPath } = useShell();
   return () =>
     sheet(undefined, [
-      { text: tq.title, icon: "faq", onPress: () => openPath(FAQ_PATH) },
+      ...(HAS_FAQ ? [{ text: tq.title, icon: "faq" as const, onPress: () => openPath(FAQ_PATH) }] : []),
       { text: tq.add, icon: "add", onPress: () => router.push(FEEDBACK) },
     ]);
 }

@@ -1,0 +1,26 @@
+const pl = {
+  title: "Powiadomienia",
+  settings: "Ustawienia powiadomień",
+  markAllRead: "Oznacz wszystkie jako przeczytane",
+  loading: "Wczytywanie powiadomień",
+  loadFailed: "Nie udało się wczytać powiadomień",
+  empty: "Nie masz jeszcze powiadomień",
+  showLabel: "Pokaż powiadomienia",
+  noUnread: "Brak nieprzeczytanych powiadomień",
+  loadingMore: "Wczytywanie kolejnych…",
+  delete: "Usuń powiadomienie",
+  showLess: "Pokazuj mniej takich",
+  categoryEverywhere: (category: string) => `${category} (wszędzie)`,
+  turnOffFor: "Wyłącz dla",
+  thisPost: (excerpt: string | null) => (excerpt ? `Ten post: „${excerpt}”` : "Ten post"),
+  theEvent: (title: string) => `Wydarzenie: ${title}`,
+  theGroup: (name: string) => `Grupa: ${name}`,
+  savedSeeAll: "Zapisano. Zobacz wszystkie ustawienia powiadomień",
+  optionsLoading: "Wczytywanie opcji…",
+  optionsLoadFailed: "Nie udało się wczytać opcji.",
+  nothingToOffer: "Dla tego powiadomienia nie ma już nic do wyłączenia.",
+  today: "Dzisiaj",
+  earlier: "Wcześniej",
+};
+
+export default pl;

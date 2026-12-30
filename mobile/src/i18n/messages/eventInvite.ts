@@ -1,3 +1,4 @@
+import pl from "./pl/eventInvite";
 import { defineMessages } from "../core";
 
 /**
@@ -58,6 +59,7 @@ const en: typeof da = {
 };
 
 export default defineMessages({
+  pl,
   da,
   // Spelled out as a block, not `en,`: scripts/check-i18n.cjs finds the English by its `  en: {` line.
   en: {

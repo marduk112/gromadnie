@@ -1,3 +1,4 @@
+import pl from "./pl/adminSettings";
 import { SETTINGS_DA } from "../../admin/settings/logic";
 import { defineMessages, klCase } from "../core";
 
@@ -7,6 +8,7 @@ import { defineMessages, klCase } from "../core";
  * the tabs' names come from src/admin/settings/logic.ts, whose Danish they are.
  */
 export default defineMessages({
+  pl,
   da: {
     ...SETTINGS_DA,
     // parts.tsx

@@ -1,3 +1,4 @@
+import pl from "./pl/time";
 import { defineMessages } from "../core";
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -11,6 +12,7 @@ const KL_DAYS = ["sapaat", "ataasinngorneq", "marlunngorneq", "pingasunngorneq",
 
 /** The app's own short dates and clocks (src/dm/format.ts), written out per language. */
 export default defineMessages({
+  pl,
   da: {
     clock: (d: Date) => `${pad(d.getHours())}.${pad(d.getMinutes())}`,
     /** "3. sep.", with the year when it is not this one. */

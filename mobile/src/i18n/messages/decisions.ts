@@ -1,9 +1,11 @@
+import pl from "./pl/decisions";
 import { defineMessages } from "../core";
 
 type Removal = "hidden" | "deleted" | null;
 
 /** `/afgoerelser/[id]`: why a post or comment of yours was removed (src/notifications/DecisionScreen; the web's next-app/lib/i18n/messages/decisions.tsx). */
 export default defineMessages({
+  pl,
   da: {
     title: "Afgørelse",
     /** The same words as the notification's sentence — see the web's `DecisionClient`. */

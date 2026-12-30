@@ -1,3 +1,5 @@
+import { REBRANDED } from "./brand";
+
 /**
  * APP LINKS (OSO-1010): the paths a link to app.theta.dk opens in the native
  * app instead of the browser, when the app is installed — a notification
@@ -89,7 +91,10 @@ export function requestHost(request: Request): string | null {
 /** The two files differ by host: a cache in front must keep them apart. */
 export const PER_HOST = { Vary: "Host, X-Forwarded-Host" };
 
+// Under another name the ids below are somebody else's app: it gets neither our passwords nor our
+// links. Ours go here once there is an Apple team and a signing certificate.
 export function appleAppSiteAssociation(world: SiteWorld = "real") {
+  if (REBRANDED) return { webcredentials: { apps: [] }, applinks: { details: [] } };
   return {
     // Passwords saved for this site are offered in the app's login, and the
     // other way round. iOS needs both halves: the app claims the site
@@ -133,6 +138,7 @@ const ANDROID_DEV_CERT_SHA256 = "F3:8F:17:1E:00:F6:38:1E:07:11:F2:8B:A9:52:EC:18
  * to those hosts.
  */
 export function assetLinks(world: SiteWorld = "real") {
+  if (REBRANDED) return [];
   const logins = "delegate_permission/common.get_login_creds";
   return [
     {

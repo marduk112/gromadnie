@@ -1,7 +1,9 @@
+import pl from "./pl/settings";
 import { defineMessages, klCase } from "../core";
 
 /** Indstillinger: the list, Udseende, Konto, Skift adgangskode and Slet konto (src/settings). */
 export default defineMessages({
+  pl,
   da: {
     title: "Indstillinger",
     opensProfile: "Åbner din profil",
@@ -55,6 +57,7 @@ export default defineMessages({
     languageDanish: "Dansk",
     languageEnglish: "English",
     languageGreenlandic: "Kalaallisut",
+    languagePolish: "Polski",
 
     profileHeading: "Profiloplysninger",
     changeEmail: "Skift e-mailadresse",
@@ -176,6 +179,7 @@ export default defineMessages({
     languageDanish: "Dansk",
     languageEnglish: "English",
     languageGreenlandic: "Kalaallisut",
+    languagePolish: "Polski",
 
     profileHeading: "Profile details",
     changeEmail: "Change email address",
@@ -299,6 +303,7 @@ export default defineMessages({
     languageDanish: "Dansk",
     languageEnglish: "English",
     languageGreenlandic: "Kalaallisut",
+    languagePolish: "Polski",
 
     profileHeading: "Profili pillugu paasissutissat",
     changeEmail: "E-mailit taarseruk",

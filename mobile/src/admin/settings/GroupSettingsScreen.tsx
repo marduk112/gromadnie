@@ -40,6 +40,7 @@ import { WhoSection, useWhoSwitch } from "./TreeScreens";
 import { directParent, isSubGroup, mayHaveSubGroups } from "../../group/subgroups";
 import { whoOf } from "../../../../next-app/lib/subGroupWho";
 import tree from "../../i18n/messages/subgroups";
+import { HAS_DANISH_GEO } from "../../../../next-app/lib/brand";
 
 /**
  * Gruppeindstillinger (next-app/app/grupper/[slug]/admin/indstillinger/page.tsx)
@@ -120,13 +121,13 @@ export function GroupSettingsScreen({ slug }: { slug: string }) {
         />
       </Section>
       {coverChange.modal}
-      <Section title={tw.sectionGroupInfo} footer={refused ?? tp.placeHelp}>
+      <Section title={tw.sectionGroupInfo} footer={refused ?? (HAS_DANISH_GEO ? tp.placeHelp : undefined)}>
         <NavRow label={tm.name} value={group.name} onPress={() => push("indstillinger-navn")} />
         {/* What the description reads as, not its first line of markdown (OSO-1226). */}
         <NavRow label={tm.about} value={plainText(group.descriptionBlocks).split("\n")[0] ?? ""} valueLines={2} onPress={() => push("indstillinger-om")} />
         {/* OSO-594: the group's own cards under Om. */}
         <NavRow label={tm.cards} value={`${group.sidebarCards?.length ?? 0}/${MAX_CARDS}`} onPress={() => push("indstillinger-kort")} />
-        <PlaceRow place={place} onPick={savePlace} />
+        {HAS_DANISH_GEO && <PlaceRow place={place} onPick={savePlace} />}
       </Section>
 
       {/* D17 (OSO-1452): a sub-group answers "Hvem kan finde og blive medlem?", which sets who it is for AND its level; a top-level group keeps Synlighed. */}

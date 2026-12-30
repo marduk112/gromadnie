@@ -1,7 +1,7 @@
 /**
  * Writes modules/theta-calls/ios/Resources/CallStrings.json and the identical
  * modules/theta-calls/android/src/main/assets/CallStrings.json from
- * src/i18n/messages/callsNative.ts (R4): { da, en, kl }, keys sorted, with
+ * src/i18n/messages/callsNative.ts (R4): { da, en, kl, pl }, keys sorted, with
  * klPending applied as `defineMessages` does. `--check` exits 1 when the
  * committed file (either) differs. From mobile/:
  *
@@ -35,11 +35,16 @@ function load(file, map = {}) {
   }
 }
 
-const core = load("src/i18n/core.ts", { "./capture": { tagForCapture: (m) => m } });
-const messages = load("src/i18n/messages/callsNative.ts", { "../core": core }).default;
+// OURS: the committed .env names this deployment, and core.ts renames the strings by it.
+if (fs.existsSync(".env")) process.loadEnvFile(".env");
+const brand = load("../next-app/lib/brand.ts");
+const core = load("src/i18n/core.ts", { "./capture": { tagForCapture: (m) => m }, "../../../next-app/lib/brand": brand });
+const words = load("src/i18n/pl.ts", { "../../../next-app/lib/i18n/pl": load("../next-app/lib/i18n/pl.ts") });
+const pl = load("src/i18n/messages/pl/callsNative.ts", { "../../pl": words });
+const messages = load("src/i18n/messages/callsNative.ts", { "../core": core, "./pl/callsNative": pl }).default;
 
 const sorted = (o) => Object.fromEntries(Object.keys(o).sort().map((k) => [k, o[k]]));
-const json = JSON.stringify({ da: sorted(messages.da), en: sorted(messages.en), kl: sorted(messages.kl) }, null, 2) + "\n";
+const json = JSON.stringify({ da: sorted(messages.da), en: sorted(messages.en), kl: sorted(messages.kl), pl: sorted(messages.pl) }, null, 2) + "\n";
 const files = ["modules/theta-calls/ios/Resources/CallStrings.json", "modules/theta-calls/android/src/main/assets/CallStrings.json"].map((f) => path.resolve(f));
 
 if (process.argv.includes("--check")) {

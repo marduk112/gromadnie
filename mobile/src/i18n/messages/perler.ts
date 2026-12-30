@@ -1,3 +1,4 @@
+import pl from "./pl/perler";
 import { defineMessages } from "../core";
 
 /**
@@ -7,6 +8,7 @@ import { defineMessages } from "../core";
  * The Greenlandic waits for the translator's review, like cPerler's.
  */
 export default defineMessages({
+  pl,
   da: {
     boardHint: "Tryk på en pind for at sætte en perle. Vil du hellere vælge et billede, så gå tilbage og upload et.",
   },

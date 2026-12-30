@@ -40,6 +40,8 @@ import twoStepMessages from "../i18n/messages/twoStep";
 import { APP_STORE_URL, PLAY_STORE_URL } from "../../../next-app/lib/getTheApp";
 import { codeStillGood, loginCodeKey, type SentCode } from "../../../next-app/lib/codeStillGood";
 import { SUPPORT_EMAIL } from "../../../next-app/lib/support";
+import { BRAND, HAS_APPS } from "../../../next-app/lib/brand";
+import { SourceLink } from "../ui/SourceLink";
 
 /** Opret konto's "Send igen" waits this long after each mail, as the web's (app/login/opret-konto). */
 const RESEND_COOLDOWN_MS = 60_000;
@@ -588,7 +590,7 @@ export function LoginScreen() {
   const errorLine = error && (
     <>
       <Text style={[styles.error, { color: t.danger, backgroundColor: t.dangerBg }]}>{errorText(error)}</Text>
-      {error === "appUpdateRequired" && (
+      {HAS_APPS && error === "appUpdateRequired" && (
         <Button label={tt.updateApp} variant="secondary" onPress={() => void Linking.openURL(Platform.OS === "ios" ? APP_STORE_URL : PLAY_STORE_URL).catch(() => {})} />
       )}
     </>
@@ -930,7 +932,7 @@ export function LoginScreen() {
         <View style={styles.top}>
           <View style={styles.brandRow}>
             <Image source={dark ? markDark : mark} style={styles.mark} contentFit="contain" accessibilityIgnoresInvertColors />
-            <Text style={[DISPLAY, styles.brandName, { color: t.text }]}>Theta</Text>
+            <Text style={[DISPLAY, styles.brandName, { color: t.text }]}>{BRAND}</Text>
           </View>
           <Text accessibilityRole="header" style={[DISPLAY, styles.headline, { color: t.accent }]}>
             {tr.pitchHeadline}
@@ -984,6 +986,7 @@ export function LoginScreen() {
           <Button label={tr.signIn} onPress={() => show("login")} style={styles.big} />
           {/* The brand's outline, not the grey secondary: members missed it beside "Log ind" (2026-12-18). */}
           <Button label={tr.newHere} variant="outline" onPress={() => show("signup")} style={styles.big} />
+          <SourceLink />
         </View>
       </ScrollView>
 
@@ -997,7 +1000,7 @@ export function LoginScreen() {
         onBack={back}
         step={card ?? undefined}
         depth={card ? STEP_DEPTH[card] : 0}
-        head={<Image accessibilityIgnoresInvertColors source={wordmark} style={styles.smallWordmark} contentFit="contain" accessibilityLabel="Theta" accessibilityRole="image" />}
+        head={<Image accessibilityIgnoresInvertColors source={wordmark} style={styles.smallWordmark} contentFit="contain" accessibilityLabel={BRAND} accessibilityRole="image" />}
       >
         {content}
       </AuthSheet>
@@ -1075,7 +1078,7 @@ export function OfflineScreen() {
   const tc = useT(common);
   return (
     <View style={[styles.offline, { backgroundColor: c.page }]}>
-      <Image accessibilityIgnoresInvertColors source={wordmark} style={[styles.wordmarkLarge, { marginBottom: 16 }]} contentFit="contain" accessibilityLabel="Theta" />
+      <Image accessibilityIgnoresInvertColors source={wordmark} style={[styles.wordmarkLarge, { marginBottom: 16 }]} contentFit="contain" accessibilityLabel={BRAND} />
       <Text style={[styles.title, { color: c.text, marginBottom: 0 }]}>{t.noConnection}</Text>
       <Text style={{ color: c.subtle, textAlign: "center", fontSize: 14 }}>{t.serverUnreachable}</Text>
       <GradientButton label={tc.tryAgain} onPress={retry} style={{ alignSelf: "stretch", marginTop: 20 }} />
@@ -1083,7 +1086,7 @@ export function OfflineScreen() {
   );
 }
 
-const LANGUAGE_NAME = { da: "languageDanish", en: "languageEnglish", kl: "languageGreenlandic" } as const;
+const LANGUAGE_NAME = { da: "languageDanish", en: "languageEnglish", kl: "languageGreenlandic", pl: "languagePolish" } as const;
 
 /**
  * THE FIRST LAUNCH ON A PHONE NOT IN DANISH (OSO-1605): Dansk, or the phone's
@@ -1107,7 +1110,7 @@ export function LanguageScreen({ other, onChoose }: { other: Locale; onChoose: (
       style={{ backgroundColor: c.page }}
       contentContainerStyle={[styles.languagePage, { paddingTop: insets.top + 24, paddingBottom: insets.bottom + 24 }]}
     >
-      <Image accessibilityIgnoresInvertColors source={wordmark} style={[styles.wordmarkLarge, { marginBottom: 16 }]} contentFit="contain" accessibilityLabel="Theta" />
+      <Image accessibilityIgnoresInvertColors source={wordmark} style={[styles.wordmarkLarge, { marginBottom: 16 }]} contentFit="contain" accessibilityLabel={BRAND} />
       <Text accessibilityRole="header" accessibilityLanguage={other} style={[styles.title, { color: c.text, marginBottom: 8, textAlign: "center" }]}>
         {theirs.languageHeading}
       </Text>

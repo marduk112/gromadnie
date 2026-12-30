@@ -1,7 +1,7 @@
 name: Upstream check
 
 # OURS, not upstream's. Once a week: can osogdata/theta's newest main still be merged into `pl`,
-# with the Polish texts wired back in and both projects typechecking? It pushes nothing; a red run
+# with the Polish texts wired back in and web, backend and app typechecking? It pushes nothing; a red run
 # (GitHub mails about it) means the merge needs a person.
 
 on:
@@ -66,6 +66,13 @@ jobs:
       - name: Typecheck backend
         if: steps.merge.outputs.new == 'true'
         working-directory: backend
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm typecheck
+
+      - name: Typecheck app
+        if: steps.merge.outputs.new == 'true'
+        working-directory: mobile
         run: |
           pnpm install --frozen-lockfile
           pnpm typecheck

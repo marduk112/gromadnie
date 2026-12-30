@@ -1,3 +1,4 @@
+import pl from "./pl/subgroups";
 import { defineMessages, klCase, klNum } from "../core";
 
 /**
@@ -14,6 +15,7 @@ const list = (items: string[], and: string) =>
   items.length < 2 ? (items[0] ?? "") : `${items.slice(0, -1).join(", ")} ${and} ${items.at(-1)}`;
 
 export default defineMessages({
+  pl,
   da: {
     // D17: a sub-group's one question, the web's whoLegend … whoSaved. Each
     // answer is a pair (next-app/lib/subGroupWho.ts). `null`: the direct

@@ -1,7 +1,7 @@
 import * as SecureStore from "expo-secure-store";
 import { Platform, Settings } from "react-native";
 
-import { isLocale, type Locale } from "./core";
+import { isLocale, UI_DEFAULT_LOCALE, type Locale } from "./core";
 
 /**
  * THE LANGUAGE CHOSEN ON THIS PHONE (OSO-1605, Niels 2026-11-26). A phone set
@@ -35,7 +35,8 @@ export function phoneLanguage(): string | null {
 
 /** Beside Dansk: Kalaallisut on a Greenlandic phone, English on any other; null on a Danish phone (or one that cannot be read), which is not asked. */
 export function offeredLocale(language: string | null): Locale | null {
-  if (language === null || language === "da") return null;
+  // A deployment with a language of its own starts in it, and asks nothing.
+  if (UI_DEFAULT_LOCALE !== "da" || language === null || language === "da") return null;
   return language === "kl" ? "kl" : "en";
 }
 

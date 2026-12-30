@@ -87,3 +87,10 @@ next-app/public/fonts/neureal-regular.woff2
 # Claude Code instruction files are personal, not part of the repo: keep
 # your own (e.g. one that points at CONVENTIONS.md) without committing it.
 CLAUDE.md
+
+# Gromadnie: the name and language of the app builds; no secrets (mobile/README.md keeps those in .env.*.local).
+!mobile/.env
+
+# Gromadnie: what a local Android build leaves beside our modules (EAS builds never did).
+mobile/modules/*/android/build/
+mobile/modules/*/android/.cxx/

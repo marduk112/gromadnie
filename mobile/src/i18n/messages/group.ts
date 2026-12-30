@@ -1,3 +1,4 @@
+import pl from "./pl/group";
 import type { GroupTab } from "../../group/tabs";
 import type { Group } from "../../post/types";
 import { defineMessages, klCase, klNum } from "../core";
@@ -12,6 +13,7 @@ const toName = (name: string) => klCase(name, "-mut", "-imut");
 
 /** A group's page: header, tabs (Om, Medlemmer, Galleri, Undergrupper, Emojis), notifications. Counts, dates and places come from next-app/lib. */
 export default defineMessages({
+  pl,
   da: {
     privacy: (p: Privacy): string => ({ public_group: "Offentlig", private_group: "Privat", secret_group: "Skjult" })[p],
     privacyText: (p: Privacy): string =>

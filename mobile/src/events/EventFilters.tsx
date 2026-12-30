@@ -20,6 +20,7 @@ import { Text } from "../ui/Text";
 import { useTheme } from "../ui/theme";
 import { DateTimeSheet } from "./DateTimeSheet";
 import { DISTANCES, isAround, listSort, TIMES, type EventFilters, type EventSort, type Place, type TimeChoice, type Within } from "./filters";
+import { HAS_DANISH_GEO } from "../../../next-app/lib/brand";
 
 const SORTS: readonly EventSort[] = ["soonest", "nearest"];
 /** Towns and areas from the app's own list, above the addresses (the web's AREA_HITS). */
@@ -66,17 +67,19 @@ export function EventFilterBar({
     <>
       {/* Two rows that never trade places: Sted on its own, then Tid and the order. A chip that
           changes its words changes only its own width. */}
-      <View style={styles.row}>
-        <FilterChip
-          icon="location-outline"
-          label={placeName ?? tm.everywhere}
-          suffix={km ? `, ${km}` : undefined}
-          name={tm.placeName(placeText ?? tm.everywhere)}
-          chosen={placeText !== null}
-          expanded={sheet === "place"}
-          onPress={() => setSheet("place")}
-        />
-      </View>
+      {HAS_DANISH_GEO && (
+        <View style={styles.row}>
+          <FilterChip
+            icon="location-outline"
+            label={placeName ?? tm.everywhere}
+            suffix={km ? `, ${km}` : undefined}
+            name={tm.placeName(placeText ?? tm.everywhere)}
+            chosen={placeText !== null}
+            expanded={sheet === "place"}
+            onPress={() => setSheet("place")}
+          />
+        </View>
+      )}
       <View style={styles.row}>
         <FilterChip
           icon="time-outline"

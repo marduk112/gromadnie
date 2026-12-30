@@ -1,3 +1,4 @@
+import pl from "./pl/adminMembers";
 import type { MemberSection } from "../../admin/logic";
 import { MEMBERS_DA } from "../../admin/logic";
 import { defineMessages } from "../core";
@@ -9,6 +10,7 @@ import { defineMessages } from "../core";
  * Danish they are.
  */
 export default defineMessages({
+  pl,
   da: {
     ...MEMBERS_DA,
     searchMembers: "Søg efter medlemmer...",

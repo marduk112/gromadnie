@@ -1,7 +1,9 @@
+import pl from "./pl/feed";
 import { defineMessages } from "../core";
 
 /** The Feed tab, and an event's discussion. */
 export default defineMessages({
+  pl,
   da: {
     loadingFeed: "Henter dit feed",
     feedFailed: "Dit feed kunne ikke hentes",

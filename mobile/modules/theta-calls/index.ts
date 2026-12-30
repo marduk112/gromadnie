@@ -13,7 +13,7 @@ export type CallMedia = "audio" | "video";
 export type CallsSession = {
   token: string;
   apiBase: string;
-  locale: "da" | "en" | "kl";
+  locale: "da" | "en" | "kl" | "pl";
   haptics: boolean;
   /** Your own picture's path (Android's camera-off self-PiP); iOS ignores it. */
   avatar: string | null;

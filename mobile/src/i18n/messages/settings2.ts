@@ -1,7 +1,9 @@
+import pl from "./pl/settings2";
 import { defineMessages } from "../core";
 
 /** Indstillinger: Privatliv (the data export, src/settings/PrivacyScreen.tsx). */
 export default defineMessages({
+  pl,
   da: {
     downloadHeading: "Download dine data",
     downloadIntro:

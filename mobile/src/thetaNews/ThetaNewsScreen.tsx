@@ -23,6 +23,7 @@ import { Text } from "../ui/Text";
 import { useTheme } from "../ui/theme";
 import { CHANGELOG_PATH, THETA_NEWS_LIST_KEY, THETA_NEWS_SETTINGS_KEY, thetaNewsPostPath } from "./hooks";
 import { ThetaNewsSwitches } from "./Switches";
+import { REBRANDED } from "../../../next-app/lib/brand";
 
 /**
  * NYHEDER FRA THETA, NATIVE (OSO-2326): the web's `/om/nyheder` at phone
@@ -87,7 +88,7 @@ export function ThetaNewsScreen() {
             <Pressable onPress={() => posts.fetchNextPage()} style={styles.link} accessibilityRole="button">
               <Text style={[styles.linkText, { color: t.muted }]}>{tf.moreFailed}</Text>
             </Pressable>
-          ) : posts.hasNextPage ? null : (
+          ) : posts.hasNextPage || REBRANDED ? null : (
             // Subtle, as on the web: the changelog moved here from the blog's place (D1).
             <Pressable onPress={() => openPath(CHANGELOG_PATH)} style={styles.link} accessibilityRole="link" hitSlop={4}>
               <Text style={[styles.linkText, { color: t.muted }]}>{tm.allChanges}</Text>

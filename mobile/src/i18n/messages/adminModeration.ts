@@ -1,3 +1,4 @@
+import pl from "./pl/adminModeration";
 import type { DmReport, FlagStatus } from "../../admin/api";
 import { FLAGS_DA, HIDDEN_DA } from "../../admin/logic";
 import type { Group } from "../../post/types";
@@ -11,6 +12,7 @@ type Mode = Group["moderationMode"];
  * src/admin/logic.ts, whose Danish it is.
  */
 export default defineMessages({
+  pl,
   da: {
     ...FLAGS_DA,
     ...HIDDEN_DA,

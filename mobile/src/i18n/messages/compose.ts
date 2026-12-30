@@ -1,3 +1,4 @@
+import pl from "./pl/compose";
 import type { PollIssue, PollResults } from "../../compose/poll";
 import type { UploadPhase } from "../../dm/transport";
 import { defineMessages, klCase } from "../core";
@@ -11,6 +12,7 @@ type Kind = "video" | "image" | "file";
 
 /** The post composer (src/compose): the form, its attachments and the poll builder. */
 export default defineMessages({
+  pl,
   da: {
     editPost: "Redigér opslag",
     createPost: "Opret opslag",

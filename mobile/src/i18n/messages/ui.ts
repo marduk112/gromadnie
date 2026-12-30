@@ -1,7 +1,9 @@
+import pl from "./pl/ui";
 import { defineMessages } from "../core";
 
 /** The shared native pieces in src/ui: the settings list, the save header, the crop screen. */
 export default defineMessages({
+  pl,
   da: {
     /** A NavRow's badge, read out: "3 venter". */
     waiting: (n: number) => `${n} venter`,

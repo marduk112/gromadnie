@@ -1,3 +1,4 @@
+import pl from "./pl/groups";
 import { defineMessages } from "../core";
 
 type Privacy = "public_group" | "private_group" | "secret_group";
@@ -5,6 +6,7 @@ type Sort = "recommended" | "largest" | "newest" | "nearest";
 
 /** The Grupper tab: my groups and the directory (src/groups). */
 export default defineMessages({
+  pl,
   da: {
     allGroups: "Udforsk grupper",
     reorder: "Ændr rækkefølgen",

@@ -1,3 +1,4 @@
+import pl from "./pl/verifiedName";
 import { defineMessages } from "../core";
 
 /**
@@ -11,6 +12,7 @@ import { defineMessages } from "../core";
  * is a reference or a spread is empty to it.
  */
 export default defineMessages({
+  pl,
   da: {
     badge: "Navn bekræftet",
     confirmedPerson: "Bekræftet person",

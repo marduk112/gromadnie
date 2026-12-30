@@ -36,6 +36,7 @@ import { Ionicons, SortIcon } from "../ui/icons";
 import { LoadFailed } from "../ui/LoadFailed";
 import { SORTS, sortOfLink } from "./directorySort";
 import { groupPath, spokenPath } from "../group/subgroups";
+import { HAS_DANISH_GEO } from "../../../next-app/lib/brand";
 
 /** The web's explainer of Anbefalet (next-app/app/om/anbefalet), opened from the order menu as a web page. */
 const RECOMMENDED_EXPLAINER_PATH = "/om/anbefalet";
@@ -84,7 +85,7 @@ export function DirectoryScreen() {
     useLocalSearchParams<{ view?: string; kort?: string; q?: string; sort?: string; offentlige?: string; at?: string; place?: string; location?: string; group?: string }>(),
   );
   const place = link.place || link.location || undefined;
-  const [view, setView] = useState<View>(link.view === "map" || link.kort === "1" || place ? "map" : "grid");
+  const [view, setView] = useState<View>(HAS_DANISH_GEO && (link.view === "map" || link.kort === "1" || place) ? "map" : "grid");
   const [search, setSearch] = useState(link.q ?? "");
   const [sort, setSort] = useState<DirectorySort>(sortOfLink(link.sort));
   // Kun offentlige (OSO-1430): set in the order's menu, kept on the map too (`offentlige=1`, as the web's address).
@@ -160,16 +161,18 @@ export function DirectoryScreen() {
       {/* 100: the server's limit on a search; a longer one would be refused. */}
       <SearchField value={search} onChangeText={setSearch} placeholder={tm.searchAll} label={tm.searchAllLabel} maxLength={100} style={{ marginHorizontal: 0 }} />
       <RNView style={styles.controls}>
-        <Segmented
-          options={[
-            { key: "grid", label: tm.grid },
-            { key: "map", label: tm.map },
-          ]}
-          value={view}
-          onChange={(k) => setView(k as View)}
-          accessibilityLabel={tm.viewLabel}
-          style={{ marginHorizontal: 0 }}
-        />
+        {HAS_DANISH_GEO && (
+          <Segmented
+            options={[
+              { key: "grid", label: tm.grid },
+              { key: "map", label: tm.map },
+            ]}
+            value={view}
+            onChange={(k) => setView(k as View)}
+            accessibilityLabel={tm.viewLabel}
+            style={{ marginHorizontal: 0 }}
+          />
+        )}
         {(onMap ? view === "map" : view === "grid") && (
           <Pressable
             ref={sortButton}
@@ -200,7 +203,7 @@ export function DirectoryScreen() {
       target={menu}
       actions={[
         // On the map there is nothing to order: the menu is the switch and the explainer.
-        ...(view === "map" ? [] : SORTS.map((k) => ({ key: k, label: tm.sort(k), icon: k === sort ? ("checkmark" as const) : undefined }))),
+        ...(view === "map" ? [] : SORTS.filter((k) => HAS_DANISH_GEO || k !== "nearest").map((k) => ({ key: k, label: tm.sort(k), icon: k === sort ? ("checkmark" as const) : undefined }))),
         // OSO-1430: under the orders, the switch and the way to how Anbefalet works.
         { key: PUBLIC_ONLY, label: tm.publicOnly, icon: publicOnly ? ("checkbox" as const) : ("square-outline" as const), checked: publicOnly },
         { key: EXPLAIN, label: tm.howRecommendedWorks, icon: "information-circle-outline" as const },

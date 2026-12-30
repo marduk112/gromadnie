@@ -20,6 +20,7 @@ import { mediaUrl } from "../ui/mediaUrl";
 import { MitidLogo } from "../ui/MitidButton";
 import { Text } from "../ui/Text";
 import type { Theme } from "../ui/theme";
+import { HAS_MITID } from "../../../next-app/lib/brand";
 
 /**
  * THE MEMBER'S PROFILE CARD AND THE MITID ASK — the two boxes of a new
@@ -106,6 +107,7 @@ export function MitidAsk({ t }: { t: Theme }) {
   const mine = useMyVerification(readOnly);
   const kept = readOnly ? (mine.data?.heldJoins ?? []).map((h) => h.group.name) : [];
   const body = kept.length > 0 ? tg.signupKept(joinList(kept, tw.and)) : tw.mitidBody;
+  if (!HAS_MITID) return null;
   return (
     <Pressable
       onPress={() => openVerificationSheet()}

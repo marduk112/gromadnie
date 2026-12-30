@@ -1,7 +1,9 @@
+import pl from "./pl/welcome";
 import { defineMessages, klCase } from "../core";
 
 /** The newcomer's welcome screen (OSO-974) — the web's next-app/lib/i18n/messages/welcome.ts and its group rows' words. */
 export default defineMessages({
+  pl,
   da: {
     title: "Velkommen til Theta",
     intro: "Theta er fællesskaber tæt på dig. Find en gruppe at være med i — eller se dig omkring først.",

@@ -1,3 +1,4 @@
+import pl from "./pl/bookmarks";
 import { defineMessages } from "../core";
 
 /**
@@ -8,6 +9,7 @@ import { defineMessages } from "../core";
  * comment card's "Kommentar til “…”" and "Kommentar i …" are its search rows' (cSearch).
  */
 export default defineMessages({
+  pl,
   da: {
     title: "Gemte",
     save: "Gem opslag",

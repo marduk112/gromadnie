@@ -42,6 +42,7 @@ import { TextField } from "../ui/TextField";
 import { useToast } from "../ui/Toast";
 import { AddLink, ChoiceCard, Fold, Help, Label, LinkedText, RadioLine, RemoveX, RowBox, TickLine, TickRow, formStyles } from "./formLook";
 import { useShell } from "../shell/Shell";
+import { HAS_DANISH_GEO } from "../../../next-app/lib/brand";
 
 const useFoldingRows = foldingRows({ useEffect, useRef, useState });
 
@@ -277,6 +278,7 @@ export function PlaceBlock({ d, help }: { d: Answers; help?: ReactNode }) {
   const tp = useT(pinWeb);
   const pick = usePlacePicker();
   const text = usePlaceText(d.place);
+  if (!HAS_DANISH_GEO) return null;
   return (
     <View style={formStyles.field}>
       <Label text={tm.location} />

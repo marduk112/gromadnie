@@ -1,7 +1,9 @@
+import pl from "./pl/groupTree";
 import { defineMessages } from "../core";
 
 /** Mine grupper's sub-groups under their parent (OSO-1309): the chevron that folds them in and out. The web's cGroupTree. */
 export default defineMessages({
+  pl,
   da: {
     foldIn: (name: string) => `Fold undergrupperne i ${name} ind`,
     foldOut: (name: string) => `Fold undergrupperne i ${name} ud`,

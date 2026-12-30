@@ -1,3 +1,4 @@
+import pl from "./pl/qr";
 import { defineMessages } from "../core";
 
 /**
@@ -7,6 +8,7 @@ import { defineMessages } from "../core";
  * the picture where the web downloads it.
  */
 export default defineMessages({
+  pl,
   da: {
     share: "Del billede",
     couldNotShare: "Kunne ikke dele billedet.",

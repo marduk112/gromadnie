@@ -20,6 +20,7 @@ import { FIXTURE_ME } from "../src/profile/fixtures";
 import { KeyboardRoot } from "../src/dm/keyboard";
 import { FloatingHost } from "../src/ui/Floating";
 import { LocaleProvider, isLocale, type Locale } from "../src/i18n";
+import { UI_DEFAULT_LOCALE } from "../src/i18n/core";
 import { markPastFirstLaunch, offeredLocale, pastFirstLaunch, phoneLanguage, phoneLocale, setPhoneLocale } from "../src/i18n/phone";
 import { useUpdateMe } from "../src/profile/hooks";
 import { useApi } from "../src/dm/hooks";
@@ -113,7 +114,7 @@ function Gate() {
   }, [state.status, picked]);
   if (state.status === "loading") return <View style={[styles.root, { backgroundColor: dark ? "#030712" : "#ffffff" }]} />;
   // These turn with the phone too: the same room at the sides as the app's pages.
-  if (state.status === "offline") return <LocaleProvider locale={picked ?? "da"}><SidesHost><OfflineScreen /></SidesHost></LocaleProvider>;
+  if (state.status === "offline") return <LocaleProvider locale={picked ?? UI_DEFAULT_LOCALE}><SidesHost><OfflineScreen /></SidesHost></LocaleProvider>;
   // Pending (two-step, OSO-2226): the login screen opens on its two-step card.
   if (state.status === "signedOut" || state.status === "pending") {
     const choose = (locale: Locale) => {
@@ -121,7 +122,7 @@ function Gate() {
       setPicked(locale);
     };
     return (
-      <LocaleProvider locale={picked ?? "da"}>
+      <LocaleProvider locale={picked ?? UI_DEFAULT_LOCALE}>
         {/* FloatingHost: the app's drawer, for the login's "Jeg har glemt min adgangskode" (ui/Sheet). */}
         <FloatingHost>
           <SidesHost>{state.status === "signedOut" && !picked && offer && !pastFirstLaunch() ? <LanguageScreen other={offer} onChoose={choose} /> : <LoginScreen />}</SidesHost>
@@ -146,7 +147,7 @@ function SignedIn({ me, token, picked }: { me: Me; token: string; picked: Locale
   const { textSize, boldText, highContrast } = me;
   useEffect(() => adoptAccountLook({ textSize, boldText, highContrast }), [textSize, boldText, highContrast]);
   return (
-    <LocaleProvider locale={isLocale(me.locale) ? me.locale : (picked ?? "da")}>
+    <LocaleProvider locale={isLocale(me.locale) ? me.locale : (picked ?? UI_DEFAULT_LOCALE)}>
       <Providers transport={transport} userId={me.id}>
         {picked && me.locale === null && <GiveAccountLocale meId={me.id} locale={picked} />}
         <ShellProvider me={me} token={token}>

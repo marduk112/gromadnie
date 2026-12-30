@@ -1,3 +1,4 @@
+import pl from "./pl/calls";
 import { defineMessages } from "../core";
 
 /**
@@ -135,6 +136,7 @@ const CALLS_KL_PENDING = [
 ] as const;
 
 export default defineMessages({
+  pl,
   da,
   en: {
     ...en,

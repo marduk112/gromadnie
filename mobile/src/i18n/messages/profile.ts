@@ -1,7 +1,9 @@
+import pl from "./pl/profile";
 import { defineMessages } from "../core";
 
 /** A profile, its edit form and the location picker (src/profile). */
 export default defineMessages({
+  pl,
   da: {
     mitidVerified: "Din identitet er bekræftet med MitID.",
     mitidCprTaken: "Dette CPR-nummer er allerede knyttet til en anden konto.",

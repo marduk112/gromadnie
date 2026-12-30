@@ -1,3 +1,4 @@
+import pl from "./pl/news";
 import { defineMessages } from "../core";
 
 /**
@@ -7,6 +8,7 @@ import { defineMessages } from "../core";
  * content and come through as they are.
  */
 export default defineMessages({
+  pl,
   da: {
     tabGroups: "Grupper",
     tabNews: "Nyheder",

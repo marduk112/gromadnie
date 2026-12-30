@@ -1,3 +1,4 @@
+import pl from "./pl/settingsNotifications";
 import { defineMessages } from "../core";
 
 type Category = "aktivitet" | "reaktioner" | "omtaler" | "beskeder" | "opslag" | "grupper" | "begivenheder" | "moderering" | "invitationer";
@@ -9,6 +10,7 @@ type Summary = "lydloes" | "mig" | "tilpasset";
  * (`SummaryWords`).
  */
 export default defineMessages({
+  pl,
   da: {
     title: "Notifikationer",
     pushOnPhone: "Push på denne telefon",

@@ -1,8 +1,10 @@
+import pl from "./pl/peopleSearch";
 import type { SearchFailure } from "../../dm/PeoplePicker";
 import { defineMessages } from "../core";
 
 /** Why a people search failed (OSO-1172) — Ny samtale, Tilføj deltagere, admin Invitationer. */
 export default defineMessages({
+  pl,
   da: {
     failed: (why: Exclude<SearchFailure, object>): string =>
       ({

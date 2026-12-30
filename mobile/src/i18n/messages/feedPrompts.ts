@@ -1,7 +1,9 @@
+import pl from "./pl/feedPrompts";
 import { defineMessages } from "../core";
 
 /** The native feed's prompts: MitID banner, profile nudge, welcome card, update card (src/screens/FeedPrompts.tsx). */
 export default defineMessages({
+  pl,
   da: {
     mitidTitle: "Verificer din identitet",
     mitidBody: "Bekræft, at du er dig, med MitID. Det tager under et minut.",

@@ -1,3 +1,4 @@
+import pl from "./pl/callsNative";
 import { defineMessages } from "../core";
 
 /**
@@ -216,6 +217,7 @@ const en: typeof da = {
 export const CALLS_NATIVE_KL_PENDING = Object.keys(da) as (keyof typeof da)[];
 
 export default defineMessages({
+  pl,
   da,
   // The blocks are written out so check-i18n.cjs reads them: English, and Greenlandic as English.
   en: {

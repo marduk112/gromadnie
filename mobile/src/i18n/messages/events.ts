@@ -1,3 +1,4 @@
+import pl from "./pl/events";
 import type { RsvpStatus } from "../../events/api";
 import { defineMessages, klCase } from "../core";
 
@@ -6,6 +7,7 @@ const MONTHS_SHORT_EN = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG",
 
 /** The event list, card and page (src/events). Dates, clocks and attendee counts come from next-app/lib. */
 export default defineMessages({
+  pl,
   da: {
     /** "fredag d. 3. oktober 2026 kl. 17.00" */
     dateAtTime: (date: string, time: string) => `${date} kl. ${time}`,

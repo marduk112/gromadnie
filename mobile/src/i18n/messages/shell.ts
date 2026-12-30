@@ -1,8 +1,10 @@
+import pl from "./pl/shell";
 import type { TabKey } from "../../tabs";
 import { defineMessages } from "../core";
 
 /** The dock. */
 export default defineMessages({
+  pl,
   da: {
     tab: (key: TabKey): string => ({ feed: "Feed", grupper: "Grupper", begivenheder: "Begivenheder", beskeder: "Beskeder", notifikationer: "Notifikationer", profil: "Profil" })[key],
     tabUnread: (label: string, count: number) => `${label}, ${count} ulæste`,

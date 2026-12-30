@@ -22,6 +22,7 @@ const pairs = [];
 for (const [workspace, ext] of [
   ["next-app/lib/i18n/messages", ""],
   ["backend/src/messages", ".ts"],
+  ["mobile/src/i18n/messages", ""],
 ]) {
   for (const file of readdirSync(join(root, workspace, "pl"))) {
     pairs.push([`${workspace}/${file}`, `./pl/${ext ? file : file.replace(/\.tsx?$/, "")}`]);

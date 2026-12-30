@@ -1,0 +1,27 @@
+const pl = {
+  loadFailed: "Nie udało się wczytać komentarza. Spróbuj ponownie.",
+  saveFailed: "Nie udało się zapisać komentarza. Spróbuj ponownie.",
+  heldAfterEdit: "Twój komentarz jest ukryty, dopóki moderator nie sprawdzi zmiany.",
+  sendFailed: "Nie udało się wysłać komentarza. Spróbuj ponownie.",
+  loadingComment: "Wczytywanie komentarza…",
+  editingComment: "Edytowanie komentarza",
+  replyingTo: (name: string) => `Odpowiedź do: ${name}`,
+  editComment: "Edytuj komentarz",
+  writeReplyDots: "Napisz odpowiedź...",
+  commentAnonymouslyDots: "Skomentuj anonimowo...",
+  writeCommentDots: "Napisz komentarz...",
+  writeReply: "Napisz odpowiedź",
+  writeComment: "Napisz komentarz",
+  mentionTrimmed: (name: string) => `Wzmianka skrócona do: ${name}`,
+  saveChanges: "Zapisz zmiany",
+  sendReply: "Wyślij odpowiedź",
+  sendComment: "Wyślij komentarz",
+  mentionSuggestions: "Podpowiedzi osób",
+  mention: (name: string) => `Wspomnij: ${name}`,
+  mentionEveryone: "Wspomnij wszystkich",
+  notifyEveryone: "Powiadom wszystkich w grupie",
+  commentAnonymously: "Skomentuj anonimowo",
+  removePreview: "Usuń podgląd",
+};
+
+export default pl;

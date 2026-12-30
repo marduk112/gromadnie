@@ -1,7 +1,9 @@
+import pl from "./pl/audio";
 import { defineMessages } from "../core";
 
 /** `AudioClip`: the web's `AudioPlayer` words (next-app/lib/i18n/messages/cAudio.ts). */
 export default defineMessages({
+  pl,
   da: {
     play: "Afspil",
     pause: "Pause",

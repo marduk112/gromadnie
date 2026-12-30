@@ -1,3 +1,4 @@
+import pl from "./pl/dm";
 import { EMOJI_CATEGORIES, type EmojiCategory } from "../../../../next-app/lib/emoji/categories";
 import { joinList } from "../../../../next-app/lib/joinList";
 import { defineMessages, klCase, klClock, klNum } from "../core";
@@ -19,6 +20,7 @@ export function klToChat(name: string, first = false): string {
 
 /** Beskeder: the inbox, a thread, new message, the sheets. */
 export default defineMessages({
+  pl,
   da: {
     /** A post's card in a group's chat (OSO-1610): its Kommenter's dot, in words. */
     cardUnreadComments: (n: number) => (n === 1 ? "1 ulæst kommentar" : `${n} ulæste kommentarer`),

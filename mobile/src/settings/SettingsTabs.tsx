@@ -9,9 +9,10 @@ import { stackHref } from "../shell/routes";
 import { StackTabContext } from "../shell/WebScreen";
 import { TabRow, type RowMemory } from "../ui/TabRow";
 import { EDGE } from "../ui/layout";
+import { HAS_MITID } from "../../../next-app/lib/brand";
 
 export type SettingsTabKey = "konto" | "notifikationer" | "udseende" | "privatliv" | "verificering";
-const KEYS: SettingsTabKey[] = ["konto", "notifikationer", "udseende", "privatliv", "verificering"];
+const KEYS: SettingsTabKey[] = ["konto", "notifikationer", "udseende", "privatliv", ...(HAS_MITID ? (["verificering"] as const) : [])];
 
 /**
  * Inside SettingsHost: the row is drawn ONCE, by the host, above its kept pages —

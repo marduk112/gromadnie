@@ -28,7 +28,7 @@
  * untouched, so their native fingerprint does not change. An update for a
  * variant's build must set its APP_VARIANT too (docs/test-users.md).
  */
-module.exports = ({ config }) => withoutMissingFonts(variant(config));
+module.exports = ({ config }) => withoutMissingFonts(require("./app.brand.js")(variant(config)));
 
 /**
  * Neureal is not in the public repo (its licence does not allow it); our

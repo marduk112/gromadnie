@@ -1,3 +1,4 @@
+import pl from "./pl/mitid";
 import { defineMessages } from "../core";
 
 /**
@@ -6,6 +7,7 @@ import { defineMessages } from "../core";
  * plus what only the app meets. The success toast is profile.ts `mitidVerified`.
  */
 export default defineMessages({
+  pl,
   da: {
     failed: "Verificering mislykkedes",
     cprAlreadyBound:

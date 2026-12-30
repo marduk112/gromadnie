@@ -83,6 +83,8 @@ import { CARD_INSET, GUTTER } from "../ui/layout";
 import { HEADER_END_ICON, HeaderEnd } from "../ui/HeaderButtons";
 import { LoadFailed, NOT_FOUND } from "../ui/LoadFailed";
 import { useCoverHeight } from "../shell/sides";
+import { BRAND, HAS_DANISH_GEO, HAS_MITID } from "../../../next-app/lib/brand";
+import { SourceLink } from "../ui/SourceLink";
 
 type Tm = (typeof m)["da"];
 type Tc = (typeof common)["da"];
@@ -167,7 +169,7 @@ export function ProfileScreen({ id }: { id: number }) {
   // the system's alert box Android drew (Thea, 2026-10-08).
   const [more, setMore] = useState(false);
   // Support asks "which version?": the build's, and the update it runs, if any.
-  const version = [`Theta ${Constants.expoConfig?.version ?? ""}`, Updates.updateId ? ts.update(Updates.updateId.slice(0, 8)) : null]
+  const version = [`${BRAND} ${Constants.expoConfig?.version ?? ""}`, Updates.updateId ? ts.update(Updates.updateId.slice(0, 8)) : null]
     .filter(Boolean)
     .join(" · ");
 
@@ -373,7 +375,7 @@ export function ProfileScreen({ id }: { id: number }) {
   
         {/* The MitID ask, own and unverified: the feed card's box (ProfileCards' MitidAsk), one look for one question. */}
         {/* Not while editing, as on the web: the box would leave the editor open under Verificering. */}
-        {own && !editing && !profile.mitIdVerifiedAt && !profile.thetaVerifiedAt && (
+        {HAS_MITID && own && !editing && !profile.mitIdVerifiedAt && !profile.thetaVerifiedAt && (
           <View style={styles.mitidAsk}>
             <MitidAsk t={t} />
           </View>
@@ -425,6 +427,7 @@ export function ProfileScreen({ id }: { id: number }) {
         )}
 
         {own && <Text style={[styles.version, { color: t.subtle }]}>{version}</Text>}
+        {own && <SourceLink />}
         </Arrive>
       </ScrollView>
   );
@@ -726,18 +729,20 @@ function InlineEditor({ profile, t, onDone }: { profile: UserProfile; t: Theme; 
         <FieldName style={[styles.label, { color: t.muted }]}>{tm.bio}</FieldName>
         <TextField value={bio} onChangeText={setBio} multiline placeholder={tm.bioPlaceholder} accessibilityLabel={tm.bio} style={styles.bio} />
       </View>
-      <View style={{ gap: 4 }}>
-        <FieldName style={[styles.label, { color: t.muted }]}>{tm.location}</FieldName>
-        <Pressable
-          onPress={() => pickLocation(place, setPlace)}
-          accessibilityRole="button"
-          accessibilityLabel={`${tm.location}, ${loc ? locationLabel(loc, locale) : tm.noLocation}`}
-          style={[fieldStyle(t), styles.placeField]}
-        >
-          <Ionicons name="location-outline" size={16} color={t.subtle} />
-          <Text style={{ color: loc ? t.text : t.subtle, fontSize: 15, flex: 1 }}>{loc ? locationLabel(loc, locale) : tm.noLocation}</Text>
-        </Pressable>
-      </View>
+      {HAS_DANISH_GEO && (
+        <View style={{ gap: 4 }}>
+          <FieldName style={[styles.label, { color: t.muted }]}>{tm.location}</FieldName>
+          <Pressable
+            onPress={() => pickLocation(place, setPlace)}
+            accessibilityRole="button"
+            accessibilityLabel={`${tm.location}, ${loc ? locationLabel(loc, locale) : tm.noLocation}`}
+            style={[fieldStyle(t), styles.placeField]}
+          >
+            <Ionicons name="location-outline" size={16} color={t.subtle} />
+            <Text style={{ color: loc ? t.text : t.subtle, fontSize: 15, flex: 1 }}>{loc ? locationLabel(loc, locale) : tm.noLocation}</Text>
+          </Pressable>
+        </View>
+      )}
       <LinksEditor items={links} onChange={setLinks} showErrors={showLinkErrors} t={t} />
       <View style={{ flexDirection: "row", gap: 8 }}>
         <Button icon="checkmark" label={tc.save} busy={saving} onPress={() => void save()} style={styles.button} />

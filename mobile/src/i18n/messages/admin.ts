@@ -1,3 +1,4 @@
+import pl from "./pl/admin";
 import { ADMIN_DA, type AdminPageKey, type AdminSectionKey } from "../../admin/logic";
 import { defineMessages, klCase } from "../core";
 
@@ -10,6 +11,7 @@ const toName = (name: string) => klCase(name, "-mut", "-imut");
  * the join count are decided in src/admin/logic.ts, whose Danish they are.
  */
 export default defineMessages({
+  pl,
   da: {
     ...ADMIN_DA,
     administration: "Administration",

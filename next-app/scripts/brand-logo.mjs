@@ -1,5 +1,6 @@
 // The deployment's own mark: "gromadka", a flock of seven dots of different sizes around the largest.
-// Writes the icons and mail headers in public/, and prints the outline for lib/qr/mark.ts.
+// Writes the icons and mail headers in public/, the phone app's images in mobile/assets/, and prints
+// the outline for lib/qr/mark.ts.
 //
 //   cd next-app && node scripts/brand-logo.mjs
 //
@@ -76,6 +77,23 @@ for (const [suffix, args] of [["", ["#f3f4f6", "#000", VIOLET]], ["-dark", ["#03
   save(`email-header${suffix}-2.png`, image);
   save(`email-header${suffix}.png`, image);
 }
+
+// The phone app's images, under upstream's file names, so app.json and the screens need no change.
+const app = (name, data) => writeFileSync(new URL(`../../mobile/assets/${name}`, import.meta.url), data);
+const bare = (size, share, fill) => png(svg(size, size, glyph(size, share, fill)));
+app("icon.png", await sharp(tile(1024)).flatten({ background: VIOLET }).png().toBuffer());
+app("icon.icon/Assets/theta.svg", svg(1024, 1024, glyph(1024, 0.7, "#000000")));
+// Adaptive icons keep only the middle of the square, on the violet app.brand.js names.
+app("android-icon-foreground.png", await bare(1024, 0.55, "#fff"));
+app("android-icon-monochrome.png", await bare(1024, 0.55, "#000"));
+app("splash-icon.png", await bare(1024, 0.9, VIOLET));
+app("splash-icon-dark.png", await bare(1024, 0.9, "#fff"));
+app("notification-icon.png", await bare(96, 0.92, "#fff"));
+app("glyph@3x.png", await bare(84, 0.96, "#000"));
+app(
+  "wordmark@3x.png",
+  await png(svg(440, 216, `<text x="220" y="136" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="78" fill="${VIOLET}">${NAME}</text>`)),
+);
 
 console.log(path);
 console.log(JSON.stringify({ cx: +cx.toFixed(1), cy: +cy.toFixed(1), width: Math.ceil(box.x1 - box.x0), height: Math.ceil(box.y1 - box.y0) }));

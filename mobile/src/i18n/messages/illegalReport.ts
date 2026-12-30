@@ -1,3 +1,4 @@
+import pl from "./pl/illegalReport";
 import type { components } from "@theta/api-client";
 import { defineMessages } from "../core";
 
@@ -58,6 +59,7 @@ const en = {
  * `illegalReport` messages, word for word.
  */
 export default defineMessages({
+  pl,
   da: {
     routeLegend: "Hvad handler anmeldelsen om?",
     routeRules: "Bryder gruppens regler",

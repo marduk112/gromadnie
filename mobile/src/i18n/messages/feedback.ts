@@ -1,3 +1,4 @@
+import pl from "./pl/feedback";
 import type { ReactNode } from "react";
 import { defineMessages } from "../core";
 
@@ -8,6 +9,7 @@ import { defineMessages } from "../core";
  * lines are the app's own: the web's point at browser settings.
  */
 export default defineMessages({
+  pl,
   da: {
     giveFeedback: "Giv feedback",
     underDevelopment: "Theta er under udvikling: din mening tæller",

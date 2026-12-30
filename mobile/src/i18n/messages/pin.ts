@@ -1,7 +1,9 @@
+import pl from "./pl/pin";
 import { defineMessages } from "../core";
 
 /** The pin picker's title (src/geo/PinPickerScreen.tsx), the event form's pin "Nålen er sat", and the group forms' "Placering" (src/geo/PlaceRow.tsx). */
 export default defineMessages({
+  pl,
   da: {
     place: "Placering",
     placeHelp: "Vælg et område eller en adresse, eller klik på kortet for at sætte en nål. Vises på gruppens side og på kortet over grupper.",

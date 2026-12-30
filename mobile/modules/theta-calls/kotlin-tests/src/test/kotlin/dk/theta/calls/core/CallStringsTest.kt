@@ -48,7 +48,7 @@ class CallStringsTest {
     fun atSignBecomesPercentS() {
         val s = strings("da")
         assertEquals("Kan ikke modtage lyd og video fra Mette", s("noMedia", "Mette"))
-        assertEquals("Mette kan ikke høre dig, før du åbner Theta", s("cantHearYou", "Mette"))
+        assertEquals("Mette kan ikke høre dig, før du åbner Gromadnie", s("cantHearYou", "Mette"))
     }
 
     @Test

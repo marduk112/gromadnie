@@ -5,7 +5,8 @@
  *
  * The messages modules are renamed here, in one place, instead of in a thousand lines of theirs.
  */
-export const BRAND = process.env.NEXT_PUBLIC_THETA_BRAND_NAME || "Theta";
+// The phone app imports this file too, and Expo inlines only EXPO_PUBLIC_* names.
+export const BRAND = process.env.NEXT_PUBLIC_THETA_BRAND_NAME || process.env.EXPO_PUBLIC_THETA_BRAND_NAME || "Theta";
 export const REBRANDED = BRAND !== "Theta";
 
 /**
@@ -20,16 +21,19 @@ export const HAS_DANISH_GEO = !REBRANDED;
 export const HAS_FAQ = !REBRANDED;
 
 /** AGPL §13: whoever uses a changed copy over the network is offered its source. */
-export const SOURCE_URL = process.env.NEXT_PUBLIC_THETA_SOURCE_URL || "https://github.com/marduk112/gromadnie";
+export const SOURCE_URL =
+  process.env.NEXT_PUBLIC_THETA_SOURCE_URL || process.env.EXPO_PUBLIC_THETA_SOURCE_URL || "https://github.com/marduk112/gromadnie";
 
 /** `.invalid` reaches nobody (RFC 2606): set a real mailbox before anybody outside signs in. */
 export const SUPPORT_EMAIL =
-  process.env.NEXT_PUBLIC_THETA_SUPPORT_EMAIL || (REBRANDED ? "pomoc@gromadnie.invalid" : "support@theta.dk");
+  process.env.NEXT_PUBLIC_THETA_SUPPORT_EMAIL ||
+  process.env.EXPO_PUBLIC_THETA_SUPPORT_EMAIL ||
+  (REBRANDED ? "pomoc@gromadnie.invalid" : "support@theta.dk");
 
 /** Their mailboxes and their site, written out in texts and mails: left alone, people write to them. */
 const MAILBOX = /\b(?:support|admin|hej)@theta\.dk\b/g;
 const SITE = /\b(?:app\.)?theta\.dk\b/g;
-const SITE_HOST = new URL(process.env.NEXT_PUBLIC_BASE_URL || "https://gromadnie.invalid").host;
+const SITE_HOST = new URL(process.env.NEXT_PUBLIC_BASE_URL || process.env.EXPO_PUBLIC_THETA_URL || "https://gromadnie.invalid").host;
 
 /** The name with the endings Danish and Greenlandic put on it, which stay: "Thetas", "Thetami". */
 const NAME = /\bTheta/g;

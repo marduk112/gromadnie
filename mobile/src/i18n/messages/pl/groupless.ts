@@ -1,0 +1,26 @@
+const pl = {
+  eventType: "Rodzaj wydarzenia",
+  personal: "Osobiste",
+  groupEvent: "Wydarzenie grupy",
+  eventTypeInfo: "Jaka jest różnica?",
+  personalExplained: "Osobiste: organizatorem jesteś Ty, a wydarzenie nie należy do żadnej grupy. Każdy, kto ma link, może je zobaczyć i się zapisać, a Ty wybierasz, czy ma być też widoczne w Theta.",
+  groupEventExplained: "Wydarzenie grupy: należy do jednej z Twoich grup, a jej członkowie mogą je zobaczyć i się zapisać.",
+  groupSearch: "Szukaj grupy",
+  visibility: "Kto może je znaleźć?",
+  linkOnly: "Tylko osoby z linkiem",
+  listed: "Pokaż w Theta",
+  linkOnlyNote: "Wydarzenie znajdą tylko osoby z linkiem, chyba że pokażesz je w Theta.",
+  listedNote: "Wydarzenie jest widoczne w Theta razem z innymi publicznymi wydarzeniami. Każdy, kto ma link, nadal może je otworzyć.",
+  removedFromEvent: "Po decyzji organizatorów nie ma Cię już na liście tego wydarzenia, więc nie możesz się zapisać.",
+  removeFromEvent: "Usuń z wydarzenia",
+  removeFromEventOf: (name: string) => `Usuń z wydarzenia: ${name}`,
+  removeConfirm: (name: string) => `Usunąć z wydarzenia: ${name}? Do czasu cofnięcia ta osoba nie będzie mogła zapisać się ponownie ani czytać dyskusji.`,
+  removed: "Usunięci",
+  undo: "Cofnij",
+  undoOf: (name: string) => `Cofnij usunięcie: ${name}`,
+  removeFailed: "Nie udało się usunąć tej osoby. Spróbuj ponownie.",
+  undoFailed: "Nie udało się cofnąć. Spróbuj ponownie.",
+  searchAttendees: "Znajdź uczestnika",
+};
+
+export default pl;

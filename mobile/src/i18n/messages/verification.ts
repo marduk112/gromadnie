@@ -1,3 +1,4 @@
+import pl from "./pl/verification";
 import { defineMessages, klCase } from "../core";
 import { klToChat } from "./dm";
 
@@ -15,6 +16,7 @@ import { klToChat } from "./dm";
  * is a reference or a spread is empty to it.
  */
 export default defineMessages({
+  pl,
   da: {
     sheetTitle: "Bekræft, at du er dig",
     sheetBody: "På Theta møder du rigtige mennesker. Derfor skal du være verificeret, før du kan skrive opslag, kommentere, reagere, blive medlem af grupper og sende beskeder. Du kan stadig læse med.",

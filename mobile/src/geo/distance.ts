@@ -2,7 +2,7 @@
 // `@/` paths, so this is a copy; change them together.
 import type { Locale } from "../i18n/core";
 
-const APPROX: Record<Locale, string> = { da: "ca.", en: "approx.", kl: "ca." };
+const APPROX: Record<Locale, string> = { da: "ca.", en: "approx.", kl: "ca.", pl: "ok." };
 
 /**
  * A distance for a person, as the backend bot words it: the unit and the

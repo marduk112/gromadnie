@@ -23,6 +23,7 @@ import { useT } from "../i18n";
 import m from "../i18n/messages/feedPrompts";
 import { CARD_INSET, GUTTER } from "../ui/layout";
 import { Ionicons } from "../ui/icons";
+import { HAS_APPS } from "../../../next-app/lib/brand";
 
 /**
  * WHAT THE WEB'S FEED ASKS OF A MEMBER, ASKED HERE TOO (OSO-827): "Gør din
@@ -230,7 +231,7 @@ const installerPackage = () => (installer ??= { name: ThetaNotify?.installerPack
 export function useAppUpdate(): { stores: UpdateStore[]; dismiss: () => void } | null {
   const api = useApi();
   const os = Platform.OS === "ios" || Platform.OS === "android" ? Platform.OS : null;
-  const asks = !!os && Updates.channel === "production";
+  const asks = HAS_APPS && !!os && Updates.channel === "production";
   // Under the prompts' key, so the cold-start snapshot keeps it and the card does not push the cached feed down,
   // and read again when the feed comes back in front once it is ten minutes old (`useFeedPrompts`), so a
   // warm process sees a version set after it started. A server from before `latestApp` has none: no card.

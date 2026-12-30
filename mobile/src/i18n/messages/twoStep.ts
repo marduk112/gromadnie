@@ -1,3 +1,4 @@
+import pl from "./pl/twoStep";
 import { defineMessages } from "../core";
 
 /**
@@ -313,6 +314,7 @@ const KL_KNOWN = ["settingsHeading", "sessionsHeading"] as const;
 const KL_PENDING = (Object.keys(da) as (keyof typeof da)[]).filter((k) => !(KL_KNOWN as readonly string[]).includes(k));
 
 export default defineMessages({
+  pl,
   da,
   en: {
     ...en,
