@@ -6,7 +6,7 @@ const pl = {
   mainMenu: "Menu główne",
   allGroups: "Przeglądaj grupy",
   allEvents: "Przeglądaj wydarzenia",
-  admin: "Administracja",
+  admin: "Admin",
   manageGroup: (name: string) => `Zarządzaj: ${name}`,
   manageGroupWaiting: (name: string, n: number) => `Zarządzaj: ${name}, oczekuje: ${n}`,
   unread: (n: number) => `Nieprzeczytane: ${n}`,

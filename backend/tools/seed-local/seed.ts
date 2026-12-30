@@ -27,21 +27,16 @@ import type { FastifyInstance, InjectOptions } from "fastify";
 import { randomBytes } from "node:crypto";
 import type { Sql } from "postgres";
 import { hashPassword } from "../../src/auth/password.ts";
-import {
-  CONVERSATIONS,
-  EVENTS,
-  GROUPS,
-  PASSWORD,
-  POSTS,
-  USERS,
-  type CommentSeed,
-  type UserKey,
-} from "./data.ts";
+import * as upstreamWorld from "./data.ts";
+import type { CommentSeed, UserKey } from "./data.ts";
 
 export const SEED_MARK = "theta-local-seed";
 const LOCAL_HOSTS = new Set(["127.0.0.1", "localhost", "::1", "[::1]"]);
 
 export class SeedRefused extends Error {}
+
+/** GROMADNIE: another world in `data.ts`'s shape (`data.pl.ts`), whose people have keys of their own. */
+export type SeedWorld = { PASSWORD: string } & Record<"USERS" | "GROUPS" | "POSTS" | "EVENTS" | "CONVERSATIONS", unknown>;
 
 /**
  * Throws `SeedRefused` unless this database may be filled (or, with `reset`,
@@ -170,8 +165,9 @@ export async function seedLocal(
   app: FastifyInstance,
   admin: Sql,
   urls: string[],
-  opts: { reset?: boolean } = {},
+  opts: { reset?: boolean; world?: SeedWorld } = {},
 ): Promise<SeedSummary> {
+  const { PASSWORD, USERS, GROUPS, POSTS, EVENTS, CONVERSATIONS } = (opts.world ?? upstreamWorld) as typeof upstreamWorld;
   await checkSeedable(admin, urls, opts.reset ?? false);
   if (opts.reset) await emptyAllTables(admin);
   // Marked BEFORE anything is written, so a run that fails halfway leaves a
