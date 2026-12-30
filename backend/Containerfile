@@ -123,6 +123,8 @@ COPY --from=builder /app/tools/search/backfill.ts ./tools/search/backfill.ts
 COPY --from=builder /app/tools/body-blocks ./tools/body-blocks
 COPY --from=builder /app/tools/interop-admin.ts ./tools/interop-admin.ts
 COPY --from=builder /app/tools/group-chat-opt-in-trim.ts ./tools/group-chat-opt-in-trim.ts
+# GROMADNIE: the first site admin of a deployment (tools/grant-admin/main.ts says how to run it).
+COPY --from=builder /app/tools/grant-admin ./tools/grant-admin
 
 # Not root. The service writes nothing outside the upload store, which is a
 # mounted volume or S3 in the cluster.
